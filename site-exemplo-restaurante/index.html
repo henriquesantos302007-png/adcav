@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tasca do Cais, peixe na brasa no Montijo (site de exemplo)</title>
+<meta name="description" content="Prato do dia, peixe na brasa e petiscos no Montijo. Reserve mesa pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rio:#1b45a0;--fundo:#12307a;--papel:#fff;--espuma:#e6eefb;--limao:#ffd83b;--tinta:#14234a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;color:var(--tinta);background:var(--papel)}
+h1,h2,.marca{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.25rem);color:var(--rio)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--limao);outline-offset:3px;box-shadow:0 0 0 3px var(--tinta)}
+.w{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.topo{background:var(--rio);color:#fff;overflow:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.25rem}
+.marca{font-size:1.5rem;white-space:nowrap}
+.nav nav{display:flex;gap:1.5rem}
+.nav nav a{text-decoration:none;font-weight:600;padding-block:.5rem}
+.nav nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;padding-block:2.5rem 4.5rem}
+h1{font-size:clamp(2.75rem,7.2vw,5.5rem);min-height:2.1em}
+.dia{font-size:1.2rem;font-weight:600;margin-bottom:.75rem}
+.info{font-size:1.2rem;margin:1.25rem 0 1.75rem;max-width:34ch}
+.btn{display:inline-block;background:var(--limao);color:var(--tinta);font:700 1.0625rem/1.2 Figtree,system-ui,sans-serif;padding:1rem 1.5rem;border:0;border-radius:.5rem;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffe678}
+.prato{width:100%}
+.dias{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.dias button{font:600 1rem Figtree,system-ui,sans-serif;color:#fff;background:var(--fundo);border:0;border-radius:.5rem;min-height:44px;padding:0 .9rem;cursor:pointer}
+.dias button[aria-pressed=true]{background:#fff;color:var(--rio)}
+section{padding-block:clamp(3.5rem,8vw,6rem)}
+.ementa{display:grid;grid-template-columns:1fr 2fr;gap:2rem 4rem}
+.ementa p{margin-top:1rem;max-width:32ch}
+h3{font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+dl{margin-bottom:2.25rem}
+dl div{display:flex;justify-content:space-between;gap:1.5rem;padding:.6rem 0;border-bottom:2px dotted #b4c6ea}
+dd{font-weight:700;white-space:nowrap}
+.reserva{background:var(--espuma)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 5rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+label{font-weight:600;display:grid;gap:.3rem}
+.toda{grid-column:1/-1}
+input,select{font:400 1rem Figtree,system-ui,sans-serif;color:var(--tinta);background:#fff;width:100%;min-height:48px;padding:.6rem .75rem;border:2px solid #7e98cf;border-radius:.4rem}
+.visita p{margin-top:1rem;max-width:42ch}
+footer{background:var(--fundo);color:#fff;padding-block:2rem}
+@media(max-width:760px){
+.hero,.ementa,.duas{grid-template-columns:1fr}
+.hero{padding-block:1rem 3rem}
+.prato{width:92%;margin:0 auto -1rem;order:-1;max-width:330px}
+.nav nav{gap:1rem}.nav nav a:nth-child(2){display:none}
+}
+@media(max-width:400px){form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="w">
+<div class="nav"><span class="marca">Tasca do Cais</span>
+<nav aria-label="Principal"><a href="#ementa">Ementa</a><a href="#visita">Onde estamos</a><a href="#reserva">Reservar</a></nav></div>
+<div class="hero"><div>
+<p class="dia" id="dia">Prato de terça-feira</p>
+<h1 id="nome" aria-live="polite">Sardinhas na brasa</h1>
+<p class="info" id="info">Com batata cozida e salada de pimentos. 9,50 €</p>
+<a class="btn" href="#reserva">Reservar mesa</a>
+<div class="dias" id="dias" role="group" aria-label="Ver o prato de outro dia"></div>
+</div>
+<svg class="prato" viewBox="0 0 520 520" role="img" aria-label="Ilustração de um prato com peixe grelhado e limão">
+<circle cx="260" cy="260" r="250" fill="#fff"/><circle cx="260" cy="260" r="232" fill="none" stroke="#1b45a0" stroke-width="7" stroke-dasharray="3 17" stroke-linecap="round"/><circle cx="260" cy="260" r="188" fill="#e6eefb"/>
+<g id="p"><g transform="rotate(-24 260 260)">
+<g id="f"><path d="M92 225C150 165 275 165 360 218L418 178Q406 224 418 270L360 232C275 285 150 285 92 225Z" fill="#8fa6c4"/><path d="M92 225C150 165 275 165 360 218C270 205 170 205 92 225Z" fill="#2c466f"/><path d="M190 194l22 62M232 190l22 68M274 194l18 56M314 204l12 34" stroke="#14234a" stroke-width="7" stroke-linecap="round"/><path d="M150 197q18 28 0 57" fill="none" stroke="#14234a" stroke-width="4"/><circle cx="125" cy="219" r="7" fill="#fff"/><circle cx="125" cy="219" r="3.5" fill="#14234a"/></g>
+<use href="#f" x="18" y="98"/></g>
+<g transform="translate(372 368)"><circle r="46" fill="#ffd83b"/><circle r="37" fill="#fff6c4"/><path d="M0-32V32M-28-16L28 16M-28 16L28-16" stroke="#ffd83b" stroke-width="6"/></g>
+<g fill="#3c8a4e"><ellipse cx="142" cy="150" rx="22" ry="10" transform="rotate(-35 142 150)"/><ellipse cx="168" cy="136" rx="20" ry="9" transform="rotate(25 168 136)"/><ellipse cx="160" cy="164" rx="18" ry="8" transform="rotate(70 160 164)"/></g></g>
+</svg>
+</div></div></header>
+<main>
+<section id="ementa"><div class="w ementa"><div><h2>Ementa</h2><p>O peixe depende do que chega de manhã. Se tiver alguma alergia, avise-nos antes de pedir.</p></div>
+<div>
+<h3>Para começar</h3><dl><div><dt>Pão, azeitonas e manteiga</dt><dd>2,50 €</dd></div><div><dt>Amêijoas à Bulhão Pato</dt><dd>13,00 €</dd></div><div><dt>Salada de polvo</dt><dd>8,50 €</dd></div></dl>
+<h3>Da brasa</h3><dl><div><dt>Dourada com legumes</dt><dd>14,00 €</dd></div><div><dt>Choco com tinta</dt><dd>13,50 €</dd></div><div><dt>Secretos de porco com migas</dt><dd>12,50 €</dd></div></dl>
+<h3>Doces</h3><dl><div><dt>Arroz-doce</dt><dd>3,00 €</dd></div><div><dt>Mousse de chocolate</dt><dd>3,00 €</dd></div></dl>
+</div></div></section>
+<section class="reserva"><div class="w duas">
+<div id="reserva"><h2>Reservar mesa</h2>
+<form id="form"><label class="toda">Nome<input name="nome" autocomplete="name" required></label>
+<label>Dia<input type="date" name="data" required></label>
+<label>Hora<select name="hora"><option>12:30</option><option>13:00</option><option>13:30</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></label>
+<label class="toda">Pessoas<input type="number" name="pessoas" min="1" max="20" value="2" required></label>
+<button class="btn toda">Enviar pelo WhatsApp</button></form></div>
+<div class="visita" id="visita"><h2>Onde estamos</h2>
+<p>Zona ribeirinha, Montijo</p><p>Terça a domingo<br>12:00 às 15:00 e 19:00 às 22:30</p><p>Fechamos à segunda-feira.</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Zona+Ribeirinha+Montijo" target="_blank" rel="noopener">Abrir no Google Maps</a></p></div>
+</div></section>
+</main>
+<footer><div class="w">Site de exemplo. A Tasca do Cais é um restaurante fictício; pratos, preços e horários são ilustrativos.</div></footer>
+<script>
+// Para um cliente real: número com indicativo, só dígitos (ex.: 351 + número).
+// Vazio = o WhatsApp abre e deixa escolher o contacto.
+const WHATSAPP = '';
+const pratos = {
+ 2:['terça-feira','Sardinhas na brasa','Com batata cozida e salada de pimentos. 9,50 €'],
+ 3:['quarta-feira','Choco frito','Com arroz de tomate e limão. 10,50 €'],
+ 4:['quinta-feira','Massada de peixe','Com coentros e pão torrado. 10,00 €'],
+ 5:['sexta-feira','Bacalhau à Brás','Com salada e azeitonas. 10,50 €'],
+ 6:['sábado','Caldeirada de peixe','Para duas pessoas. 24,00 €'],
+ 0:['domingo','Arroz de marisco','Para duas pessoas. 29,00 €']};
+const $ = id => document.getElementById(id), hoje = new Date().getDay();
+function mostrar(d){
+ const [dia,nome,info] = pratos[d];
+ $('dia').textContent = d===hoje ? 'Prato de hoje, '+dia : 'Prato de '+dia;
+ $('nome').textContent = nome; $('info').textContent = info;
+ for(const b of $('dias').children) b.setAttribute('aria-pressed', +b.dataset.d===d);
+}
+for(const d of [2,3,4,5,6,0]){
+ const b = document.createElement('button');
+ b.type='button'; b.dataset.d=d; b.textContent=pratos[d][0].split('-')[0].replace(/^./,c=>c.toUpperCase());
+ b.onclick=()=>mostrar(d); $('dias').append(b);
+}
+mostrar(hoje===1?2:hoje);
+const f = $('form'), n = new Date();
+f.data.min = [n.getFullYear(),String(n.getMonth()+1).padStart(2,'0'),String(n.getDate()).padStart(2,'0')].join('-');
+f.data.oninput = () => f.data.setCustomValidity(f.data.value && new Date(f.data.value+'T12:00').getDay()===1 ? 'Fechamos à segunda-feira. Escolha outro dia.' : '');
+f.onsubmit = e => {
+ e.preventDefault();
+ const [a,m,d] = f.data.value.split('-');
+ const t = `Olá! Queria reservar mesa para ${f.pessoas.value} ${f.pessoas.value==='1'?'pessoa':'pessoas'}, dia ${d}/${m}/${a} às ${f.hora.value}. Nome: ${f.elements.nome.value}.`;
+ window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t),'_blank','noopener');
+};
+</script>
+</body>
+</html>
