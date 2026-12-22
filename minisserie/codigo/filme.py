@@ -79,7 +79,7 @@ def esc(c,t,z,cx,cy,lia=None,mood='neutro',x=640):
     if lia: lia()
     pessoa(c,'davi',x,1640,1.2,mood,t,'baixo',1); fundo2(c)
 def fundo2(c): frente_estante(c)
-def esconde(c,t,d): esc(c,t,1.02+.02*t,540,960,None,'neutro',x=640-270*sm((t-.5)/1.2))
+def esconde(c,t,d): esc(c,t,1.02+.02*t,540,960,None,'neutro',x=640-270*sm((t-d*.42)/1.2))
 def esconde_tempo(c,t,d):
     esc(c,t,1.12,500,960,None,'baixo',x=370); tinta(c,NOITE,.15+.1*t); c.scale(ESC,ESC)
     c.save(); c.translate(760,560); el(c,0,0,135,135); fs(c,hx('f4ead0'),10)

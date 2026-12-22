@@ -14,7 +14,7 @@ PARTES = {
  ("p1k","escolha:fim","Comenta qual, e segue pra ver a parte dois.")],
  A=("Assinar o nome","e contar quem ele é"), B=("Se esconder","e descobrir quem é")),
 2: dict(titulo="A resposta", cenas=[
- ("p2a","esconde","Davi se escondeu atrás da estante, e esperou."),
+ ("p2a","esconde","Vocês escolheram a opção B. Davi se escondeu atrás da estante, e esperou."),
  ("p2b","esconde_tempo","Uma hora. Duas horas. Ninguém."),
  ("p2c","lia_entra","Quando ele já ia embora, ela entrou. Lia. A menina que ria de tudo na sala dele."),
  ("p2d","lia_triste","Só que ali, sozinha, ela não estava rindo."),
