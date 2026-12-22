@@ -4,7 +4,7 @@ from multiprocessing import Pool
 from desenho import *
 from historia import PARTES, NOTAS
 S=os.environ['TRABALHO']; FPS=30; SR=48000; ARROBA='@citando._frases_'
-T=json.load(open(S+'/build/tempos.json')); P=int(sys.argv[1]); D=PARTES[P]
+T=json.load(open(S+'/build/tempos.json')); V=sys.argv[1]; D=PARTES[int(V) if V.isdigit() else V]; P=int(V[0])  # V='3b' = parte 3 alternativa
 FUNDOS={}
 def fundo(c,f,*a):
     k=(f.__name__,)+a
@@ -41,7 +41,7 @@ def papel(c,t,i,ws):
     vis=[max(0,w[1]-.05) for w in ws]
     if velho: bloco(velho,-270,60,(.45,.42,.45),None); bloco(novo,130,92,hx('9c2743'),vis)
     else:
-        n=len(novo); sz=88 if n<50 else 80; bloco(novo,-250 if n<50 else -290,sz,hx('9c2743') if i in(2,3) else hx('2b2438'),vis)
+        n=len(novo); sz=88 if n<50 else 80; bloco(novo,-250 if n<50 else -290,sz,hx('9c2743') if i in(2,3,5) else hx('2b2438'),vis)
 def escolha(c,t,plano,tt):
     BASE[P](c,tt); 
     c.identity_matrix(); c.scale(ESC,ESC); c.set_source_rgba(.06,.05,.14,.74); c.paint()
@@ -94,8 +94,18 @@ def lia_escreve(c,t,d):
     else: v=t-d*.62; cam(c,1.05); fundo(c,biblioteca); chuva_janela(c,t); pessoa(c,'davi',60+480*sm(v/1.1),1560,1.25,'choque',t,'corre',1,anda=v*14)
 def p_quarto(c,t,d): cam(c,1.02+.03*t,540,960); fundo(c,quarto); pessoa(c,'davi',560+130*math.sin(t*1.5),1580,1.22,'triste' if t>d*.6 else 'neutro',t,'peito',math.cos(t*1.5),fala=1,anda=t*7,vira=1 if math.cos(t*1.5)>0 else -1)
 def p_sala(c,t,d):
-    cam(c,1.0+.05*t,600,1050); fundo(c,sala); pessoa(c,'davi',250,1660,1.1,'neutro' if t<1.7 else 'triste',t,'baixo',1)
+    cam(c,1.0+.05*t,600,1020); fundo(c,sala); pessoa(c,'davi',250,1660,1.1,'neutro' if t<1.7 else 'triste',t,'baixo',1)
     if t>d*.62: tinta(c,NOITE,.42*sm((t-d*.62)/.5))
+def cartas(c,t,d):
+    if t<d*.45: bib(c,t,1.1+.03*t,'sorri','escreve')
+    else: cam(c,1.12+.03*t,560,980); fundo(c,corredor); pessoa(c,'lia',560,1560,1.25,'sorri',t,'escreve',.3)
+    c.identity_matrix()
+    for i in range(4):
+        u=(t-.3-i*.75)/1.3
+        if 0<u<1:
+            v=-1 if t>=d*.45 else 1; c.save(); c.translate(540+v*(-760+1520*u),520+(i%2)*110-150*math.sin(math.pi*u)); c.rotate(v*(.25-.4*u)); rr(c,-125,-82,250,164,10); fs(c,hx('f4ead0')); c.move_to(-125,-78); c.line_to(0,18); c.line_to(125,-78); c.set_source_rgb(*INK); c.set_line_width(7); c.stroke(); c.restore()
+def sala_dois(c,t,d):
+    cam(c,1.0+.03*t,540,1020); fundo(c,sala,'prova na sexta'); pessoa(c,'davi',290,1660,1.1,'neutro' if t<2 else 'baixo',t,'baixo',1 if t>1 else 0); pessoa(c,'lia',790,1660,1.05,'feliz' if t<2.2 else 'sorri',t,'baixo',.6,lag=1.2)
 def corre(c,t,d):
     c.save(); cam(c,1.06); c.translate(-((t*620)%620)-100,0); fundo_largo(c); c.restore(); c.save(); cam(c,1.06); pessoa(c,'davi',520,1600,1.2,'choque',t,'corre',1,anda=t*13,molhado=1); c.restore(); chuva(c,t,190,.5)
 def fundo_largo(c):
@@ -132,7 +142,7 @@ def fim(c,t,d):
     por_do_sol(c,6,9); c.set_source_rgba(.06,.05,.14,.72); c.paint(); s=pop(t/.4); c.save(); c.translate(540,760); c.scale(s,s)
     texto(c,'frases que tu sentes,',0,0,66,(1,.97,.9),'Special Elite'); texto(c,'mas não dizes.',0,90,66,(1,.97,.9),'Special Elite'); texto(c,ARROBA,0,240,58,hx('ffd166'),'PopB800'); c.restore()
 esconde_=esconde
-PL=dict(bib_theo=bib_theo,bib_livro=bib_livro,bib_volta=bib_volta,bib_choque=bib_choque,bib_close=bib_close,bib_entende=bib_entende,esconde=esconde,esconde_tempo=esconde_tempo,lia_entra=lia_entra,lia_triste=lia_triste,lia_escreve=lia_escreve,quarto=p_quarto,sala=p_sala,corre=corre,onibus=onibus,grito=grito,levanta=levanta,lia_janela=lia_janela,juntos_chuva=juntos_chuva,theo_responde=theo_responde,por_do_sol=por_do_sol,fim=fim)
+PL=dict(cartas=cartas,sala_dois=sala_dois,bib_theo=bib_theo,bib_livro=bib_livro,bib_volta=bib_volta,bib_choque=bib_choque,bib_close=bib_close,bib_entende=bib_entende,esconde=esconde,esconde_tempo=esconde_tempo,lia_entra=lia_entra,lia_triste=lia_triste,lia_escreve=lia_escreve,quarto=p_quarto,sala=p_sala,corre=corre,onibus=onibus,grito=grito,levanta=levanta,lia_janela=lia_janela,juntos_chuva=juntos_chuva,theo_responde=theo_responde,por_do_sol=por_do_sol,fim=fim)
 BASE={1:lambda c,t:bib_close(c,2+t*.15,4),2:lambda c,t:bib_entende(c,2+t*.1,4),3:lambda c,t:onibus(c,3+t*.1,4)}
 
 # ---- linha do tempo
@@ -209,16 +219,16 @@ def som():
     env=np.convolve(env,np.ones(4800)/4800,'same'); fx+=r*env
     ker=np.ones(9600)/9600; duck=1-.5*np.clip(np.convolve(np.abs(voz),ker,'same')*12,0,1)
     mus/=np.abs(mus).max(); y=voz*.9+mus*.2*duck+fx; nn=int(NF/FPS*SR); y=y[:nn]; fo=int(.4*SR); y[-fo:]*=np.linspace(1,0,fo)
-    sf.write(f'{S}/build/som{P}.wav',np.tanh(y),SR)
+    sf.write(f'{S}/build/som{V}.wav',np.tanh(y),SR)
 if __name__=='__main__':
     if '--quadros' in sys.argv:
         L=[]
         for cid,pl,t0,d in CENAS: L+= [t0+d*.3,t0+d*.85] if not pl.startswith(('nota','escolha')) else [t0+d*.85]
         cw=270; ch=480; n=len(L); cols=8; sh=cairo.ImageSurface(cairo.FORMAT_RGB24,cw*cols,ch*math.ceil(n/cols)); q=cairo.Context(sh)
         for i,t in enumerate(L): q.save(); q.translate(i%cols*cw,i//cols*ch); q.scale(.25,.25); q.set_source_surface(quadro(int(t*FPS)),0,0); q.get_source().set_filter(cairo.FILTER_BEST); q.paint(); q.restore()
-        sh.write_to_png(f'{S}/build/folha{P}.png'); print(P,round(TOTAL,1),'s'); sys.exit()
+        sh.write_to_png(f'{S}/build/folha{V}.png'); print(P,round(TOTAL,1),'s'); sys.exit()
     som(); saida=sys.argv[2]
-    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr0','-s','1080x1920','-r','30','-i','-','-i',f'{S}/build/som{P}.wav','-af','loudnorm=I=-15:TP=-1.5:LRA=9','-ar','48000','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',saida],stdin=subprocess.PIPE)
+    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr0','-s','1080x1920','-r','30','-i','-','-i',f'{S}/build/som{V}.wav','-af','loudnorm=I=-15:TP=-1.5:LRA=9','-ar','48000','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',saida],stdin=subprocess.PIPE)
     with Pool(4) as p:
         for b in p.imap(bruto,range(NF),chunksize=6): ff.stdin.write(b)
     ff.stdin.close(); sys.exit(ff.wait())

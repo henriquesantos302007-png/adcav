@@ -162,9 +162,9 @@ def quarto(c):
         c.restore()
     rr(c,-200,1180,560,250,40); fs(c,hx('4b5a92')); rr(c,-200,1140,250,110,40); fs(c,hx('d8d4e6'))
     c.rectangle(890,1100,330,30); fs(c,hx('7a4c3a')); c.rectangle(930,1130,28,280); fs(c,hx('5f3a2e')); poly(c,[(930,960),(965,890),(1035,890),(1070,960)]); fs(c,hx('c98a35')); c.rectangle(993,960,14,140); fs(c,hx('c9a45a'),4); glow(c,1000,1000,560,(1,.72,.35),.42)
-def sala(c):
+def sala(c,frase='quem falta hoje?'):
     grad(c,-300,-300,1700,1650,hx('cfc6b0'),hx('b9ab93')); grad(c,-300,1330,1700,900,hx('a07a5a'),hx('6b4b3d'))
-    rr(c,60,330,760,430,12); fs(c,hx('7a5038')); rr(c,85,355,710,380,6); fs(c,hx('2f5148'),5); texto(c,'quem falta hoje?',440,565,58,(.85,.92,.86),'Special Elite')
+    rr(c,60,330,760,430,12); fs(c,hx('7a5038')); rr(c,85,355,710,380,6); fs(c,hx('2f5148'),5); texto(c,frase,440,565,58,(.85,.92,.86),'Special Elite')
     grad(c,880,330,300,560,hx('b5cfe0'),hx('e4ecec')); c.rectangle(880,330,300,560); c.set_source_rgb(*INK); c.set_line_width(12); c.stroke(); c.move_to(1020,330); c.line_to(1020,890); c.stroke()
     def cart(x,y,s,vazio):
         c.save(); c.translate(x,y); c.scale(s,s)

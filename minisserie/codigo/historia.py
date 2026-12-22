@@ -49,9 +49,19 @@ PARTES = {
  ("p4g","nota:4","“Tem frase que a gente sente, mas não diz. Até alguém perguntar.”"),
  ("p4h","fim","Marca aqui a pessoa pra quem você nunca falou.")]),
 }
+# Parte 3 alternativa (venceu a opção B da parte 2). Acaba na rodoviária, por isso a parte 4 serve para as duas.
+PARTES['3b'] = dict(titulo="Sem assinatura", A=PARTES[3]['A'], B=PARTES[3]['B'], cenas=[
+ ("b3a","bib_theo","Davi escolheu continuar só pelas cartas."),
+ ("b3b","cartas","Toda noite, uma frase dele. E toda noite, uma resposta dela."),
+ ("b3c","sala_dois","Na sala, eles sentavam lado a lado. E ela nem imaginava."),
+ ("b3d","bib_volta","Até que, numa noite, o bilhete veio diferente."),
+ ("b3e","nota:5","“Vou embora hoje. Só queria saber quem é você.”"),
+ ("b3f","bib_choque","Era a última carta."),
+ ]+PARTES[3]['cenas'][5:])
 NOTAS = [
  ("Tem gente que sorri só pra ninguém perguntar.",None),
  ("Eu perguntaria.","Tem gente que sorri só pra ninguém perguntar."),
  ("Obrigada. Hoje, só a sua frase perguntou como eu estava.",None),
  ("Vou embora no sábado. Queria ter conhecido você.",None),
- ("Tem frase que a gente sente, mas não diz. Até alguém perguntar.",None)]
+ ("Tem frase que a gente sente, mas não diz. Até alguém perguntar.",None),
+ ("Vou embora hoje. Só queria saber quem é você.",None)]

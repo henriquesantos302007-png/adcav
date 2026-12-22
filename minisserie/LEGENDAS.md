@@ -10,8 +10,14 @@ O Davi assina ou se esconde? Comenta A ou B 👇
 A ou B? O que o Davi faz agora? 👇
 #minisserie #historiasdeamor #frases #saudade #animacao
 
-**Parte 3 · A cadeira vazia**
+**Parte 3 · A cadeira vazia** (só se ganhar a opção A da parte 2)
 E se você só tivesse hoje pra falar? 🌧️
+Gritar ou deixar ir? Comenta A ou B 👇
+#minisserie #historiasdeamor #frases #despedida #animacao
+
+**Parte 3 · Sem assinatura** (se ganhar a opção B da parte 2)
+Vocês escolheram B: só pelas cartas. ✉️
+Ela sentava do lado dele… e nem imaginava. 🌧️
 Gritar ou deixar ir? Comenta A ou B 👇
 #minisserie #historiasdeamor #frases #despedida #animacao
 
