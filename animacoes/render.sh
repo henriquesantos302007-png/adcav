@@ -1,8 +1,10 @@
 #!/bin/bash
-# Gera o Short de um episodio: ../render.sh saida.mp4 (dentro da pasta do episodio; "npm i" em d3/ antes).
-# Precisa de python com numpy, opencv e pillow (PY=...), node com playwright e ffmpeg.
-set -e; PY=${PY:-python3}; M="$(dirname "$0")/motor.py"; mkdir -p d3/bg; P=${PORT:-8123}
-curl -sf -o /dev/null localhost:$P/world.js || { python3 -m http.server $P --directory d3 >/dev/null 2>&1 & S=$!; trap 'kill $S' EXIT; sleep 1; }
+# Gera o Short de um episodio: ./render.sh bermudas  -> bermudas/bermudas-short.mp4
+# Precisa de python com numpy, opencv e pillow (PY=...), node com playwright, ffmpeg e "npm i" em d3/.
+set -e; cd "$(dirname "$0")"; E=$1; PY=${PY:-python3}; mkdir -p $E/bg
+curl -sf -o /dev/null localhost:8123/d3/kit.js || { python3 -m http.server 8123 >/dev/null 2>&1 & S=$!; trap 'kill $S' EXIT; sleep 1; }
+m(){ (cd $E; $PY ../motor.py "$@"); }
 par(){ local p=(); for i in 0 1 2 3; do "$@" $i 4 & p+=($!); done; for x in "${p[@]}"; do wait $x; done; }
-bgs(){ (cd d3; node cap.js frames.json $1 $2); }; seg(){ $PY $M seg $1 $2; }
-$PY $M audio; $PY $M bg; par bgs; par seg; $PY $M join 4 $1; echo FIM
+bgs(){ node d3/cap.js $E $1 $2; }; seg(){ m seg $1 $2; }
+m audio; m bg; rm -f $E/bg/*; par bgs; par seg; m join 4 bruto.mp4
+ffmpeg -y -v error -i $E/bruto.mp4 -c:v libx264 -crf 22 -preset fast -pix_fmt yuv420p -c:a copy -movflags +faststart $E/$E-short.mp4; rm $E/bruto.mp4 $E/seg*.mp4 $E/bg/*; echo FIM

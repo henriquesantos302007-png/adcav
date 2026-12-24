@@ -1,5 +1,5 @@
 """Short 1080x1920 com Kenia e Lumi em 2D. Correr na pasta do episodio (ep.py + mp3 + json + d3/):
-../motor.py audio | bg | frame t1,t2.. f.png | seg i n | join n saida.mp4   (tudo de uma vez: ../render.sh)"""
+../motor.py audio | bg | frame t1,t2.. f.png | seg i n | join n saida.mp4   (tudo de uma vez: ./render.sh episodio)"""
 import cv2,numpy as np,json,subprocess,sys,os,wave
 from PIL import Image,ImageDraw,ImageFont
 sys.path.append(os.getcwd())
@@ -106,10 +106,11 @@ def cam(t):
         return np.array([540+(PX[LN[i][0]]-540)*.36,1120,1.26+k]) if CLOSE[i] else np.array([540,1240,1.+k])
     i=max(0,sum(x-.08<=t for x in T0)-1);e=float(np.clip((t-T0[i]+.08)/.45,0,1));e=e*e*(3-2*e)
     return g(i-1)*(1-e)+g(i)*e if i else g(0)
+BG='d3' if os.path.exists('d3/world.js') else '.'    # varginha tem o seu proprio d3/
 SCN,CUE=cenas(T0)    # [(instante, cena 3D, segundo inicial dentro da cena)]
 def cena(t):return max(0,sum(x[0]<=t for x in SCN)-1)
 def scene(t):
-    i=cena(t);return Image.open(f'd3/bg/{int(round(t*FPS)):05d}.jpg'),(max(0,1-(t-SCN[i][0])/.16) if i else 0)
+    i=cena(t);return Image.open(f'{BG}/bg/{int(round(t*FPS)):05d}.jpg'),(max(0,1-(t-SCN[i][0])/.16) if i else 0)
 def frame(f,A,caps):
     t=f/FPS;bg,fl=scene(t);cx,cy,z=cam(t);bz=1+(z-1)*.25;im=np.asarray(bg)[...,::-1]
     im=cv2.resize(im,(1080,1920),interpolation=cv2.INTER_NEAREST)
@@ -134,7 +135,7 @@ if __name__=='__main__':
         fr=[]
         for f in range(NF):
             q=SCN[cena(f/FPS)];fr.append([f'{f:05d}',q[1],round(f/FPS-q[0]+q[2],4)])
-        json.dump(dict(out='bg',cue=CUE,f=fr),open('d3/frames.json','w'))
+        json.dump(dict(out='bg',cue=CUE,f=fr),open(f'{BG}/frames.json','w'))
     elif c=='join':
         open('l.txt','w').write(''.join(f"file 'seg{i}.mp4'\n" for i in range(int(sys.argv[2]))))
         subprocess.run('ffmpeg -y -v error -f concat -i l.txt -i mix.wav -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart -shortest'.split()+[sys.argv[3]],check=True)
