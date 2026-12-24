@@ -6,7 +6,7 @@ Pedido: 14 videos em portugues do Brasil, as duas sempre em 2D (motor.py), cenar
 Vozes ElevenLabs (eleven_v4, 1 geracao por voz): Kenia = Yasmin Alves `lWq4KDY8znfkV0DrK8Vb`; Lumi = Bea `cabLxBh81HurPAAJfEHo`. Cerca de 700 creditos por video, 10.000 por mes.
 Cada video: confirmar factos, texto, vozes, cenas, render, verificar, commit + push, enviar com titulo, descricao e tags.
 
-- [ ] 1 Triangulo das Bermudas (Lumi)
+- [x] 1 Triangulo das Bermudas (Lumi)
 - [ ] 2 Amelia Earhart (Kenia)
 - [ ] 3 Voo MH370 (Lumi)
 - [ ] 4 Passo Dyatlov (Kenia)
