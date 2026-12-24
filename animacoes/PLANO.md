@@ -20,4 +20,4 @@ Cada video: confirmar factos, texto, vozes, cenas, render, verificar, commit + p
 - [ ] 12 Monstro do Lago Ness (Kenia)
 - [ ] 13 Sinal Wow! (Lumi)
 - [ ] 14 Manuscrito Voynich (Kenia)
-- [ ] Extra (pedido): Tregua de Natal de 1914 (Lumi)
+- [x] Extra (pedido): Tregua de Natal de 1914 (Lumi)
