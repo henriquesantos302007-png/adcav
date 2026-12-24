@@ -1,4 +1,6 @@
-# 14 Shorts de Kenia e Lumi
+# Shorts de Kenia e Lumi
+
+**Alterado pelo utilizador: fazer so 2 (Bermudas e Amelia Earhart). O resto da lista fica como ideias, nao fazer sem ele pedir.**
 
 Pedido: 14 videos em portugues do Brasil, as duas sempre em 2D (motor.py), cenarios e pessoas da historia em 3D, a alternar quem conta.
 Vozes ElevenLabs (eleven_v4, 1 geracao por voz): Kenia = Yasmin Alves `lWq4KDY8znfkV0DrK8Vb`; Lumi = Bea `cabLxBh81HurPAAJfEHo`. Cerca de 700 creditos por video, 10.000 por mes.

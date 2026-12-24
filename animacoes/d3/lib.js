@@ -65,4 +65,4 @@ function barrel(p,x,y,z,s=1,ry=0,rx=0){const g=new T.Group();add(g,new T.LatheGe
 const BT=planks('#a8703c','#94602f',1,1);BT.rotation=PI/2;
 function deck(s,mast=1){const d=add(s,new T.PlaneGeometry(26,26),M(0xffffff,{map:planks('#7a5540','#6a4835',3,7)}));d.rotation.x=-PI/2;const r=M(0x8a6244);box(s,r,26,.12,.2,0,1.0,-2.6);box(s,M(0x5a3e2e),26,.35,.12,0,.17,-2.6);for(let x=-6;x<=6;x+=.55)cyl(s,r,.04,.055,.8,x,.6,-2.6,10);if(mast)cyl(s,M(0x6a4a34),.17,.2,12,0,5,-1.9)}
 function boatG(m){const g=new T.Group();add(g,loft(4.6,.95,.95,30,10),m,0,0,0);return g}
-export{T,R,sin,cos,PI,abs,min,max,cl,es,rnd,M,add,box,cyl,sph,rope,cam,planks,sprite,person,idle,sea,stars,lights,mist,lantern};
+export{T,R,sin,cos,PI,abs,min,max,cl,es,rnd,M,add,box,cyl,sph,rope,cam,planks,sprite,person,idle,ship,boatG,sea,stars,lights,mist,lantern,barrel,deck};
