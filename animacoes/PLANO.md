@@ -7,7 +7,7 @@ Vozes ElevenLabs (eleven_v4, 1 geracao por voz): Kenia = Yasmin Alves `lWq4KDY8z
 Cada video: confirmar factos, texto, vozes, cenas, render, verificar, commit + push, enviar com titulo, descricao e tags.
 
 - [x] 1 Triangulo das Bermudas (Lumi)
-- [ ] 2 Amelia Earhart (Kenia)
+- [x] 2 Amelia Earhart (Kenia)
 - [ ] 3 Voo MH370 (Lumi)
 - [ ] 4 Passo Dyatlov (Kenia)
 - [ ] 5 Fuga de Alcatraz (Lumi)
