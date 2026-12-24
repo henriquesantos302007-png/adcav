@@ -16,9 +16,11 @@ def text(im,parts,y,size,sw):
         x=(W-w)/2
         for p,c in parts:
             d.text((x,y),p,font=f,fill=(8,8,14) if st else c,anchor='ls',stroke_width=sw if st else 0,stroke_fill=(8,8,14));x+=f.getlength(p)+sp
-_,E=0,None
+BG,OUT,VOZ,JU='nf','nfin','voz.mp3',(11.7,13.2)
+G_,P_=(255,214,102),(255,255,255)
+TAGS=[('LUCAS HENRIQUE',1.12,4.4,172,72,G_),('FELIZ NATAL!',11.68,99,172,92,G_),('@citando._frases_',13.1,99,900,42,P_)]
 def env():
-    raw=subprocess.run(['ffmpeg','-v','error','-i','voz.mp3','-f','s16le','-ac','1','-ar','24000','-'],capture_output=True).stdout
+    raw=subprocess.run(['ffmpeg','-v','error','-i',VOZ,'-f','s16le','-ac','1','-ar','24000','-'],capture_output=True).stdout
     a=np.frombuffer(raw,np.int16)/32768;n=24000//FPS;return [float(np.sqrt((a[i*n:(i+1)*n]**2).mean())) for i in range(len(a)//n)]
 E=env();MX=np.percentile(E,92)
 POSE=[(0,'n'),(.7,'c'),(2.3,'s'),(4.5,'b'),(6.2,'n'),(6.9,'s'),(8.36,'c'),(9.3,'s'),(11.62,'b')]
@@ -31,14 +33,14 @@ def spr(k):
 S={k+str(j):spr(k+str(j)) for k in 'nsbc' for j in(0,1)}
 def go(n):
     t=(n-1)/FPS;v=t-OFF
-    bg=np.asarray(Image.open(f'nf/{n:04d}.jpg').convert('RGB')).astype(np.float32)
+    bg=np.asarray(Image.open(f'{BG}/{n:04d}.jpg').convert('RGB')).astype(np.float32)
     i=max(j for j,(a,_) in enumerate(POSE) if v>=a or j==0);t0,k=POSE[i]
     e=E[int(v*FPS)] if 0<=v<len(E)/FPS else 0
     # boca: abre/fecha em blocos de 3 fotogramas enquanto ha voz
     op=e>MX*.22 and (n//3)%3!=2
     im,cx,by=S[k+('1' if op else '0')]
     pop=math.exp(-(v-t0)*9)*math.sin((v-t0)*22)*.05 if i and v>=t0 else 0
-    ju=abs(math.sin((v-11.7)*6))*38 if 11.7<v<13.2 else 0
+    ju=abs(math.sin((v-JU[0])*6))*38 if JU[0]<v<JU[1] else 0
     sy=1+pop+.006*math.sin(t*3.2);sx=1-pop*.6;sk=.014*math.sin(t*1.7);tx,ty=W/2,1868-ju
     # saida->entrada, ancorado nos pes
     M=(1/sx,sk,cx-tx/sx-sk*ty,0,1/sy,by-ty/sy)
@@ -53,11 +55,10 @@ def go(n):
     def tag(s,a,b,y,z,c):
         if a<=v<b:
             u=min(1,(v-a)/.18);u=u*(1+.5*math.sin(u*math.pi)*.5);text(o,[(s,c)],y,max(8,int(z*u)),8)
-    tag("LUCAS HENRIQUE",1.12,4.4,172,72,(255,214,102))
-    tag("FELIZ NATAL!",11.68,99,172,92,(255,214,102)); tag("@citando._frases_",13.1,99,900,42,(255,255,255))
+    for g in TAGS:tag(*g)
     fa=min(1,(DUR-t)/.35)
     if fa<1:o=o.point(lambda x:int(x*max(0,fa)))
-    o.save(f'nfin/{n:04d}.jpg',quality=95)
+    o.save(f'{OUT}/{n:04d}.jpg',quality=95)
 def music():
     sr=44100;x=np.zeros(sr*(DUR+2));b=.29
     def note(m,t,vol,d=1.6):

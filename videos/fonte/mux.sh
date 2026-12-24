@@ -1,0 +1,2 @@
+# uso: mux.sh pasta voz musica duracao saida
+ffmpeg -v error -y -framerate 30 -i $1/%04d.jpg -i $2 -i $3 -filter_complex "[1:a]loudnorm=I=-15:TP=-2,aresample=44100,adelay=300:all=1,apad[v];[2:a]volume=-19dB[m];[v][m]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.89,afade=t=out:st=$(python3 -c "print($4-0.7)"):d=0.6[a]" -map 0:v -map "[a]" -t $4 -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $5
