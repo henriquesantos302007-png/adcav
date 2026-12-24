@@ -21,3 +21,12 @@ Cada video: confirmar factos, texto, vozes, cenas, render, verificar, commit + p
 - [ ] 13 Sinal Wow! (Lumi)
 - [ ] 14 Manuscrito Voynich (Kenia)
 - [x] Extra (pedido): Tregua de Natal de 1914 (Lumi)
+
+## Ideias analisadas em 24/12/2026 (nao fazer sem o utilizador pedir)
+1. Tumulo de Alexandre, o Grande (Kenia) - noticia de 24/11/2026; alegacao NAO confirmada, sem restos mortais
+2. Mascaras de chumbo, Niteroi 1966 (Lumi) - 17 a 20/08/1966, bilhete; sem solucao
+3. Fuga de Alcatraz 1962 (Kenia) - colheres, cabecas falsas, bote de capas de chuva; caso ainda aberto
+4. Voo MH370 (Lumi) - buscas retomadas a 6/12/2026; tom respeitoso, rever novidades antes
+5. Passo Dyatlov (Kenia) - postar perto de 1/02
+6. Praga da danca de 1518 (Lumi) - postar no Carnaval (9/02/2027)
+7. Operacao Prato, Colares 1977 (Kenia) - 50 anos em 20/10/2027
