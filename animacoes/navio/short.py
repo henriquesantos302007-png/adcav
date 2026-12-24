@@ -1,8 +1,7 @@
-"""Monta o Short 1080x1920: uso  short.py audio | frame t1,t2.. | seg i n | join n"""
+"""Monta o Short 1080x1920: audio | bg | frame t1,t2.. f.png | seg i n | join n (ver render.sh)"""
 import cv2,numpy as np,json,subprocess,sys,os,wave
 from PIL import Image,ImageDraw,ImageFont
-import scenes as SC
-from puppet import Puppet,REST
+REST={'kenia':((492,735),(806,735)),'lumi':((262,815),(688,815))}
 FPS,SR=30,44100;GAP=.14
 # (quem, inicio, fim) de cada fala nos MP3 originais, por ordem de conversa
 LN=[('kenia',0,5.72),('lumi',0,2.88),('kenia',5.98,13.78),('lumi',3.18,4.45),('kenia',14.02,19.2),('lumi',4.88,7.14),('kenia',19.38,25.9),
@@ -102,6 +101,7 @@ def ease(x):x=np.clip(x,0,1);return 1+2.2*(x-1)**3+1.2*(x-1)**2
 class Act:
     def __init__(s,n,L):
         s.n=n;s.E,s.C=L[n];s.K=sorted((T0[l]+t,p,a,b) for m,l,t,p,a,b in PO if m==n)
+        q=np.array([[w for (w,_,_),t0 in zip(LN,T0) if t0-.1<=f/FPS or t0==T0[0]][-1]==n for f in range(NF)],float);s.me=np.convolve(np.pad(q,7,'edge'),np.ones(15)/15,'valid')   # vira-se aos poucos
         s.talk=np.convolve(s.E>.08,np.ones(9)/9,'same');r=np.random.default_rng(len(n));t=1.1;s.B=[]
         while t<DUR:s.B.append(t);t+=r.uniform(2.1,4.3)
     def tgt(s,i,t):
@@ -119,23 +119,20 @@ class Act:
         spk=[w_ for (w_,_,_),t0 in zip(LN,T0) if t0-.1<=t]or['kenia'];me=spk[-1]==s.n
         return dict(handL=h[0],handR=h[1],mouth=E,mw=float(s.C[f]),blink=bl,wide=.9*max(0,E-.75)*3+(.5 if a in(5,-4,4) else 0),look=side*(1.5+3.5*np.sin(t*.9)*.4) if me else side*5,
           tilt=a+1.8*np.sin(t*1.1+w)+tk*2*np.sin(t*4.1*w),lean=b+5*np.sin(t*.8+w)+tk*6*np.sin(t*2.6*w),hip=8*np.sin(t*1.25*w)+tk*8*np.sin(t*2.6*w+1),
-          bounce=tk*7*abs(np.sin(t*3.6*w)),nod=E*7+(0 if me else 4*np.sin(t*2.2)**8*2),hair=1+.5*tk+.5*hr,drag=hr*6*np.sin(t*2.7),glow=.3+E if me else .15,me=me)
-CX={'kenia':655,'lumi':452};PX={'kenia':268,'lumi':800};SZ=.80;CAP=Image
+          bounce=tk*7*abs(np.sin(t*3.6*w)),nod=E*7+(0 if me else 4*np.sin(t*2.2)**8*2),hair=1+.5*tk+.5*hr,drag=hr*6*np.sin(t*2.7),t=t,hr=hr,me=s.me[f])
+PX={'kenia':268,'lumi':800}
 CLOSE=[1,1,0,1,0,1,0,1,1,0,1,1,1,0]    # grande plano de quem fala / plano com as duas
 def cam(t):
     def g(i):
-        if i<0:return np.array([540,1240,1.])
+        if i<0:return np.array([540,1280,1.])
         k=(t-T0[i])*.012
-        return np.array([540+(PX[LN[i][0]]-540)*.36,1120,1.26+k]) if CLOSE[i] else np.array([540,1240,1.+k])
+        return np.array([540+(PX[LN[i][0]]-540)*.36,1120,1.26+k]) if CLOSE[i] else np.array([540,1280,1.+k])
     i=max(0,sum(x-.08<=t for x in T0)-1);e=float(np.clip((t-T0[i]+.08)/.45,0,1));e=e*e*(3-2*e)
     return g(i-1)*(1-e)+g(i)*e if i else g(0)
 HERE=os.path.dirname(os.path.abspath(__file__));SCN=[T0[i]-.08 for i in(0,2,4,6,8,9,11)]
 def scene(t):
     s=SCN;i=sum(x<=t for x in s)-1;i=max(i,0);u=t-s[i]
-    q=f'{HERE}/d3/bg/{int(round(t*FPS)):05d}.jpg'
-    if os.path.exists(q):return Image.open(q),(max(0,1-u/.16) if i else 0)
-    f=[SC.s1,SC.s2,SC.s3,lambda u:SC.s4(u,T0[6]+23.8-19.38-s[3]),SC.s5,SC.s6,SC.s7][i]
-    return f(u),(max(0,1-u/.16) if i else 0)
+    return Image.open(f'{HERE}/d3/bg/{int(round(t*FPS)):05d}.jpg'),(max(0,1-u/.16) if i else 0)
 def frame(f,A,caps):
     t=f/FPS;bg,fl=scene(t);cx,cy,z=cam(t);bz=1+(z-1)*.25;im=np.asarray(bg)[...,::-1]
     im=cv2.resize(im,(1080,1920),interpolation=cv2.INTER_NEAREST)
@@ -143,13 +140,11 @@ def frame(f,A,caps):
     im[1000:]*=np.linspace(1,.72,920)[:,None,None]
     st={n:a.at(f) for n,a in A.items()}
     for n in sorted(A,key=lambda n:st[n]['me']):
-        o=st[n];r=P[n].render(t,o);s=SZ*z;tx=540+(PX[n]-cx)*z-CX[n]*s;ty=1290+(1822-cy)*z-1225*s
-        r[...,:3]=255*(r[...,:3]/255)**(.80 if n=='lumi' else .92);r[...,:3]*=r[...,3:]/255
-        r=cv2.warpAffine(r,np.float32([[s,0,tx],[0,s,ty]]),(1080,1920),flags=cv2.INTER_AREA);a=r[...,3:]/255
-        sh=np.zeros((480,270),np.float32);cv2.ellipse(sh,(int((tx+CX[n]*s)/4),int((ty+1226*s)/4)),(int(76*s),int(9*s)),0,0,360,.6,-1);im*=1-cv2.resize(cv2.GaussianBlur(sh,(0,0),3),(1080,1920))[...,None]
-        if o['me']:   # halo de quem fala
-            q=cv2.resize(cv2.GaussianBlur(cv2.resize(a[...,0],(270,480),interpolation=3),(0,0),8),(1080,1920))[...,None];im+=q*np.array(COL[n][::-1],np.float32)*(.16+.22*o['mouth'])
-        im=im*(1-a)+r[...,:3]*(1 if o['me'] else .80)
+        o=st[n];r=cv2.imread(f'{HERE}/d3/girls/{n[0]}{f:05d}.webp',-1).astype(np.float32);a=r[...,3:]/255;c=np.array(COL[n][::-1],np.float32)
+        sh=np.zeros((480,270),np.float32);cv2.ellipse(sh,(int((540+(PX[n]-cx)*z)/4),int((1292+(1822-cy)*z)/4)),(int(58*z),int(8*z)),0,0,360,.65,-1);im*=1-cv2.resize(cv2.GaussianBlur(sh,(0,0),3),(1080,1920))[...,None]
+        q=cv2.resize(cv2.GaussianBlur(cv2.resize(a[...,0],(270,480),interpolation=3),(0,0),8),(1080,1920))[...,None];im+=q*c*(.07+(.09+.22*o['mouth'])*o['me'])
+        ol=cv2.GaussianBlur(cv2.dilate(a[...,0],cv2.getStructuringElement(2,(9,9))),(0,0),.8)[...,None]*(.6+.4*o['me']);im=im*(1-ol)+c*ol   # contorno neon da arte original
+        im=im*(1-a)+r[...,:3]*a*(.86+.14*o['me'])
     im=im*(1-fl*.7)+255*fl*.35
     pil=Image.fromarray(np.clip(im,0,255).astype(np.uint8)[...,::-1]);caption(pil,t,caps)
     return np.asarray(pil)[...,::-1]
@@ -160,12 +155,14 @@ if __name__=='__main__':
         fr=[]
         for f in range(NF):
             i=max(0,sum(x<=f/FPS for x in SCN)-1);fr.append([f'{f:05d}',i,round(f/FPS-SCN[i],4)])
+        A={n:Act(n,L) for L in[lips()] for n in('kenia','lumi')};js=lambda o:{k:v.tolist() if isinstance(v,np.ndarray) else round(float(v),4) for k,v in o.items()}
+        json.dump([dict(id=f'{f:05d}',cam=cam(f/FPS).tolist(),**{n:js(a.at(f)) for n,a in A.items()}) for f in range(NF)],open('d3/girls.json','w'))
         json.dump(dict(out='bg',cue=dict(GONE=T0[5]-SCN[2]+.45,BOAT=T0[6]+4.42-SCN[3],ALARM=4.0),f=fr),open('d3/frames.json','w'))
     elif c=='join':
         open('l.txt','w').write(''.join(f"file 'seg{i}.mp4'\n" for i in range(int(sys.argv[2]))))
         subprocess.run('ffmpeg -y -v error -f concat -i l.txt -i mix.wav -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart -shortest navio-short.mp4'.split(),check=True)
     else:
-        L=lips();caps=captions();P={n:Puppet(n) for n in('kenia','lumi')};A={n:Act(n,L) for n in P}
+        L=lips();caps=captions();A={n:Act(n,L) for n in('kenia','lumi')}
         if c=='frame':
             r=[cv2.resize(frame(int(float(x)*FPS),A,caps),(432,768),interpolation=3) for x in sys.argv[2].split(',')];cv2.imwrite(sys.argv[3],np.hstack(r))
         else:
