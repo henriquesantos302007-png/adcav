@@ -14,6 +14,10 @@ def alinha(n,F):
         elif b>a:     # palavras ouvidas de outra forma: reparte o intervalo pelo tamanho
             t0=q[c][0] if d>c else (q[c-1][1] if c else 0);t1=q[d-1][1] if d>c else (q[c][0] if c<len(q) else t0+.3);L=[len(x)+1 for x in ws[a:b]];z=t0
             for k,l in enumerate(L):o[a+k]=(z,z+(t1-t0)*l/sum(L));z=o[a+k][1]
+    x=som16(n);r=[np.sqrt((x[i:i+320]**2).mean()) for i in range(0,len(x)-320,320)];k=0
+    for t in [t for w,t in F if w==n][:-1]:     # pausa entre falas engolida pela palavra seguinte: devolve-a
+        k+=len(t.split());a,b=o[k];z=[i for i in range(int(a*50),int(b*50)) if r[i]<.004]
+        if len(z)>=10 and a-o[k-1][1]<.1:o[k-1]=(o[k-1][0],z[0]/50);o[k]=(min(z[-1]/50+.02,b-.05),b)
     print(n,len(ws),'palavras |',''.join(x[2] for x in q))
     json.dump([(a,b,' '+w) for (a,b),w in zip(o,ws)],open(n+'.json','w'))
 def monta(F):
