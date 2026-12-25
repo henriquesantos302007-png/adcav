@@ -30,4 +30,5 @@ Cada video: confirmar factos, texto, vozes, cenas, render, verificar, commit + p
 5. Passo Dyatlov (Kenia) - postar perto de 1/02
 6. Praga da danca de 1518 (Lumi) - postar no Carnaval (9/02/2027)
 7. Operacao Prato, Colares 1977 (Kenia) - 50 anos em 20/10/2027
-- [x] Extra: Chegada dos portugueses ao Brasil, 1500 (Kenia conta) -> cabral/ | proximo narrador: Lumi
+- [x] Extra: Chegada dos portugueses ao Brasil, 1500 (Kenia conta) -> cabral/
+- [x] Mascaras de chumbo, Niteroi 1966 (Lumi conta) -> mascaras/ | proximo narrador: Kenia
