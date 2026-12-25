@@ -111,7 +111,7 @@ def audio():
     q=np.arange(int(1.5*sr))/sr
     for i,k in enumerate((81,86,89,93,98)): fx(T[16]+.1+i*.08,.14*np.sin(2*pi*hz(k)*q)*np.exp(-q*3.2))
     a=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',VOZ,'-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4'); vz=np.zeros(n); i=int(V*sr); vz[i:i+len(a)]=a*(.85/abs(a).max())
-    x=vz+m/abs(m).max()*.2+s*.4+chuva*.5; x*=np.clip(tm/.1,0,1)*np.clip((DUR-tm)/1.2,0,1)
+    x=vz+m/abs(m).max()*.2+s*.4+chuva*.1; x*=np.clip(tm/.1,0,1)*np.clip((DUR-tm)/1.2,0,1)
     subprocess.run(['ffmpeg','-y','-loglevel','error','-f','f32le','-ar',str(sr),'-ac','1','-i','-','-af','loudnorm=I=-15:TP=-1.5','-ar','48000','/tmp/r2.wav'],input=np.tanh(x).astype('f4').tobytes(),check=True)
 if __name__=='__main__':
     if len(sys.argv)==2:
