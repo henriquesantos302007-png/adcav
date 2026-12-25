@@ -1,0 +1,173 @@
+# @imagem | cartela | expressão do slime (opcional)   —   S=slime C=coroa O=Osvaldo L=Lia
+@bota
+S: Eu acordei com um de vida. E já tinha uma bota em cima de mim.
+@bota2||medo
+S: Não era uma bota qualquer. Era a bota de uma heroína. Dourada, brilhante, e descendo bem em cima da minha cara.
+S: Eu fiz a única coisa que o meu corpo novo sabia fazer. Eu escorri.
+@fresta
+S: Me espremi por uma rachadura no chão, enquanto a bota batia na pedra. E foi ali, no escuro, que eu vi o meu reflexo numa poça.
+@reflexo||choque
+S: Roxo. Redondo. Sem braço, sem perna, sem dignidade. Eu tinha virado um slime. O monstro mais fraco da masmorra inteira.
+@reflexo||deboche
+S: Mas tinha um detalhe estranho. Na minha cabeça, tinha uma coroa. E ela não saía.
+@sistema
+S: Aí apareceu uma tela na minha frente. Vida: um. Força: zero. Habilidade: engolir. E embaixo, uma frase que gelou a minha gosma.
+S: Sobreviva cem dias, e você volta para casa.
+@!fala
+S: Cem dias. Eu não ia sobreviver nem até o almoço. Mas fica comigo, porque no dia doze eu achei uma coisa naquela parede que mudou tudo.
+@corredor|DIA 1
+S: Dia um. Primeira regra da masmorra: tudo aqui quer te matar. Até o que parece comida. Principalmente o que parece comida.
+@barata
+S: Eu estava morrendo de fome quando apareceu uma barata. Uma barata do tamanho de um cachorro. Para ela, eu era a sobremesa.
+S: Ela pulou. Eu abri a boca para gritar. E ela caiu dentro.
+@!enjoo||triste
+S: Foi a pior refeição das minhas duas vidas.
+@casca
+S: Mas a tela apareceu de novo. Você engoliu uma barata gigante. Nova habilidade: casca dura. De repente, a minha gosma ficou firme como pedra.
+S: Eu entendi na hora. Tudo o que eu engolisse virava poder meu.
+@memoria
+S: Só que veio uma segunda mensagem. Preço pago: uma lembrança.
+S: E eu senti uma coisa sumir. Eu sabia que tinha tido um cachorro. Mas o nome dele não estava mais lá.
+@!serio||triste
+S: Essa era a regra. Cada poder que eu ganhava arrancava um pedaço de quem eu fui.
+@caveira|DIA 4
+S: No dia quatro, eu achei uma caveira no chão e pensei: jantar. Abri a boca, e ela falou.
+O: Nem tente. Eu não tenho gosto de nada.
+S: O nome dele era Osvaldo. Ele era um esqueleto, mas só tinha sobrado a cabeça. O resto, ele disse que perdeu numa aposta.
+@amigos||feliz
+S: Osvaldo conhecia cada corredor daquele lugar. Eu tinha como me mexer. Então a gente fez um acordo. Ele seria o mapa, e eu seria as pernas.
+O: Você não tem pernas.
+S: Você entendeu o que eu quis dizer.
+@aranha|DIA 7
+S: No dia sete, a gente caiu numa teia. E a dona da teia estava em casa.
+S: Oito olhos. Oito patas. E um sorriso que não devia existir em aranha nenhuma.
+@aranha2||medo
+O: Fica duro! Usa a casca!
+S: Ela mordeu. O dente dela quebrou. E, enquanto ela gritava, eu engoli a primeira coisa que alcancei. O fio da teia.
+@balanco
+S: Nova habilidade: fio de seda. Eu lancei um fio no teto, segurei o Osvaldo com a boca e saí voando por cima do abismo.
+S: Foi a coisa mais legal que eu já fiz. E custou a lembrança do meu aniversário de dez anos.
+@parede|DIA 12
+S: E então chegou o dia doze. A gente se escondeu numa sala velha, que nem o Osvaldo conhecia. E tinha uma coisa escrita na parede.
+S: Quatro palavras, queimadas na pedra com ácido. Não confie na coroa.
+@!parede||choque
+S: Mas não foi a frase que me assustou. Foi a letra. Aquele tê torto. Aquele cê que parece um gancho. Era a minha letra.
+@parede2
+O: Você já esteve aqui antes?
+S: Eu tinha acabado de nascer. Eu nunca tinha pisado naquela sala. Mas, embaixo da frase, tinha uns risquinhos. Contagem de dias. Noventa e nove riscos. Faltava um.
+@coroa
+S: Naquela noite, enquanto o Osvaldo fingia dormir, a coroa esquentou. E, pela primeira vez, ela falou comigo.
+C: Não ligue para paredes velhas, pequeno rei. Coma. Cresça. Eu vou te levar para casa.
+@!coroa||medo
+S: Eu devia ter escutado a parede. Mas a coroa tinha dito a única palavra que eu queria ouvir. Casa.
+@evolucao|DIA 30
+S: Então eu comi. Morcego: agora eu enxergava no escuro. Cogumelo: agora eu soltava veneno. Salamandra: agora eu cuspia fogo.
+S: Em trinta dias, eu deixei de ser a sobremesa e virei o cozinheiro.
+@goblins||deboche
+S: Os goblins que antes chutavam slimes por diversão agora atravessavam o corredor quando me viam. Um deles até me deu a carteira. Eu nem tinha pedido.
+@amigos2
+S: Mas toda noite o Osvaldo me fazia a mesma pergunta.
+O: Do que você ainda se lembra?
+S: E toda noite a minha lista ficava menor.
+@lista
+S: Eu lembrava do cheiro de café. Lembrava de uma janela com chuva. E lembrava de uma menina de cabelo vermelho, rindo, com um dente faltando.
+S: Eu não sabia mais quem ela era. Só sabia que não podia perder aquela lembrança. De jeito nenhum.
+@golem|DIA 47
+S: No dia quarenta e sete, o chão se levantou. E o chão tinha braços.
+O: Golem! Corre!
+S: Um golem de pedra, do tamanho de uma igreja. O meu fogo não queimava. O meu veneno não entrava. A minha casca rachou no primeiro soco.
+@golem2
+S: Vida: um. De novo. Eu estava grudado na parede, e o punho dele vinha descendo. Foi quando o Osvaldo fez a coisa mais idiota que eu já vi.
+O: Ei, pedregulho! A sua mãe é uma calçada!
+@osvaldo||choque
+S: O golem virou. E pisou nele.
+S: Eu ouvi o barulho. Um estalo seco. E depois mais nada.
+@raiva
+S: Eu não me lembro de decidir. Eu só me lembro de entrar pela rachadura do peito dele e engolir o coração de pedra por dentro.
+@!luto||triste
+S: Nova habilidade: corpo gigante. Preço pago: eu esqueci o rosto da minha mãe.
+@cacos
+S: Juntei os pedaços do Osvaldo um por um. Colei tudo com fio de seda e gosma. Demorou três dias. No terceiro, uma mandíbula torta se mexeu.
+O: Você colou o meu nariz no lugar errado.
+S: Caveira nem tem nariz, Osvaldo.
+@!alivio||feliz
+S: Eu nunca fiquei tão feliz por ouvir uma reclamação.
+@vila|DIA 62
+S: No dia sessenta e dois, eu achei uma porta tão pequena que só um slime conseguia passar. E, do outro lado, tinha uma vila inteira deles.
+S: Slimes azuis, verdes, cor-de-rosa. Casinhas de cogumelo. Uma padaria. Eles tinham construído tudo aquilo escondido, porque lá fora todo mundo pisava neles.
+@vila2||feliz
+S: Um slime bem pequenininho, amarelo, chegou perto de mim e perguntou se eu era o herói deles. Eu olhei para trás, para ver com quem ele estava falando.
+O: É com você, sua geleia.
+S: Naquela noite, eles me deram uma cama. Era um pires. Foi a melhor cama que eu já tive.
+@coroa
+C: Trezentos slimes, meu rei. Trezentos poderes. Eles nem vão correr. Coma todos, e você será invencível.
+S: E o pior é que a minha boca abriu sozinha.
+@!recusa||medo
+S: Eu mordi a minha própria gosma até a boca fechar. E fui embora antes de amanhecer, sem me despedir de ninguém.
+@vila3||triste
+S: Antes de sair, eu tranquei a passagem com seda e pedra, para nenhum monstro entrar. Nem eu.
+S: E pela primeira vez eu pensei uma coisa que me deu mais medo do que qualquer golem. E se o monstro mais perigoso daquela masmorra estivesse na minha cabeça?
+@trono|DIA 80
+S: No dia oitenta, eu cheguei ao fundo da masmorra. E os monstros não me atacaram. Eles se ajoelharam.
+S: No centro do salão tinha um trono vazio. Com o encaixe exato para um slime.
+@trono2
+C: Sente-se, meu rei. Faltam só vinte dias. Ninguém mais vai pisar em você.
+S: E eu sentei. Porque, depois de oitenta dias sendo o mais fraco, é muito fácil gostar de ser o mais forte.
+@quadros||choque
+S: Só que, atrás do trono, tinha uma galeria. Quadros dos reis antigos. Um cavaleiro. Um dragão. Um mago. Um rato.
+S: Todos diferentes. Todos com a mesma coroa. E todos com os mesmos olhos amarelos. Os meus olhos.
+@quadros2
+O: Eles não são reis diferentes. São todos você.
+@loop
+S: Foi aí que tudo encaixou. No dia cem, a coroa não me mandava para casa. Ela me apagava, me colocava num corpo novo, e começava tudo outra vez.
+S: As minhas lembranças não sumiam. Ela comia. Eu não era o rei daquela masmorra. Eu era a comida.
+@!plano||raiva
+S: A parede tinha noventa e nove riscos porque eu nunca, em nenhuma vida, consegui chegar ao cem sendo eu mesmo.
+@heroina|DIA 99
+S: Dia noventa e nove. A porta do salão explodiu. E, no meio da fumaça, eu vi uma bota dourada.
+S: Era ela. A heroína do primeiro dia. Cheia de cicatrizes, com a espada pegando fogo.
+@heroina2
+L: Cadê ele? O que você fez com o meu irmão?
+@!irmao||choque
+S: Irmão?
+@elmo
+S: Ela tirou o elmo. O cabelo era vermelho. E, no meio daquela raiva toda, eu vi uma falha no sorriso. O mesmo dente faltando.
+S: A menina da lembrança. A única que eu nunca deixei a coroa levar.
+L: Eu procurei por ele em cada andar deste lugar. O nome dele é Davi.
+@davi
+S: Davi. Eu tinha um nome. E era ele que ela gritava, enquanto quase me esmagava no primeiro dia.
+@coroa2
+C: Mate a garota, e você volta para casa. Agora. Eu prometo.
+S: A coroa apertou. O meu corpo cresceu sozinho, enorme, cheio de dentes. Eu não controlava mais nada.
+@gigante
+S: Ela levantou a espada. E eu só tinha força para escolher uma coisa. Uma única mordida.
+@!escolha||raiva
+S: Então eu lembrei da regra mais simples de todas. Tudo o que eu engulo vira meu.
+@engole
+S: Eu joguei a coroa para cima. E engoli.
+C: Não! Seu verme! Você não sabe o que está fazendo!
+@explosao
+S: Cada lembrança que ela tinha roubado voltou de uma vez só. O cachorro se chamava Biscoito. O bolo de dez anos era de cenoura. A minha mãe tinha os olhos da Lia.
+S: Lia. O nome dela era Lia.
+@preco
+S: E aí veio a última mensagem. Nova habilidade: rei da masmorra. Preço pago: uma lembrança. Escolha qual.
+S: Só que dessa vez não era a minha que a regra queria. Era a dela.
+@despedida||triste
+S: Para a porta se abrir e ela sair viva, ela tinha que esquecer que um dia teve um irmão.
+@porta|DIA 100
+S: Dia cem. A porta se abriu. Tinha sol do outro lado. Eu não via o sol fazia cem dias. Ou talvez cem vidas.
+L: Que estranho. Eu não lembro o que vim fazer aqui.
+@porta2
+S: Ela olhou para mim. Um slime pequeno, roxo, com uma caveira torta do lado. E, em vez de pisar, ela sorriu.
+L: Se cuida, bichinho.
+@amigos3
+S: E foi embora. O Osvaldo ficou quieto por um tempo. O que, para ele, é um recorde.
+O: Você podia ter ido junto.
+S: Alguém precisa garantir que essa masmorra nunca mais coma ninguém.
+@!fim||feliz
+S: Eu renasci como o monstro mais fraco. E sobrevivi cem dias. Mas ainda falta te contar uma coisa.
+@bilhete
+S: Naquela noite, eu voltei para a sala da parede. Embaixo da minha letra, tinha uma frase nova. A pedra ainda estava quente.
+S: Dizia assim: Davi, eu não esqueci. Não deixe eles fecharem a porta. E a letra não era a minha.
+@!gancho||deboche
+S: Se você quer saber quem escreveu, se inscreve no Reino Narrado. E me conta aqui embaixo: qual lembrança você nunca entregaria? Eu volto. Slime sempre volta.
