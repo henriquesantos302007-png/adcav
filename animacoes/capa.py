@@ -5,11 +5,11 @@ from puppet import Puppet
 # episodio: cena, segundo, altura do centro (0-1280), zoom, desvio x, linha branca, linha amarela, maos da Kenia, maos da Lumi
 A=((492,735),(735,330));C=((200,340),(575,350));D=((262,815),(560,340))
 CAPAS=dict(varginha=(3,2.2,330,1.25,0,'ELAS VIRAM','UM ET?!',A,C),bermudas=(2,2.7,330,1,-45,'6 AVIÕES','SUMIRAM?!',A,C),
- earhart=(1,2,330,1.35,0,'ELA SUMIU','VOANDO?!',A,D),natal=(9,3,330,1.3,0,'O NATAL PAROU','A GUERRA?!',A,C),navio=(0,2,300,1,0,'CADÊ','TODO MUNDO?!',A,C))
+ earhart=(1,2,330,1.35,0,'ELA SUMIU','VOANDO?!',A,D),natal=(9,3,330,1.3,0,'O NATAL PAROU','A GUERRA?!',A,C),navio=(0,2,315,1.08,0,'TODOS','SUMIRAM?!',A,C))
 def capa(ep):
     cena,u,cy,zoom,dx,t1,t2,mk,ml=CAPAS[ep];tmp=f'{ep}/capa-fundo.jpg'
     subprocess.run(['node','capa.js',ep,*map(str,(cena,u,cy,zoom,dx)),tmp],check=True);im=cv2.imread(tmp).astype(np.float32);os.remove(tmp);assert im.shape[:2]==(1920,1080)
-    if im[:900].mean()<70:im=255*(im/255)**.68     # cenas de noite: clareia para se ver no telemovel
+    if im[:900].mean()<70:im=255*(im/255)**(.48 if ep=='navio' else .68)     # cenas de noite: clareia para se ver no telemovel
     im[1000:]*=np.linspace(1,.55,920)[:,None,None]
     z=dict(mw=.6,mouth=.8,wide=1.4,blink=0,look=0,lean=0,hip=0,bounce=0,nod=0,hair=1,drag=0,glow=.9);s=.95
     for n,h,tx,tilt,cor in(('kenia',mk,-290,-5,(255,150,90)),('lumi',ml,400,5,(255,95,190))):
