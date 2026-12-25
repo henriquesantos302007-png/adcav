@@ -29,7 +29,7 @@ As linhas **IMAGEM** são o material a procurar, ainda sujeito a existir com lic
 
 **IMAGEM:** fotos do interior: salão, sala de jantar, janelas panorâmicas.
 
-**Lumi:** Tinha salão, bar e umas janelas enormes, inclinadas pra baixo. Dava pra ver o oceano passando debaixo dos pés.
+**Lumi:** Tinha salão, bar e umas janelas enormes, que até abriam em pleno voo. Dava pra ver o oceano passando lá embaixo.
 **Keni:** Tá, eu ia passar a viagem inteira nessa janela.
 **Lumi:** E era rápido pra época. A primeira viagem até Nova York levou cerca de dois dias e meio, bem menos que de navio.
 **Keni:** Já quero uma passagem.
@@ -143,7 +143,7 @@ Sem planos de vítimas.
 **Keni:** E sabotagem? Era um símbolo nazista...
 **Lumi:** Foi investigado. Nunca apareceu prova, e a maioria dos especialistas acha improvável.
 **Keni:** Então ninguém tem certeza absoluta?
-**Lumi:** Ninguém. O vazamento nunca foi comprovado.
+**Lumi:** Da faísca, quase. O que ninguém sabe até hoje é por que o gás vazou.
 
 ## 10. O fim de uma era
 
@@ -162,7 +162,7 @@ Sem planos de vítimas.
 
 ## Factos e fontes
 
-Confirmados em resumos de pesquisa; as páginas completas estão bloqueadas nesta rede.
+Airships.net (interiores e desastre) e as páginas da Wikipedia do desastre e de Werner Franz foram consultadas; os restantes factos vêm de resumos de pesquisa.
 
 | Facto | Fonte |
 |---|---|
@@ -178,7 +178,7 @@ Confirmados em resumos de pesquisa; as páginas completas estão bloqueadas nest
 | Causas e sabotagem | https://www.smithsonianmag.com/smithsonian-institution/80th-anniversary-hindenburg-disaster-mysteries-remain-180963107/ |
 | Fim do Graf Zeppelin | https://en.wikipedia.org/wiki/LZ_127_Graf_Zeppelin |
 
-**A confirmar nas páginas completas:** inclinação das janelas, cordas já lançadas antes do fogo, hora exata (19h25).
+Confirmado em https://www.airships.net/hindenburg/disaster/: cordas lançadas às 19h21, fogo às 19h25. As janelas abriam em voo (página dos interiores).
 
 **Direitos:** não usar o áudio original de Morrison sem verificar; as fontes divergem sobre se é livre. A Lumi conta a frase.
 Confirmar a licença de cada imagem antes de a usar.
