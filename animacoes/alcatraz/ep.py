@@ -1,7 +1,7 @@
 """A fuga de Alcatraz, 1962 (conta a Kenia). Cenas em world.js. Ninguem sabe se sobreviveram: nao afirmar."""
 import numpy as np
 from falas import monta
-FALAS=[('kenia','Três homens fugiram de uma das prisões mais vigiadas do mundo. E sabe com o quê? Colheres!'),('lumi','Colheres? Como assim?'),
+FALAS=[('kenia','Três homens fugiram de uma das prisões mais vigiadas do mundo. E sabe como eles abriram a parede? Com colheres!'),('lumi','Colheres? Como assim?'),
 ('kenia','Foi em junho de 1962, em Alcatraz, uma prisão numa ilha, cercada de água gelada.'),('lumi','E dava pra sair de lá?'),
 ('kenia','Por seis meses, eles cavaram a parede da cela. E escondiam o buraco com papelão pintado!'),('lumi','E os guardas não viam nada?'),
 ('kenia','Eles fizeram cabeças falsas, com cabelo de verdade, e deixaram na cama! O guarda achou que eles estavam dormindo.'),('lumi','Que genial! Mas e o mar?'),
