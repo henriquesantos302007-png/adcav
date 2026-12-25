@@ -31,4 +31,5 @@ Cada video: confirmar factos, texto, vozes, cenas, render, verificar, commit + p
 6. Praga da danca de 1518 (Lumi) - postar no Carnaval (9/02/2027)
 7. Operacao Prato, Colares 1977 (Kenia) - 50 anos em 20/10/2027
 - [x] Extra: Chegada dos portugueses ao Brasil, 1500 (Kenia conta) -> cabral/
-- [x] Mascaras de chumbo, Niteroi 1966 (Lumi conta) -> mascaras/ | proximo narrador: Kenia
+- [x] Mascaras de chumbo, Niteroi 1966 (Lumi conta) -> mascaras/
+- [ ] Fuga de Alcatraz, 1962 (Kenia conta) -> alcatraz/ : roteiro, cenas e capa prontos; faltam kenia.mp3 e lumi.mp3
