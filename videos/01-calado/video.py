@@ -22,7 +22,7 @@ def spr(im):
 def paste(f,s,cx,cy,k=1.,op=1.,add=False):
     if k<=.02 or op<=.01: return
     h,w=max(1,round(s.shape[0]*k)),max(1,round(s.shape[1]*k)); r=cv2.resize(s,(w,h),interpolation=cv2.INTER_AREA if k<1 else cv2.INTER_LINEAR)*op
-    x,y=round(cx-w/2),round(cy-h/2); x0,y0,x1,y1=max(x,0),max(y,0),min(x+w,1080),min(y+h,1920)
+    x,y=round(cx-w/2),round(cy-h/2); x0,y0,x1,y1=max(x,0),max(y,0),min(x+w,f.shape[1]),min(y+h,f.shape[0])
     if x0>=x1 or y0>=y1: return
     r=r[y0-y:y1-y,x0-x:x1-x]; f[y0:y1,x0:x1]=r[...,:3]+f[y0:y1,x0:x1]*(1 if add else 1-r[...,3:])
 def text(parts,size,stroke,weight='ExtraBold'):
