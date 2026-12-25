@@ -58,12 +58,12 @@ def folha(d,S):
     for a,b in((40,300),(350,640)): d.rounded_rectangle([44*S,a*S,(FW-44)*S,b*S],10*S,fill=(24,62,150)); d.rounded_rectangle([56*S,(a+12)*S,(FW-56)*S,(b-12)*S],8*S,fill=(46,104,214))
     d.ellipse([(FW-50)*S,322*S,(FW-22)*S,350*S],fill=(255,206,96))
 FOL=img(FW,FH,folha); LUZ=np.zeros((480,270),'f4'); cv2.fillPoly(LUZ,[np.array([(92,246),(178,246),(290,480),(-20,480)])],1); LUZ=cv2.resize(cv2.GaussianBlur(LUZ,(0,0),12),(1080,1920))[...,None]
-def cartao(n,env):
+def cartao(n,env,msg='NEGOCIAR',tam=60):
     def f(d,S):
         d.rounded_rectangle([4*S,4*S,756*S,456*S],52*S,fill=ESC); d.rounded_rectangle([12*S,12*S,748*S,448*S],46*S,fill=(24,28,58))
         d.ellipse([44*S,38*S,112*S,106*S],fill=(46,124,246)); d.polygon([((78+x*.42)*S,(72+y*.5)*S) for x,y in((-52,-20),(-26,4),(0,-32),(26,4),(52,-20),(40,28),(-40,28))],fill=BR); d.text((132*S,72*S),'Direct',font=font(42*S,'Bold'),fill=BR,anchor='lm'); d.line([12*S,126*S,748*S,126*S],fill=(48,56,100),width=3*S)
-        if env: d.rounded_rectangle([300*S,164*S,716*S,266*S],50*S,fill=(46,124,246)); d.text((508*S,215*S),'NEGOCIAR',font=font(60*S),fill=BR,anchor='mm')
-        d.rounded_rectangle([40*S,332*S,720*S,416*S],42*S,fill=(44,50,92)); s='' if env else 'NEGOCIAR'[:n]
+        if env: d.rounded_rectangle([300*S,164*S,716*S,266*S],50*S,fill=(46,124,246)); d.text((508*S,215*S),msg,font=font(tam*S),fill=BR,anchor='mm')
+        d.rounded_rectangle([40*S,332*S,720*S,416*S],42*S,fill=(44,50,92)); s='' if env else msg[:n]
         d.text((76*S,374*S),s or 'Mensagem...',font=font(44*S,'Bold'),fill=BR if s else (132,142,186),anchor='lm'); d.ellipse([644*S,340*S,712*S,408*S],fill=(46,124,246)); d.polygon([(664*S,360*S),(700*S,374*S),(664*S,390*S),(672*S,374*S)],fill=BR)
     return img(760,460,f)
 CT=[cartao(i,0) for i in range(9)]+[cartao(8,1)]

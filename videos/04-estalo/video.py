@@ -113,17 +113,20 @@ def mundo(k,t):
         k=pop(DM,99,t); n=0 if t<T[39] else min(8,1+int((t-T[39])/max(.03,(T[40]-T[39])/8))); env=t>=T[41]+.05; paste(b,v.GL,540,510,1.4*k,.7,True); paste(b,v3.CT[9 if env else n],540,500,k*(1+.05*max(0,1-abs(t-T[41]-.15)/.12)))
     return b
 ENV=c.envelope(VOZ,None); MOUTH,_=c.timeline(ENV); BL=[34,100,168,232,300,372,440,510,570]
-def frame(f):
-    t=f/FPS; feitos=[(s,k) for s,k in SNAP if s<=t]; s,k=feitos[-1] if feitos else (-9,0); a=t-s; b=mundo(k,t); ant_k=feitos[-2][1] if len(feitos)>1 else 0
-    vel=.34 if s not in(S0,S0+r3) else min(.3,r3*.8)
+def troca(b,velho,a,vel,t):                          # a = segundos desde o estalo
     if a<vel:                                           # onda de choque sai da mao e troca o mundo
-        r=2100*(a/vel)**1.5+60; old=mundo(ant_k,t); mk=np.clip((r-ONDA)/26+.5,0,1)[...,None]; an=np.exp(-((ONDA-r)/46)**2)[...,None]
+        r=2100*(a/vel)**1.5+60; old=velho(); mk=np.clip((r-ONDA)/26+.5,0,1)[...,None]; an=np.exp(-((ONDA-r)/46)**2)[...,None]
         z=1+.10*a/vel; old=cv2.warpAffine(old,np.float32([[z,0,(1-z)*MAO[0]],[0,z,(1-z)*MAO[1]]]),(W,H),borderMode=cv2.BORDER_REFLECT); b=old*(1-mk)+b*mk+an*np.array([255,225,150],'f4')*1.2
     p=max(0,1-a/.42)
-    if p and feitos:                                    # soco de zoom, tremor e separacao de cor
+    if p:                                    # soco de zoom, tremor e separacao de cor
         z=1+.16*p*p; b=cv2.warpAffine(b,np.float32([[z,0,(1-z)*540+8*p*sin(90*t)],[0,z,(1-z)*900+12*p*cos(70*t)]]),(W,H),borderMode=cv2.BORDER_REFLECT); n=int(16*p)
         if n: b[...,0]=np.roll(b[...,0],n,1); b[...,2]=np.roll(b[...,2],-n,1); b[:,:n]=b[:,n:n+1]; b[:,-n:]=b[:,-n-1:-n]
         b=b+45*max(0,1-a/.1)
+    return b
+def frame(f):
+    t=f/FPS; feitos=[(s,k) for s,k in SNAP if s<=t]; s,k=feitos[-1] if feitos else (-9,0); a=t-s; b=mundo(k,t); ant_k=feitos[-2][1] if len(feitos)>1 else 0
+    vel=.34 if s not in(S0,S0+r3) else min(.3,r3*.8)
+    if feitos: b=troca(b,lambda:mundo(ant_k,t),a,vel,t)
     x=int(round((t-V)*FPS)); o=float(MOUTH[x]) if 0<=x<len(MOUTH) else 0.
     PF=[(round(q*FPS),j) for q,j in POSES]; ps=[j for q,j in PF if q<=f][-1]; near=min((f-q for q,_ in PF[1:]),key=abs); sq,hop,pp=c.popcurve(near)
     jj=max([max(0,1-abs(t-s2-.04)/.12) for s2,_ in SNAP]+[max(0,1-abs(t-f2-.04)/.1)*.6 for f2 in FALHA]); sq+=.035*jj
