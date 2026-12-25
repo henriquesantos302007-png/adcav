@@ -1,4 +1,4 @@
-"""Video 02 do Rei Calado. Trocar a voz: por voz.mp3/voz.wav aqui, correr tempos.py e depois video.py."""
+"""Video 02 do Rei Calado. Trocar a voz: por voz.mp3/voz.wav aqui, correr tempos.py <modelo> . 17 e depois video.py."""
 import sys,os,glob,json,subprocess,importlib.util
 from math import sin,cos,pi
 HERE=os.path.dirname(os.path.abspath(__file__)); sp=importlib.util.spec_from_file_location('v01',HERE+'/../01-calado/video.py'); v=importlib.util.module_from_spec(sp); sp.loader.exec_module(v)
