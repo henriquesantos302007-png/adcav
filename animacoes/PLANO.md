@@ -34,6 +34,7 @@ Cada video: confirmar factos, texto, vozes, cenas, render, verificar, commit + p
 - [x] Mascaras de chumbo, Niteroi 1966 (Lumi conta) -> mascaras/
 - [x] Fuga de Alcatraz, 1962 (Kenia conta) -> alcatraz/
 - [x] Cacareco, 1959 (Lumi conta) -> cacareco/
+- [x] Pepsi 349, Filipinas 1992 (Kenia conta) -> pepsi/
 
-## Proximos 5 (textos em proximos.py, a espera das vozes)
-1 Mona Lisa 1911 (Lumi), 2 D.B. Cooper 1971 (Kenia), 3 Roanoke 1590 (Lumi), 4 Colares 1977 (Kenia), 5 Pepsi 349 1992 (Kenia)
+## Proximos 4 (textos em proximos.py, a espera das vozes)
+1 Mona Lisa 1911 (Lumi), 2 D.B. Cooper 1971 (Kenia), 3 Roanoke 1590 (Lumi), 4 Colares 1977 (Kenia)
