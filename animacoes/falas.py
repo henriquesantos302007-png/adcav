@@ -33,12 +33,12 @@ def monta(F):
     r=random.Random(len(F)*7+len(F[0][1]));last={};PO=[]
     def pose(n,ops):
         p=r.choice([o for o in ops if o not in last.get(n,())]);last[n]=(last.get(n,())+(p,))[-3:];return p
-    FA=['a','l','r','chest','both','up','shrug','chin','hairL','hairR'];OU=['rest','chin','hairL','hairR','both']
+    FA=['a','l','r','chest','both','up','shrug','chin','hairL','hairR','cheer','dance'];OU=['chin','hairL','hairR','both','shrug','chest','cheer','dance']
     for i,(w,a,b) in enumerate(LN):
         o='lumi' if w=='kenia' else 'kenia';ex=dict(lumi=['cheek'],kenia=['hip']);t=0
-        while t<max(.1,b-a-.5):PO.append((w,i,round(t,2),pose(w,FA+ex[w]+(['point'] if w=='lumi' else [])),r.choice((-1,1))*r.choice((2,3,4,5)),r.randint(-12,12)));t+=r.uniform(1.0,1.6)
+        while t<max(.1,b-a-.5):PO.append((w,i,round(t,2),pose(w,FA+ex[w]+(['point'] if w=='lumi' else [])),r.choice((-1,1))*r.choice((2,3,4,5)),r.randint(-12,12)));t+=r.uniform(.75,1.15)
         t=.3
-        while t<b-a-.4:PO.append((o,i,round(t,2),pose(o,OU+ex[o]),r.choice((-1,1))*r.choice((2,3,4)),r.randint(-6,6)));t+=r.uniform(2.2,3.2)
+        while t<b-a-.4:PO.append((o,i,round(t,2),pose(o,OU+ex[o]),r.choice((-1,1))*r.choice((2,3,4)),r.randint(-6,6)));t+=r.uniform(1.2,1.9)
     CL=[1 if b-a<3.2 else int(i%3==0) for i,(w,a,b) in enumerate(LN)];CL[-1]=0
     def quando(T,i,p=None):   # instante, no video, da palavra p da fala i
         return T[i] if p is None else next(T[i]+x[0]-LN[i][1] for x in seg[i][1] if nrm(x[2]).startswith(nrm(p)))

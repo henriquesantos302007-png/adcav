@@ -74,8 +74,8 @@ def caption(im,t,caps):
             if s!=1:L=L.resize((int(1080*s),int(220*s)),2)
             im.paste(L,(540-L.width//2,745-L.height//2),L);return
 # gestos: (fala, segundos dentro da fala, mao esq, mao dir, inclinacao cabeca, corpo)
-G={'kenia':dict(rest=REST['kenia'],a=((300,570),(998,570)),l=((290,520),(806,735)),r=((492,735),(1000,500)),chest=((560,590),(850,700)),both=((585,560),(715,570)),up=((492,735),(930,300)),hairL=((425,335),(806,735)),hairR=((492,735),(868,335)),chin=((492,735),(735,330)),shrug=((290,470),(1010,470)),hip=((590,600),(806,735))),
-   'lumi':dict(rest=REST['lumi'],a=((80,590),(870,590)),l=((70,540),(688,815)),r=((262,815),(880,520)),chest=((470,570),(690,800)),both=((400,560),(540,570)),up=((262,815),(800,300)),hairL=((190,335),(688,815)),hairR=((262,815),(650,330)),cheek=((345,350),(575,350)),chin=((262,815),(560,350)),shrug=((70,490),(880,490)),point=((262,815),(500,610)))}
+G={'kenia':dict(rest=REST['kenia'],a=((300,570),(998,570)),l=((290,520),(806,735)),r=((492,735),(1000,500)),chest=((560,590),(850,700)),both=((585,560),(715,570)),up=((492,735),(930,300)),hairL=((425,335),(806,735)),hairR=((492,735),(868,335)),chin=((492,735),(735,330)),shrug=((290,470),(1010,470)),hip=((590,600),(806,735)),cheer=((375,300),(925,300)),dance=((330,430),(970,640))),
+   'lumi':dict(rest=REST['lumi'],a=((80,590),(870,590)),l=((70,540),(688,815)),r=((262,815),(880,520)),chest=((470,570),(690,800)),both=((400,560),(540,570)),up=((262,815),(800,300)),hairL=((190,335),(688,815)),hairR=((262,815),(650,330)),cheek=((345,350),(575,350)),chin=((262,815),(560,350)),shrug=((70,490),(880,490)),point=((262,815),(500,610)),cheer=((150,300),(800,300)),dance=((90,450),(850,680)))}
 def ease(x):x=np.clip(x,0,1);return 1+2.2*(x-1)**3+1.2*(x-1)**2
 class Act:
     def __init__(s,n,L):
@@ -86,16 +86,26 @@ class Act:
         _,p,a,b=s.K[i];h=np.float32(G[s.n][p])
         if 'hair' in p:   # passa a mao pelo cabelo, de cima para baixo
             j=0 if p[-1]=='L' else 1;c=.5-.5*np.cos((t-s.K[i][0])*2.7);h[j]+=np.float32([(-22 if j==0 else 22)*c,(170 if s.n=='lumi' else 150)*c])
+        elif p in('up','cheer'):c=np.sin(t*11);h[1]+=np.float32([42*c,14*abs(c)]);h[0]+=np.float32([-42*c,14*abs(c)])*(p=='cheer')     # acena
+        elif p=='dance':c=np.sin(t*7);h[0,1]+=90*c;h[1,1]-=90*c
         return h,a,b,('hair' in p)
     def at(s,f):
         t=f/FPS;i=max(0,sum(k[0]<=t for k in s.K)-1);h,a,b,hr=s.tgt(i,t);hr=float(hr)
         if i:
             e=float(ease((t-s.K[i][0])/.42));H,A,B,R=s.tgt(i-1,t);h=H+(h-H)*e;a=A+(a-A)*e;b=B+(b-B)*e;hr=R+(hr-R)*min(1,max(0,e))
         E=float(s.E[f]);tk=float(s.talk[f]);w=1 if s.n=='kenia' else 1.35;h=h.copy()
-        bt=np.sin(t*7.2*w);h[0]+=np.float32([6*np.sin(t*5.1),12*bt])*tk*(1-hr)+np.float32([3*np.sin(t*1.3),4*np.sin(t*1.9)]);h[1]+=np.float32([6*np.sin(t*4.7+1),12*np.sin(t*7.2*w+1.3)])*tk*(1-hr)+np.float32([3*np.sin(t*1.5),4*np.sin(t*1.7)])
+        bt=np.sin(t*7.2*w);h[0]+=np.float32([14*np.sin(t*5.1),26*bt])*tk*(1-hr)+np.float32([3*np.sin(t*1.3),4*np.sin(t*1.9)]);h[1]+=np.float32([14*np.sin(t*4.7+1),26*np.sin(t*7.2*w+1.3)])*tk*(1-hr)+np.float32([3*np.sin(t*1.5),4*np.sin(t*1.7)])
         bl=max(float(np.interp(abs(t-q),(0,.05,.15),(1,1,0))) for q in s.B);side=1 if s.n=='kenia' else -1
         spk=[w_ for (w_,_,_),t0 in zip(LN,T0) if t0-.1<=t]or['kenia'];me=spk[-1]==s.n
-        return dict(handL=h[0],handR=h[1],mouth=E,mw=float(s.C[f]),blink=bl,wide=.9*max(0,E-.75)*3+(.5 if abs(a)>=4 else 0),look=side*(1.5+3.5*np.sin(t*.9)*.4) if me else side*5,
+        # corpo inteiro: passinho a cada gesto, pulo ao comecar a falar (e de susto quando a outra comeca), balanco
+        lado=lambda j:side*(12+3.4*s.K[j][3]);q=min(1,(t-s.K[i][0])/.36) if i else 1;v=q*q*(3-2*q);px=lado(i)*v+lado(max(0,i-1))*(1-v);hop=36*np.sin(np.pi*q);sq=0
+        for (m,_,_),t0 in zip(LN,T0):
+            d=t-t0+.04;A=(1. if m==s.n else .5)
+            if 0<=d<.12:sq-=.055*A*np.sin(np.pi*d/.12)
+            elif .12<=d<.5:c=np.sin(np.pi*(d-.12)/.38);hop=max(hop,62*A*c);sq+=.045*A*c
+            elif .5<=d<.68:sq-=.05*A*np.sin(np.pi*(d-.5)/.18)
+        rot=(1.6+2.2*tk)*np.sin(t*(3.1 if me else 2.1)+w)
+        return dict(px=px,hop=hop,sq=sq,rot=rot,handL=h[0],handR=h[1],mouth=E,mw=float(s.C[f]),blink=bl,wide=.9*max(0,E-.75)*3+(.5 if abs(a)>=4 else 0),look=side*(1.5+3.5*np.sin(t*.9)*.4) if me else side*5,
           tilt=a+1.8*np.sin(t*1.1+w)+tk*2*np.sin(t*4.1*w),lean=b+5*np.sin(t*.8+w)+tk*6*np.sin(t*2.6*w),hip=8*np.sin(t*1.25*w)+tk*8*np.sin(t*2.6*w+1),
           bounce=tk*7*abs(np.sin(t*3.6*w)),nod=E*7+(0 if me else 4*np.sin(t*2.2)**8*2),hair=1+.5*tk+.5*hr,drag=hr*6*np.sin(t*2.7),glow=.3+E if me else .15,me=me)
 CX={'kenia':655,'lumi':452};PX={'kenia':268,'lumi':800};SZ=.80
@@ -120,8 +130,9 @@ def frame(f,A,caps):
     for n in sorted(A,key=lambda n:st[n]['me']):
         o=st[n];r=P[n].render(t,o);s=SZ*z;tx=540+(PX[n]-cx)*z-CX[n]*s;ty=1290+(1822-cy)*z-1225*s
         r[...,:3]=255*(r[...,:3]/255)**(.80 if n=='lumi' else .92);r[...,:3]*=r[...,3:]/255
-        r=cv2.warpAffine(r,np.float32([[s,0,tx],[0,s,ty]]),(1080,1920),flags=cv2.INTER_AREA);a=r[...,3:]/255
-        sh=np.zeros((480,270),np.float32);cv2.ellipse(sh,(int((tx+CX[n]*s)/4),int((ty+1226*s)/4)),(int(76*s),int(9*s)),0,0,360,.6,-1);im*=1-cv2.resize(cv2.GaussianBlur(sh,(0,0),3),(1080,1920))[...,None]
+        c,q=np.cos(np.radians(o['rot'])),np.sin(np.radians(o['rot']));sx,sy=s*(1-o['sq']*.7),s*(1+o['sq']);fx=tx+CX[n]*s+o['px']*z;fy=ty+1225*s;tx=fx-CX[n]*s;gy=fy-o['hop']*z
+        r=cv2.warpAffine(r,np.float32([[sx*c,-sy*q,fx-sx*c*CX[n]+sy*q*1225],[sx*q,sy*c,gy-sx*q*CX[n]-sy*c*1225]]),(1080,1920),flags=cv2.INTER_AREA);a=r[...,3:]/255
+        sh=np.zeros((480,270),np.float32);cv2.ellipse(sh,(int((tx+CX[n]*s)/4),int((ty+1226*s)/4)),(int(76*s*(1-o['hop']/220)),int(9*s)),0,0,360,.6,-1);im*=1-cv2.resize(cv2.GaussianBlur(sh,(0,0),3),(1080,1920))[...,None]
         if o['me']:   # halo de quem fala
             q=cv2.resize(cv2.GaussianBlur(cv2.resize(a[...,0],(270,480),interpolation=3),(0,0),8),(1080,1920))[...,None];im+=q*np.array(COL[n][::-1],np.float32)*(.16+.22*o['mouth'])
         im=im*(1-a)+r[...,:3]*(1 if o['me'] else .80)
