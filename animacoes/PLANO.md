@@ -33,6 +33,7 @@ Cada video: confirmar factos, texto, vozes, cenas, render, verificar, commit + p
 - [x] Extra: Chegada dos portugueses ao Brasil, 1500 (Kenia conta) -> cabral/
 - [x] Mascaras de chumbo, Niteroi 1966 (Lumi conta) -> mascaras/
 - [x] Fuga de Alcatraz, 1962 (Kenia conta) -> alcatraz/
+- [x] Cacareco, 1959 (Lumi conta) -> cacareco/
 
-## Proximos 6 (textos em proximos.py, a espera das vozes)
-1 Mona Lisa 1911 (Lumi), 2 D.B. Cooper 1971 (Kenia), 3 Roanoke 1590 (Lumi), 4 Colares 1977 (Kenia), 5 Cacareco 1959 (Lumi), 6 Pepsi 349 1992 (Kenia)
+## Proximos 5 (textos em proximos.py, a espera das vozes)
+1 Mona Lisa 1911 (Lumi), 2 D.B. Cooper 1971 (Kenia), 3 Roanoke 1590 (Lumi), 4 Colares 1977 (Kenia), 5 Pepsi 349 1992 (Kenia)
