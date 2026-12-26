@@ -1,8 +1,5 @@
-import{T,sin,cos,PI,abs,min,max,cl,es,rnd,M,add,box,cyl,sph,rope,cam,sprite,person,idle,lights,canvas,letra,planks,nuvem}from'kit';
+import{T,sin,cos,PI,abs,min,max,cl,es,rnd,M,add,box,cyl,sph,rope,cam,sprite,person,idle,lights,canvas,letra,planks,nuvem,DS,MAD,BR,basic,braco,pula,gente,cartaz,rua,predios,sala,confete}from'kit';
 export const shots=[];
-const DS={side:T.DoubleSide},MAD=M(0x9a6a40),BR=M(0xf4efe2),basic=(c,o={})=>new T.MeshBasicMaterial({color:c,...o});
-const braco=(p,i,x,f,z)=>{const a=p.arm[i];a.rotation.x=x;if(z!=null)a.rotation.z=a.s*z;a.f.rotation.x=f};
-const pula=(p,u,k,h=.16)=>{p.position.y=h*abs(sin(u*5+k))};
 // a Cacareco, virada para +z
 function rino(){const g=new T.Group(),c=M(0x8a8c9c,{roughness:.8}),e=M(0x6c6e80,{roughness:.85}),ch=M(0xf0e4c4,{roughness:.45}),pr=M(0x15131c,{roughness:.2}),b=new T.Group();g.add(b);g.b=b;
  const q=sph(b,c,.6,0,1.02,-.1,32);q.scale.set(1,.93,1.5);const o=sph(b,c,.5,0,1.15,.5,28);o.scale.set(1,1,.95);for(const z of[-.5,.1]){const d=add(b,new T.TorusGeometry(.565,.022,8,40),e,0,1.03,z);d.scale.set(1,.97,1)}
@@ -16,13 +13,6 @@ function rino(){const g=new T.Group(),c=M(0x8a8c9c,{roughness:.8}),e=M(0x6c6e80,
 const vive=(r,u,fala=.5)=>{r.b.scale.set(1+.012*sin(u*3),1+.02*sin(u*3),1);r.b.position.y=.02*sin(u*3);r.h.rotation.set(.09*sin(u*2.3),.28*sin(u*1.3),.08*sin(u*1.7));r.ore.forEach((a,i)=>a.rotation.z=-a.s*(.35+.3*max(0,sin(u*4+i*1.5))));r.rabo.rotation.z=.6*sin(u*6);r.mo.scale.y=.3+.5*fala*abs(sin(u*5))};
 const danca=(r,u)=>r.leg.forEach((l,i)=>{l.position.y=.75+.1*max(0,sin(u*8+(i%3?PI:0)))});
 const anda=(r,u)=>r.leg.forEach((l,i)=>l.rotation.x=.45*sin(u*8+(i%3?PI:0)));
-const ROUPA=[0xc84848,0x3a78b8,0xe0b048,0x4a9468,0xa860a0,0xe08040,0x5a68a8],CAB=[0x2a1a12,0x5a3a20,0x1c1410,0x86868a,0x6a4424],PELE=[0xe8b48c,0x9a6240,0xf0c09c,0x6e4530,0xd89c74];
-const gente=(i,o={})=>i%3==1?person({top:ROUPA[i%7],trim:0xfff4e0,dress:1,bun:1,hair:CAB[i%5],skin:PELE[(i*2)%5],...o}):person({top:ROUPA[i%7],pant:0x34384c,long:1,hair:CAB[i%5],skin:PELE[(i*2)%5],...o});
-const cartaz=(t,w,h,fs,cor='#fff8e4',ct='#a02838')=>{const W=512,Y=W*h/w|0;return add(new T.Group(),new T.PlaneGeometry(w,h),M(0xffffff,{...DS,roughness:.9,map:canvas(W,Y,g=>{g.fillStyle=cor;g.fillRect(0,0,W,Y);g.strokeStyle=ct;g.lineWidth=14;g.strokeRect(12,12,W-24,Y-24);g.fillStyle=ct;g.textAlign='center';g.textBaseline='middle';g.font=`900 ${fs}px Inter`;g.fillText(t,W/2,Y/2+4)})}))};
-const rua=(chao=0x6f9a5c,ceu=['#4a9ae0','#c4e6f8'])=>{const s=new T.Scene();s.background=canvas(8,512,g=>{const q=g.createLinearGradient(0,0,0,512);q.addColorStop(0,ceu[0]);q.addColorStop(.25,ceu[1]);g.fillStyle=q;g.fillRect(0,0,8,512)});s.fog=new T.Fog(new T.Color(ceu[1]),14,60);const c=add(s,new T.PlaneGeometry(90,60),M(chao,{roughness:1}),0,0,0);c.rotation.x=-PI/2;lights(s,0xd8e4ff,0xfff0d0,2.9,[-4,8,7],7);return s};
-const predios=(s,z=-12)=>{for(let i=0;i<11;i++){const h=3+(i*37%5)*1.1,x=(i-5)*2.1,m=M([0xd8c0a0,0xc8a890,0xb8b4b0,0xe0d0b0][i%4]);box(s,m,1.9,h,1.5,x,h/2,z-(i%3)*.8);for(let a=0;a<3;a++)for(let b=0;b<h/.9-1;b++)box(s,M(0x5a7088),.3,.42,.05,x-.55+a*.55,.8+b*.85,z-(i%3)*.8+.77)}};
-const sala=(cor,chao)=>{const s=new T.Scene();s.background=new T.Color(cor);const w=add(s,new T.PlaneGeometry(20,9),M(cor),0,4,-2.4);w.castShadow=false;const c=add(s,new T.PlaneGeometry(24,18),M(0xffffff,{map:planks(chao,chao,6,6)}),0,0,4);c.rotation.x=-PI/2;lights(s,0xdcd4f0,0xffe4c0,2.6,[-3,6,6],6);return s};
-const confete=(s,n=70)=>{const P=Array.from({length:n},(_,i)=>{const o=add(s,new T.PlaneGeometry(.075,.05),basic([0xff5a6a,0xffd040,0x50c8f0,0x70d870,0xffffff][i%5],DS),(rnd()-.5)*4.4,0,(rnd()-.4)*2.4);o.castShadow=false;o.f=rnd();return o});return u=>P.forEach((o,i)=>{o.position.y=3.3*(1-(u*.33+o.f)%1);o.rotation.set(u*4+i,u*3+i,0)})};
 const urna=()=>{const g=new T.Group(),m=M(0xb07a48);box(g,m,1.1,.95,.8,0,.475,0);box(g,M(0x8a5c34),1.2,.1,.9,0,.98,0);box(g,M(0x1c1210),.6,.012,.1,0,1.034,0);const c=cartaz('VOTOS',.8,.34,128);c.position.set(0,.5,.41);g.add(c);return g};
 // 0 comicio da Cacareco
 {const s=rua(0xb0a898);predios(s);box(s,MAD,3.3,.35,2.6,0,.175,-.7);const r=rino();r.position.set(0,.35,-1);r.scale.setScalar(.92);s.add(r);const fx=add(r.b,new T.TorusGeometry(.63,.055,8,44),M(0xffd040),0,1.05,.27);fx.rotation.set(.15,.45,0);const P=[0,1,2,3].map(i=>{const p=gente(i);p.position.set([-1.75,1.75,-1.25,1.3][i],0,[-.6,-.7,.75,.75][i]);p.scale.setScalar(.82);p.x=i;s.add(p);return p});

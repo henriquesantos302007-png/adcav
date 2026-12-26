@@ -1,5 +1,5 @@
 // Pecas partilhadas pelos episodios: texto, mapa real, avioes, ceu e mar.
-import{T,R,sin,cos,PI,abs,min,max,cl,es,rnd,M,add,box,cyl,sph,rope,cam,planks,sprite,sea,stars,lights,mist}from'./lib.js';
+import{T,R,sin,cos,PI,abs,min,max,cl,es,rnd,M,add,box,cyl,sph,rope,cam,planks,sprite,sea,stars,lights,mist,person}from'./lib.js';
 export*from'./lib.js';
 export const canvas=(w,h,f)=>{const k=document.createElement('canvas');k.width=w;k.height=h;f(k.getContext('2d'));const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
 // texto que flutua, sempre virado para a camara (h = altura no mundo)
@@ -28,3 +28,14 @@ export function mar([alto,hor,agua],{amb=0x9aa8e0,luz=0xffd0a0,ki=2.6,pos=[-8,9,
 export function nuvem(s,x,y,z,e=1,cor=0xffffff,op=1){const g=new T.Group(),m=M(cor,{roughness:1,transparent:op<1,opacity:op,emissive:cor,emissiveIntensity:.12});for(const[a,b,c,r]of[[0,0,0,.8],[.8,-.1,.1,.6],[-.8,-.1,0,.62],[.35,.35,-.1,.6],[-.35,.25,.15,.55],[1.35,-.2,0,.4],[-1.35,-.2,0,.4]]){const q=sph(g,m,r,a,b,c,18);q.castShadow=false}g.position.set(x,y,z);g.scale.setScalar(e);s.add(g);return g}
 // navio de carga (proa em +x)
 export function cargueiro(cor=0x4a3438){const b=new T.Group(),ca=M(cor),br=M(0xe4e4ea),h=new T.Shape();h.moveTo(-2.6,0);h.lineTo(2.3,0);h.lineTo(3,1);h.lineTo(-2.7,1);add(b,new T.ExtrudeGeometry(h,{depth:1.1,bevelEnabled:true,bevelSize:.06,bevelThickness:.08}),ca,0,-.5,-.55);box(b,br,1.3,.9,.9,-1.5,1.0,0);box(b,br,.9,.5,.8,-1.4,1.65,0);cyl(b,M(0xb03a30),.2,.22,.9,-1.9,2.1,0);cyl(b,ca,.04,.05,1.9,1,1.4,0);for(let i=0;i<4;i++)sph(b,new T.MeshBasicMaterial({color:0xffd070}),.07,-2+i*.32,1.1,.47,10);return b}
+// ---------- gente, rua, sala e festa
+export const DS={side:T.DoubleSide},MAD=M(0x9a6a40),BR=M(0xf4efe2),basic=(c,o={})=>new T.MeshBasicMaterial({color:c,...o});
+export const braco=(p,i,x,f,z)=>{const a=p.arm[i];a.rotation.x=x;if(z!=null)a.rotation.z=a.s*z;a.f.rotation.x=f};
+export const pula=(p,u,k,h=.16)=>{p.position.y=h*abs(sin(u*5+k))};
+const ROUPA=[0xc84848,0x3a78b8,0xe0b048,0x4a9468,0xa860a0,0xe08040,0x5a68a8],CAB=[0x2a1a12,0x5a3a20,0x1c1410,0x86868a,0x6a4424],PELE=[0xe8b48c,0x9a6240,0xf0c09c,0x6e4530,0xd89c74];
+export const gente=(i,o={})=>i%3==1?person({top:ROUPA[i%7],trim:0xfff4e0,dress:1,bun:1,hair:CAB[i%5],skin:PELE[(i*2)%5],...o}):person({top:ROUPA[i%7],pant:0x34384c,long:1,hair:CAB[i%5],skin:PELE[(i*2)%5],...o});
+export const cartaz=(t,w,h,fs,cor='#fff8e4',ct='#a02838')=>{const W=512,Y=W*h/w|0;return add(new T.Group(),new T.PlaneGeometry(w,h),M(0xffffff,{...DS,roughness:.9,map:canvas(W,Y,g=>{g.fillStyle=cor;g.fillRect(0,0,W,Y);g.strokeStyle=ct;g.lineWidth=14;g.strokeRect(12,12,W-24,Y-24);g.fillStyle=ct;g.textAlign='center';g.textBaseline='middle';g.font=`900 ${fs}px Inter`;g.fillText(t,W/2,Y/2+4)})}))};
+export const rua=(chao=0x6f9a5c,ceu=['#4a9ae0','#c4e6f8'])=>{const s=new T.Scene();s.background=canvas(8,512,g=>{const q=g.createLinearGradient(0,0,0,512);q.addColorStop(0,ceu[0]);q.addColorStop(.25,ceu[1]);g.fillStyle=q;g.fillRect(0,0,8,512)});s.fog=new T.Fog(new T.Color(ceu[1]),14,60);const c=add(s,new T.PlaneGeometry(90,60),M(chao,{roughness:1}),0,0,0);c.rotation.x=-PI/2;lights(s,0xd8e4ff,0xfff0d0,2.9,[-4,8,7],7);return s};
+export const predios=(s,z=-12)=>{for(let i=0;i<11;i++){const h=3+(i*37%5)*1.1,x=(i-5)*2.1,m=M([0xd8c0a0,0xc8a890,0xb8b4b0,0xe0d0b0][i%4]);box(s,m,1.9,h,1.5,x,h/2,z-(i%3)*.8);for(let a=0;a<3;a++)for(let b=0;b<h/.9-1;b++)box(s,M(0x5a7088),.3,.42,.05,x-.55+a*.55,.8+b*.85,z-(i%3)*.8+.77)}};
+export const sala=(cor,chao)=>{const s=new T.Scene();s.background=new T.Color(cor);const w=add(s,new T.PlaneGeometry(20,9),M(cor),0,4,-2.4);w.castShadow=false;const c=add(s,new T.PlaneGeometry(24,18),M(0xffffff,{map:planks(chao,chao,6,6)}),0,0,4);c.rotation.x=-PI/2;lights(s,0xdcd4f0,0xffe4c0,2.6,[-3,6,6],6);return s};
+export const confete=(s,n=70)=>{const P=Array.from({length:n},(_,i)=>{const o=add(s,new T.PlaneGeometry(.075,.05),basic([0xff5a6a,0xffd040,0x50c8f0,0x70d870,0xffffff][i%5],DS),(rnd()-.5)*4.4,0,(rnd()-.4)*2.4);o.castShadow=false;o.f=rnd();return o});return u=>P.forEach((o,i)=>{o.position.y=3.3*(1-(u*.33+o.f)%1);o.rotation.set(u*4+i,u*3+i,0)})};

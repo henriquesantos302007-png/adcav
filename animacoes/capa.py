@@ -8,7 +8,8 @@ CAPAS=dict(varginha=(3,2.2,330,1.25,0,'ELAS VIRAM','UM ET?!',A,C),bermudas=(2,2.
  earhart=(1,2,330,1.35,0,'ELA SUMIU','VOANDO?!',A,D),natal=(9,3,330,1.3,0,'O NATAL PAROU','A GUERRA?!',A,C),navio=(0,2,315,1.08,0,'TODOS','SUMIRAM?!',A,C),
  mascaras=(5,5,330,1.35,0,'MÁSCARAS','DE CHUMBO?!',A,C),
  alcatraz=(0,3.6,330,1.3,0,'FUGIRAM COM','COLHERES?!',A,C),
- cacareco=(1,2,330,1.1,0,'100 MIL VOTOS','NUM BICHO?!',A,C))
+ cacareco=(1,2,330,1.1,0,'100 MIL VOTOS','NUM BICHO?!',A,C),
+ pepsi=(0,5,330,1.2,0,'RICOS POR','ENGANO?!',A,C))
 def capa(ep):
     cena,u,cy,zoom,dx,t1,t2,mk,ml=CAPAS[ep];tmp=f'{ep}/capa-fundo.jpg'
     subprocess.run(['node','capa.js',ep,*map(str,(cena,u,cy,zoom,dx)),tmp],check=True);im=cv2.imread(tmp).astype(np.float32);os.remove(tmp);assert im.shape[:2]==(1920,1080)

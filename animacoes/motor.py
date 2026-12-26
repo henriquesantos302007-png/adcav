@@ -4,6 +4,7 @@ import cv2,numpy as np,json,subprocess,sys,os,wave
 from PIL import Image,ImageDraw,ImageFont
 sys.path.append(os.getcwd())
 from ep import LN,TXT,PO,CLOSE,som,cenas
+import ep;CALMO=getattr(ep,'CALMO',())     # falas em que ninguem pula
 from puppet import Puppet,REST
 FPS,SR=30,44100;GAP=.14
 T0=[];t=.05
@@ -99,7 +100,8 @@ class Act:
         spk=[w_ for (w_,_,_),t0 in zip(LN,T0) if t0-.1<=t]or['kenia'];me=spk[-1]==s.n
         # corpo inteiro: passinho a cada gesto, pulo ao comecar a falar (e de susto quando a outra comeca), balanco
         lado=lambda j:side*(12+3.4*s.K[j][3]);q=min(1,(t-s.K[i][0])/.36) if i else 1;v=q*q*(3-2*q);px=lado(i)*v+lado(max(0,i-1))*(1-v);hop=36*np.sin(np.pi*q);sq=0
-        for (m,_,_),t0 in zip(LN,T0):
+        for l,((m,_,_),t0) in enumerate(zip(LN,T0)):
+            if l in CALMO:continue
             d=t-t0+.04;A=(1. if m==s.n else .5)
             if 0<=d<.12:sq-=.055*A*np.sin(np.pi*d/.12)
             elif .12<=d<.5:c=np.sin(np.pi*(d-.12)/.38);hop=max(hop,62*A*c);sq+=.045*A*c
