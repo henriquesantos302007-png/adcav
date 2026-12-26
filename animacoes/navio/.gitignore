@@ -1,0 +1,9 @@
+d3/bg/
+d3/girls/
+d3/*.json
+!d3/package.json
+d3/node_modules/
+seg*.mp4
+mix.wav
+l.txt
+__pycache__/

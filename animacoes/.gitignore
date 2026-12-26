@@ -1,0 +1,8 @@
+__pycache__/
+node_modules
+bg/
+frames*.json
+seg*.mp4
+mix.wav
+l.txt
+bruto.mp4
