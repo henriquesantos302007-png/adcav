@@ -31,9 +31,20 @@ def capa(ep):
             q=q[...,None];im=im*(1-q)+np.array(c,np.float32)*q
         im=im*(1-a)+r[...,:3]
     P=Image.fromarray(np.clip(im,0,255).astype(np.uint8)[...,::-1]);d=ImageDraw.Draw(P)
-    if medo:     # boca aberta, sobrancelhas de susto e gotas de suor
-        for x,y,w in((337,1413,15),(824,1414,16)):d.ellipse((x-w,y-13,x+w,y+17),fill='#3a1020',outline='#120810',width=4);d.ellipse((x-w*.5,y+3,x+w*.5,y+13),fill='#e0607a')
-        for q in((272,1340,314,1322),(362,1324,402,1346),(738,1352,784,1328),(828,1318,876,1328)):d.line(q,fill='#120810',width=9)
+    if medo:     # olhos arregalados, boca a tremer, lagrimas e suor (a Kenia em pixels de 4, como o desenho dela)
+        for px,cor,olhos,(bx,by) in((4,'#2f7dff',((296,1368),(380,1376)),(337,1413)),(1,'#a040ff',((764,1382),(858,1362)),(824,1415))):
+            K=4;L=Image.new('RGBA',(1080*K//px,1920*K//px));g=ImageDraw.Draw(L);e=lambda x,y,a,b,**o:g.ellipse([v*K/px for v in(x-a,y-b,x+a,y+b)],**o);ln=lambda q,w,c:g.line([v*K/px for v in q],fill=c,width=int(w*K/px),joint='curve')
+            for k,(x,y) in enumerate(olhos):
+                f=1 if k else -1
+                e(x,y-3,31,31,fill='#120810');e(x,y+2,26,28,fill='#ffffff');e(x-2*f,y+3,14,17,fill='#120810');e(x-2*f,y+3,11.5,14.5,fill=cor);e(x-2*f,y+3,4,6,fill='#0a0612');e(x-6,y-4,4,4.5,fill='#ffffff');ln((x+20*f,y-22,x+38*f,y-30),7,'#120810')
+                ln((x-24*f,y-60,x+4*f,y-52,x+30*f,y-38),9,'#120810')     # sobrancelha levantada no meio
+                e(x+20*f,y+31,8,10,fill='#8fd8ff');e(x+18*f,y+28,3,3,fill='#ffffff')     # lagrima
+            for m in range(5):x=bx-24+m*12;ln((x,by-88+abs(m-2)*3,x,by-62+abs(m-2)*3),3.5,'#5a78c8')     # testa azulada
+            t=lambda a:(bx-21+a*42,by-12+3*np.sin(a*4*np.pi));u=lambda a:(bx-17+a*34,by+9+3*np.sin(a*4*np.pi+2));V=[t(a) for a in np.linspace(0,1,25)]+[u(a) for a in np.linspace(1,0,25)]
+            g.polygon([v*K/px for q in V for v in q],fill='#4a1020');ln([v for q in V+V[:2] for v in q],4,'#120810');ln([v for a in np.linspace(.12,.88,20) for v in(t(a)[0],t(a)[1]+6)],5,'#ffffff')     # boca a tremer, dentes a mostra
+            L=L.resize((1080//px,1920//px),1)
+            if px>1:L=L.resize((1080,1920),0)
+            P.paste(L,(0,0),L)
         for x,y,k in((150,1330,1.2),(100,1420,.8),(985,1290,1.2),(1030,1390,.8)):d.polygon([(x,y-30*k),(x+15*k,y+4*k),(x-15*k,y+4*k)],fill='#9fdcff');d.ellipse((x-16*k,y-10*k,x+16*k,y+22*k),fill='#9fdcff');d.ellipse((x-8*k,y,x-2*k,y+10*k),fill='#ffffff')
     for t,y,c in((t1,880,'#ffffff'),(t2,1042,'#ffd838')):
         k=165
