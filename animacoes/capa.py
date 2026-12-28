@@ -10,6 +10,7 @@ CAPAS=dict(varginha=(3,2.2,330,1.25,0,'ELAS VIRAM','UM ET?!',A,C),bermudas=(2,2.
  alcatraz=(0,3.6,330,1.3,0,'FUGIRAM COM','COLHERES?!',A,C),
  cacareco=(1,2,330,1.1,0,'100 MIL VOTOS','NUM BICHO?!',A,C),
  pepsi=(0,5,330,1.2,0,'RICOS POR','ENGANO?!',A,C),
+ freddy=(0,3,330,1.25,0,'O FREDDY','É REAL?!',A,C),
  **{'elisa-short':('fundo.jpg',0,0,0,0,'A PORTA','NÃO FECHAVA',A,C)})     # quadro real do elevador, vazio
 def capa(ep):
     cena,u,cy,zoom,dx,t1,t2,mk,ml=CAPAS[ep];tmp=f'{ep}/capa-fundo.jpg'
