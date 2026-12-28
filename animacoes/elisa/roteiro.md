@@ -2,7 +2,7 @@
 
 N = narrador · K = Kenia · L = Lumi (sempre 2D, calmas, sem pulos nem piadas neste vídeo).
 REAL = foto ou documento verdadeiro, sem alteração. ILUSTRAÇÃO e GRÁFICO levam essa palavra escrita na tela.
-Cenas 19 a 23: entra o vídeo verdadeiro do elevador (Wikimedia Commons, marcado como domínio público), sem alterar nada; a planta vira só um quadro pequeno ao lado.
+Cenas 20 a 23b: entra o vídeo verdadeiro do elevador (Wikimedia Commons, marcado como domínio público), sem alterar imagem nem velocidade.
 Elisa nunca é desenhada: só lugares vazios, objetos e mapas.
 **Estilo comum a todos os prompts:** cena 3D escura de documentário investigativo, luz fria e baixa, neblina leve, câmera lenta, sem pessoas, sem sangue, sem texto, 16:9.
 
@@ -58,7 +58,7 @@ Visual GRÁFICO: mapa do centro de Los Angeles com o hotel e Skid Row. Prompt: m
 Som: música recua.
 
 ### 10
-N: Elisa ficou num quarto compartilhado, no quinto andar. As colegas reclamaram do que chamaram de "comportamento estranho". Dois dias depois, o hotel passou Elisa para um quarto só dela.
+N: Elisa ficou num quarto compartilhado, no quinto andar. As colegas reclamaram do que chamaram de "comportamento estranho". Dois dias depois, ela foi mudada para um quarto só dela.
 Visual ILUSTRAÇÃO: corredor com portas. Prompt: corredor comprido de hotel antigo, carpete gasto, uma lâmpada falhando, câmera avança.
 Som: lâmpada zumbindo, uma porta fecha ao longe.
 
@@ -85,7 +85,7 @@ Visual ILUSTRAÇÃO: quarto. Prompt: quarto simples de hotel, mala aberta, cama 
 Som: vento na cortina.
 
 ### 15
-N: A polícia vasculhou o prédio. Levou cães farejadores aos quartos, aos corredores e até ao telhado. Os cães não encontraram Elisa.
+N: A polícia vasculhou o prédio. Levou cães farejadores pelo hotel, e até ao telhado. Os cães não encontraram Elisa.
 Visual GRÁFICO: corte do prédio, andar por andar se acendendo. Prompt: maquete 3D de hotel de 14 andares em corte, luz de lanterna subindo os andares.
 Som: passos, rádio de polícia bem baixo.
 
@@ -109,28 +109,33 @@ Som: papel ao vento, carro passa.
 
 ### 19
 N: Meados de fevereiro. A polícia divulga o vídeo da câmera do elevador. Vamos descrever só o que aparece nele.
-Visual GRÁFICO: planta do elevador vista de cima, com um ponto de luz no lugar de Elisa. Aviso: RECONSTITUIÇÃO ESQUEMÁTICA. Prompt: planta 3D simples de elevador e corredor, vista de cima, linhas brancas em fundo preto.
+Visual ILUSTRAÇÃO: monitor de segurança ligando. Prompt: monitor antigo de vigilância numa mesa escura, tela com chuvisco, câmera aproxima.
 Som: zumbido de câmera.
 
 ### 20
-N: Elisa entra. Está sozinha. Ela se inclina e aperta vários botões do painel.
-Visual GRÁFICO: os botões do painel se acendem um a um. Prompt: painel de elevador antigo em close, botões redondos acendendo.
-Som: um clique para cada botão.
+N: Elisa entra sozinha. Ela se inclina diante do painel e aperta vários botões. Depois, se encosta na parede. E espera.
+Visual REAL: vídeo do elevador, de 0:02 a 0:20.
+Som: zumbido elétrico; o vídeo original não tem som.
 
 ### 21
-N: A porta continua aberta.
-Visual ILUSTRAÇÃO: porta parada. Prompt: porta de elevador aberta para um corredor vazio, câmera imóvel.
+N: A porta não fecha.
+Visual REAL: vídeo, de 0:18 a 0:21.
 Som: três segundos de silêncio.
 
 ### 22
-N: Ela olha para o corredor. De um lado. Do outro. Volta para dentro, e fica no canto. Depois sai, com a porta ainda aberta.
-Visual GRÁFICO: o ponto de luz faz o percurso na planta.
-Som: respiração da sala, sem música.
+N: De repente, ela vai até a entrada e põe a cabeça para fora. Olha para o corredor. E volta depressa para o canto, ao lado do painel.
+Visual REAL: vídeo, de 0:21 a 0:36.
+Som: sala vazia, sem música.
 
 ### 23
-N: Já do lado de fora, ela move as mãos no ar. Na imagem, não aparece mais ninguém. Então ela vai embora. E só depois disso, a porta se fecha.
-Visual GRÁFICO: o ponto sai do quadro, a porta fecha. Prompt: porta de elevador antigo fechando devagar no corredor escuro.
-Som: porta fecha, eco.
+N: Ela sai. Some da imagem por quase meio minuto. Quando volta, leva as mãos à cabeça, e aperta os botões outra vez. Várias vezes.
+Visual REAL: vídeo, de 0:44 a 0:62 e de 1:28 a 1:49 (o corte aparece escrito).
+Som: nota grave quando ela volta.
+
+### 23b
+N: Já do lado de fora, ela move as mãos no ar. Na imagem, não aparece mais ninguém. Então, ela se afasta. E a porta continua aberta.
+Visual REAL: vídeo, de 1:54 a 2:29.
+Som: silêncio.
 
 ### 24
 N: Foi o suficiente. Em poucos dias, o vídeo atravessou o planeta. E cada pessoa viu nele uma história diferente.
@@ -161,7 +166,7 @@ Som: subida grave, corte para silêncio.
 ## A DESCOBERTA
 
 ### 29
-N: Manhã de 19 de fevereiro. Dezenove dias depois do desaparecimento. As reclamações sobre a água não paravam, e um funcionário da manutenção subiu para verificar.
+N: Manhã de 19 de fevereiro. Dezenove dias depois do desaparecimento. Os hóspedes reclamavam da água, e um funcionário da manutenção subiu para verificar.
 Visual ILUSTRAÇÃO: porta do telhado. Prompt: escada interna estreita até uma porta de metal, luz da manhã pela fresta.
 Som: chaves, passos subindo.
 
@@ -187,7 +192,7 @@ Visual GRÁFICO: corte do prédio com a porta trancada em vermelho.
 Som: tensão sobe devagar.
 
 ### 34
-N: Só que existia outro caminho. A escada de incêndio. A mesma onde os cães perderam o rastro. Um vídeo gravado depois mostrou que dava para chegar ao telhado por ela.
+N: Só que existia outro caminho. A escada de incêndio. A mesma daquela janela, onde o rastro se perdeu. Um vídeo gravado depois mostrou que dava para chegar ao telhado por ela.
 Visual GRÁFICO: rota acende da janela ao telhado. Prompt: maquete 3D de prédio, linha amarela subindo pela escada externa até as caixas.
 Som: passos em ferro.
 
@@ -220,16 +225,16 @@ Visual ILUSTRAÇÃO: tribunal vazio. Prompt: sala de tribunal vazia, bancos de m
 Som: porta pesada.
 
 ### 40
-N: Ainda há dúvidas honestas. Ninguém viu Elisa subir. Ninguém sabe por que ela entrou na caixa. E as fontes discordam até sobre algumas datas.
+N: Ainda há dúvidas honestas. Ninguém contou ter visto Elisa subir. Ninguém sabe por que ela entrou na caixa. E as fontes discordam até sobre algumas datas.
 Visual GRÁFICO: três fichas: QUEM VIU? POR QUÊ? QUANDO?
 Som: uma nota por ficha.
 
 ### 41
 N: O Cecil fechou em 2017. Em 2021, reabriu como moradia popular. Hoje, onde muita gente procurava fantasmas, há pessoas tentando recomeçar.
-Visual REAL: fachada (vagueonthehow, 2016, CC BY 2.0), janelas.
+Visual REAL: fachada (Zheng Zhou, 2013, CC BY-SA 3.0).
 Som: cidade de dia.
 
 ### 42
-N: Talvez o mais perturbador desta história não seja o elevador. É que milhões de pessoas viram aqueles dois minutos e meio procurando um monstro. E quase ninguém viu uma menina de 21 anos, sozinha, longe de casa.
+N: Talvez o mais perturbador desta história não seja o elevador. É que milhões de pessoas viram aqueles dois minutos e meio procurando um monstro. E quase ninguém viu uma jovem de 21 anos, sozinha, longe de casa.
 Visual ILUSTRAÇÃO: elevador vazio do começo; a porta fecha e a tela escurece.
 Som: porta fecha. Silêncio.

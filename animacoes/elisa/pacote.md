@@ -25,7 +25,8 @@ Cenas marcadas como ILUSTRAÇÃO ou GRÁFICO são reconstituições, não imagen
 Se você ou alguém que você conhece precisa de ajuda no Brasil, o CVV atende de graça, 24 horas, no 188.
 
 Fontes: verbetes "Death of Elisa Lam" e "Cecil Hotel (Los Angeles)" (Wikipédia em inglês).
-Fotos: Jim Winstead (CC BY 2.0), vagueonthehow (CC BY 2.0), Hotel Cecil Room Rate Sign (CC BY-SA 4.0), via Wikimedia Commons.
+Fotos, via Wikimedia Commons: Jim Winstead (CC BY 2.0), Zheng Zhou (CC BY-SA 3.0), Christopher Alvarenga (CC BY-SA 4.0), com recorte e ajuste de luz.
+Vídeo do elevador: Wikimedia Commons, marcado como domínio público.
 
 ## Palavras-chave
 elisa lam, caso elisa lam, elisa lam video, elisa lam elevador, hotel cecil, cecil hotel, elisa lam hotel cecil, elisa lam documentário, casos reais, mistério real, história real, los angeles
@@ -39,7 +40,6 @@ elisa lam, caso elisa lam, elisa lam video, elisa lam elevador, hotel cecil, cec
 6:46 O que o legista concluiu
 
 ## Conferir antes de publicar
-- Comparar as cenas 19 a 23 com o vídeo verdadeiro, quadro a quadro.
 - Processo: o motivo do arquivamento (cena 39) só foi visto em resumo de busca do LAist e da NBC.
 - Ver nos termos do ElevenLabs se o plano grátis permite uso em canal com ganhos, e que crédito exige.
 - Marcar o aviso de conteúdo alterado ou sintético no YouTube se alguma cena parecer real.
