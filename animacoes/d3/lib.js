@@ -1,6 +1,6 @@
 // Pecas 3D (pessoas, luzes, mar, madeira). As cenas de cada historia ficam em world.js.
 import * as T from 'three';
-const W=720,H=1280,CY=235,VH=2560;                       // centro optico na faixa de cima; o chao continua atras das narradoras
+const HD=+new URLSearchParams(location.search).get('hd'),W=HD||720,H=HD?HD*9/16:1280,CY=235,VH=2560;                       // centro optico na faixa de cima; o chao continua atras das narradoras
 const R=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
 R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;
 const {sin,cos,PI,abs,min,max}=Math,cl=x=>min(1,max(0,x)),es=x=>{x=cl(x);return x*x*(3-2*x)};
@@ -9,7 +9,7 @@ const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.75,...o});
 const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const box=(p,m,w,h,d,x,y,z)=>add(p,new T.BoxGeometry(w,h,d),m,x,y,z),cyl=(p,m,a,b,h,x,y,z,n=16)=>add(p,new T.CylinderGeometry(a,b,h,n),m,x,y,z),sph=(p,m,r,x,y,z,n=20)=>add(p,new T.SphereGeometry(r,n,n*.7|0),m,x,y,z);
 function rope(p,a,b,m,r=.02){a=new T.Vector3(...a);b=new T.Vector3(...b);const o=cyl(p,m,r,r,a.distanceTo(b),0,0,0,6);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());return o}
-function cam(fov,p,l){const vf=2*Math.atan(Math.tan(fov*PI/360)*(VH/2)/CY)*180/PI,c=new T.PerspectiveCamera(vf,W/VH,.1,300);c.setViewOffset(W,VH,0,VH/2-CY,W,H);c.position.set(...p);c.lookAt(...l);return c}
+function cam(fov,p,l){if(HD){const c=new T.PerspectiveCamera(fov,16/9,.05,300);c.position.set(...p);c.lookAt(...l);return c}const vf=2*Math.atan(Math.tan(fov*PI/360)*(VH/2)/CY)*180/PI,c=new T.PerspectiveCamera(vf,W/VH,.1,300);c.setViewOffset(W,VH,0,VH/2-CY,W,H);c.position.set(...p);c.lookAt(...l);return c}
 function planks(c1,c2,rx,ry){const k=document.createElement('canvas');k.width=k.height=256;const g=k.getContext('2d');for(let i=0;i<8;i++){g.fillStyle=i%2?c1:c2;g.fillRect(0,i*32,256,32);g.fillStyle='#0007';g.fillRect(0,i*32,256,2);g.fillRect((i*97)%256,i*32,2,32);for(let j=0;j<14;j++){g.fillStyle='#0002';g.fillRect(rnd()*256,i*32+rnd()*30,40+rnd()*60,1)}}const t=new T.CanvasTexture(k);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=T.SRGBColorSpace;return t}
 function sprite(txt,col,s){const k=document.createElement('canvas');k.width=k.height=128;const g=k.getContext('2d');if(txt){g.font='900 110px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';g.lineWidth=12;g.strokeStyle='#0a0618';g.strokeText(txt,64,68);g.fillStyle=col;g.fillText(txt,64,68)}else{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,col);q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(0,0,128,128)}const t=new T.CanvasTexture(k);t.colorSpace=T.SRGBColorSpace;const o=new T.Sprite(new T.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:!txt}));o.scale.setScalar(s);return o}
 // ---------- pessoas

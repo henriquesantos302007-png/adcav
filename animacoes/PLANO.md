@@ -36,5 +36,6 @@ Cada video: confirmar factos, texto, vozes, cenas, render, verificar, commit + p
 - [x] Cacareco, 1959 (Lumi conta) -> cacareco/
 - [x] Pepsi 349, Filipinas 1992 (Kenia conta) -> pepsi/
 
-## Proximos 4 (textos em proximos.py, a espera das vozes)
+## Proximos 4 (textos em proximos.py, vozes geradas por mim, ver CLAUDE.md)
 1 Mona Lisa 1911 (Lumi), 2 D.B. Cooper 1971 (Kenia), 3 Roanoke 1590 (Lumi), 4 Colares 1977 (Kenia)
+- [x] Elisa Lam, 2013, versao curta (Lumi conta) -> elisa-short/

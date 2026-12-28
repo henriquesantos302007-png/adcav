@@ -201,6 +201,16 @@ N: E a tampa? Muitos vídeos dizem que ela estava fechada, e que seria impossív
 Visual GRÁFICO: duas versões lado a lado, FECHADA (internet) e ABERTA (testemunha).
 Som: carimbo em ABERTA.
 
+### 35b
+N: E havia uma coincidência perfeita para virar lenda. Em 2005, o cineasta brasileiro Walter Salles dirigiu o filme Água Negra. Na história, uma água escura escorre pelo teto de um apartamento, há uma cena assustadora no elevador, e uma caixa d'água no telhado. Parece que o filme previu tudo. Mas ele saiu oito anos antes. É só uma coincidência, e das mais tristes.
+Visual ILUSTRAÇÃO: projetor antigo e tela com mancha de água crescendo no teto. Sem imagem do filme.
+Som: projetor, gotas.
+
+### 35c
+N: Então, o que sobra de fato? No vídeo, ela aparece sozinha. Existia um caminho até o telhado. E a tampa, segundo quem encontrou Elisa, estava aberta. O resto é teoria.
+Visual GRÁFICO: três fatos acendem, um por frase.
+Som: uma nota por fato.
+
 ## CONCLUSÃO
 
 ### 36

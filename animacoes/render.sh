@@ -6,5 +6,6 @@ curl -sf -o /dev/null localhost:8123/d3/kit.js || { python3 -m http.server 8123 
 m(){ (cd $E; $PY ../motor.py "$@"); }
 par(){ local p=(); for i in 0 1 2 3; do "$@" $i 4 & p+=($!); done; for x in "${p[@]}"; do wait $x; done; }
 bgs(){ node d3/cap.js $E $1 $2; }; seg(){ m seg $1 $2; }
-m audio; m bg; rm -f $E/bg/*; par bgs; par seg; m join 4 bruto.mp4
+$PY vozes.py confere $E   # para aqui se a voz nao for a fixa do canal
+m audio; m bg; rm -f $E/bg/*; par bgs; [ ! -f $E/pos.py ] || (cd $E; $PY pos.py); par seg; m join 4 bruto.mp4
 ffmpeg -y -v error -i $E/bruto.mp4 -c:v libx264 -crf 22 -preset fast -pix_fmt yuv420p -c:a copy -movflags +faststart $E/$E-short.mp4; rm $E/bruto.mp4 $E/seg*.mp4 $E/bg/*; echo FIM

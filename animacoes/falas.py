@@ -2,10 +2,12 @@
 Correr uma vez na pasta do episodio: ../falas.py  (transcreve kenia.mp3 e lumi.mp3 e grava os tempos do texto exato)."""
 import json,re,sys,os,subprocess,difflib,unicodedata,random
 import numpy as np
+def limpa(F):return [(w,re.sub(r'\[[^\]]*\]\s*','',t)) for w,t in F]     # tira as marcas de emocao, ex. [sad]
 def nrm(w):return re.sub(r'\W','',unicodedata.normalize('NFD',w.lower()).encode('ascii','ignore').decode())
 def som16(n):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',n+'.mp3','-ac','1','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
 def alinha(n,F):
     from faster_whisper import WhisperModel
+    F=limpa(F)
     ws=' '.join(t for w,t in F if w==n).split();s,_=WhisperModel('small',compute_type='int8',cpu_threads=4).transcribe(som16(n),language='pt',word_timestamps=True)
     q=[(w.start,w.end,w.word) for g in s for w in g.words];o=[None]*len(ws)
     for tag,a,b,c,d in difflib.SequenceMatcher(None,[nrm(x) for x in ws],[nrm(x[2]) for x in q],autojunk=False).get_opcodes():
@@ -21,6 +23,7 @@ def alinha(n,F):
     print(n,len(ws),'palavras |',''.join(x[2] for x in q))
     json.dump([(a,b,' '+w) for (a,b),w in zip(o,ws)],open(n+'.json','w'))
 def monta(F):
+    F=limpa(F)
     W={n:json.load(open(n+'.json')) for n in('kenia','lumi')};X={n:som16(n) for n in W};k=dict(kenia=0,lumi=0);seg=[]
     for w,t in F:
         c=len(t.split());seg.append((w,W[w][k[w]:k[w]+c]));k[w]+=c
