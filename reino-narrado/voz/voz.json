@@ -1,0 +1,15 @@
+{
+  "nome": "Will - Deep, Smooth and Affectionate",
+  "servico": "ElevenLabs",
+  "voice_id": "CstacWqMhJQlnfLPxRG4",
+  "model_id": "eleven_v4",
+  "clonada": false,
+  "takes": 1,
+  "referencia": "referencia.mp3",
+  "referencia_sha256": "e49a37c6305344afbca03aab062b03cebe84f3849833b4ebdcb671faf8e59670",
+  "ritmo_ppm": 150,
+  "tom_hz": [
+    132,
+    162
+  ]
+}
