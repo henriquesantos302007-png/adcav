@@ -1,0 +1,3 @@
+<body style="margin:0"><canvas id=c></canvas><script type="importmap">{"imports":{"three":"/d3/node_modules/three/build/three.module.js","kit":"/d3/kit.js"}}</script><script type=module>
+const{shots}=await import('/'+new URLSearchParams(location.search).get('ep')+'/world.js');const{R}=await import('kit');
+window.shot=(i,u)=>{const[s,c]=shots[i](u);R.render(s,c);return R.domElement.toDataURL('image/jpeg',.93)};window.ready=1</script>

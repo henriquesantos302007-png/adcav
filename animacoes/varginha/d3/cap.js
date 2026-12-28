@@ -1,0 +1,4 @@
+// node cap.js frames.json i n   -> bg/00000.jpg
+const{chromium}=require('playwright'),fs=require('fs');(async()=>{const[,,f,i0,n]=process.argv,i=+i0,J=JSON.parse(fs.readFileSync(f)),b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage();
+p.on('pageerror',e=>{console.log('ERR',e.message);process.exit(1)});p.on('console',m=>m.type()=='error'&&console.log(m.text()));await p.goto('http://localhost:8123/index.html');await p.waitForFunction('window.ready',{timeout:60000});await p.evaluate(o=>Object.assign(window,o),J.cue);
+const L=J.f,a=Math.floor(L.length*i/n),z=Math.floor(L.length*(i+1)/n),t0=Date.now();for(let k=a;k<z;k++){const[id,s,u]=L[k],d=await p.evaluate(([s,u])=>shot(s,u),[s,u]);fs.writeFileSync(`${J.out}/${id}.jpg`,Buffer.from(d.split(',')[1],'base64'))}console.log('ok',z-a,(Date.now()-t0)/1000);await b.close()})()
