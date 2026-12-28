@@ -14,3 +14,5 @@ Para cada roteiro novo, sem pedir gravação ao utilizador:
 6. Monta o vídeo com esse áudio.
 
 Se a voz deixar de existir na ElevenLabs, avisa o utilizador antes de usar outra. `referencia.mp3` é a gravação original e serve para comparar ou para uma ferramenta que exija áudio de referência.
+
+Capas: chamativas, sem texto e diferentes umas das outras. Muda a cor e a cena em cada vídeo; a lua vermelha não é para repetir em todas.
