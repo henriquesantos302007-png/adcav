@@ -1,0 +1,24 @@
+# Temas do Reino Narrado
+
+Ler antes de sugerir um tema. Atualizar a cada vídeo. Os títulos são os sugeridos ao dono; ele pode ter mudado alguns ao postar.
+
+| Tema | Título | Estado |
+|---|---|---|
+| Baú, parte 1 | O herói chamou o baú pelo nome | feito |
+| Baú, parte 2 | O baú roubou o corpo do herói | feito |
+| Poder inútil | O poder mais inútil do reino | feito |
+| Rei Demônio no Natal | O Rei Demônio recebeu uma carta de Natal | feito |
+| Cruzeiro, parte 1 | O navio bateu e só cabia mais um no bote | feito |
+| Cruzeiro, parte 2 | Ele apitou três vezes e uma mão segurou o barco | feito |
+| Homem sem rosto, parte 1 | Ele só pega os inteligentes. Eu errei tudo de propósito | postado |
+| Homem sem rosto, parte 2 | Não responde sua mãe! Ele só pega os inteligentes, parte 2 | postado |
+| Caio, o irmão a mais | Apareceu um irmão a mais e ninguém estranhou | feito |
+| Jogo que conta pessoas | O jogo disse que tem 2 pessoas na minha casa. Eu moro sozinho | feito |
+| Farol das ilhas Flannan | O farol onde 3 homens sumiram em 1900 | postado |
+| Jason, Sexta-Feira 13 | O assassino do primeiro Sexta-Feira 13 não é o Jason | postado |
+| Annabelle | Você consegue achar a boneca? A verdadeira Annabelle | pronto, por postar (29/12) |
+| Ilha das Cobras | Ilha da Queimada Grande: 5 cobras por metro quadrado? | pronto, por postar (30/12), dá a resposta do jogo da Annabelle |
+| Máscaras de Chumbo | por definir | roteiro escrito, por encurtar para 40 s |
+| O rei que nunca fala | por definir | parado |
+
+A confirmar: "Irmão do mal" (será o Caio?) e "Meu Deus ele não imaginava isso" estão no canal, mas não se sabe ao certo a que história correspondem.

@@ -39,3 +39,18 @@ Nunca:
 - Mostrar sangue explícito ou vítimas reais de forma realista.
 - Trocar a voz ou dizer que foi clonada. De vídeo para vídeo só mudam o texto e a emoção.
 - Repetir a mesma capa.
+
+## Temas e títulos (regra do dono, 29/12/2026)
+
+- Antes de sugerir um tema, ler `reino-narrado/temas.md`. Nunca repetir tema, salvo continuação ou pedido do dono. Atualizar a lista a cada vídeo.
+- Título com algo que só existe naquele vídeo: nome, lugar, número ou objeto. Se servir para outro vídeo, é genérico: refazer.
+- Escrever 5, descartar os genéricos e mostrar os 2 melhores. Não repetir a fórmula do título anterior nem prometer o que o vídeo não mostra.
+
+## Nada fraco (regra do dono, 29/12/2026)
+
+Antes de mostrar ao dono, reprovar e refazer o que falhar:
+- **Título**: abre uma pergunta que só o vídeo responde, sem entregar o final. Genérico ou morno: refazer.
+- **Capa**: além das regras de capa acima, mostra algo que não devia estar ali ou o instante antes da descoberta, nunca a resposta. Um foco só, entendida em 1 segundo e em tamanho pequeno. Título e capa completam-se, não repetem a mesma coisa.
+- **História**: a primeira frase contraria o que se pensa, cada cena acrescenta algo novo, reviravolta que não se adivinha e final que paga o que o título prometeu. Se der para cortar uma cena sem fazer falta, cortar.
+- Curiosidade sem enganar: título e capa só prometem o que o vídeo mostra, e lenda nunca passa por facto.
+- Entregar com uma linha a dizer qual é a pergunta que deixa o público curioso. Se não houver, a ideia é fraca: trocar.
