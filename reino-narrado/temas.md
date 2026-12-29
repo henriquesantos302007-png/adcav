@@ -24,3 +24,11 @@ Ler antes de sugerir um tema. Atualizar a cada vídeo. Os títulos são os suger
 | O rei que nunca fala | por definir | parado |
 
 A confirmar: "Irmão do mal" (será o Caio?) está no canal, mas não se sabe ao certo a que história corresponde.
+
+## Ideias novas, à espera do dono
+
+Série "A história que muda na segunda vez" (ficção): o fim emenda no começo, e a primeira frase ganha outro sentido quando o vídeo recomeça. Testar 3 vídeos antes de mudar o canal.
+
+1. **"Não abre a porta, mãe. Sou eu."** O narrador está dentro de casa e ouve lá fora alguém com a voz dele a pedir para entrar. A mãe abre, e entra um rapaz igual, a chorar. No espelho do corredor, o narrador não tem reflexo: a cópia é ele. Na segunda vez, a primeira frase é a cópia a defender-se.
+2. **"O pintor pediu para eu não me mexer."** Uma menina posa para o pintor do rei. Passam horas e pessoas com roupas cada vez mais estranhas, e ninguém lhe responde. Um guarda apaga a luz e vê-se a placa: 1742. Ela é o quadro. Na segunda vez, percebe-se há quanto tempo ela obedece.
+3. **"O dragão pediu desculpa antes de me engolir."** Lá dentro, o herói encontra a aldeia inteira viva, à volta de uma fogueira. Cá fora, o exército do rei queima tudo: o dragão engole as pessoas para as salvar. Fecha com a boca a abrir-se para a próxima pessoa: "Desculpa." Na segunda vez, o vilão é outro.
