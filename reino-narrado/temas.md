@@ -10,7 +10,7 @@ Ler antes de sugerir um tema. Atualizar a cada vídeo. Os títulos são os suger
 | Rei Demônio no Natal | O Rei Demônio recebeu uma carta de Natal | feito |
 | Cruzeiro, parte 1 | O navio bateu e só cabia mais um no bote | feito |
 | Cruzeiro, parte 2 | Ele apitou três vezes e uma mão segurou o barco (no canal: "Meu Deus ele não imaginava isso") | postado |
-| Cruzeiro, parte final | Quem é a menina do apito? A resposta estava na parte 2 | prévia feita, falta a voz |
+| Cruzeiro, parte final | Quem é a menina do apito? A resposta estava na parte 2 | pronto, por postar (01/01) |
 | Homem sem rosto, parte 1 | Ele só pega os inteligentes. Eu errei tudo de propósito | postado |
 | Homem sem rosto, parte 2 | Não responde sua mãe! Ele só pega os inteligentes, parte 2 | postado |
 | Caio, o irmão a mais | Apareceu um irmão a mais e ninguém estranhou | feito |
