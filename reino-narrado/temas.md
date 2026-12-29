@@ -18,7 +18,8 @@ Ler antes de sugerir um tema. Atualizar a cada vídeo. Os títulos são os suger
 | Jason, Sexta-Feira 13 | O assassino do primeiro Sexta-Feira 13 não é o Jason | postado |
 | Annabelle | Você consegue achar a boneca? A verdadeira Annabelle | pronto, por postar (29/12) |
 | Ilha das Cobras | Ilha da Queimada Grande: 5 cobras por metro quadrado? | pronto, por postar (30/12), dá a resposta do jogo da Annabelle |
-| Máscaras de Chumbo | por definir | roteiro escrito, por encurtar para 40 s |
+| Loira do Banheiro | Loira do Banheiro: o que aconteceu com Maria Augusta? | prévia feita, falta a voz |
+| Máscaras de Chumbo | por definir | não fazer: já tem vídeo na Kenia e Lumi |
 | O rei que nunca fala | por definir | parado |
 
 A confirmar: "Irmão do mal" (será o Caio?) e "Meu Deus ele não imaginava isso" estão no canal, mas não se sabe ao certo a que história correspondem.

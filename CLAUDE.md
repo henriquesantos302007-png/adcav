@@ -45,6 +45,7 @@ Nunca:
 - Antes de sugerir um tema, ler `reino-narrado/temas.md`. Nunca repetir tema, salvo continuação ou pedido do dono. Atualizar a lista a cada vídeo.
 - Título com algo que só existe naquele vídeo: nome, lugar, número ou objeto. Se servir para outro vídeo, é genérico: refazer.
 - Escrever 5, descartar os genéricos e mostrar os 2 melhores. Não repetir a fórmula do título anterior nem prometer o que o vídeo não mostra.
+- Não repetir tema entre canais. Antes de sugerir, ver também a lista da Kenia e Lumi: `git fetch origin claude/eloquent-heisenberg-ptz3up && git show FETCH_HEAD:animacoes/temas.md`. Tema que lá esteja, mesmo só em texto, não se usa aqui, salvo pedido do dono.
 
 ## Nada fraco (regra do dono, 29/12/2026)
 
