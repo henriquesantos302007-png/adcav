@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Premium House Clean</title>
-<meta name="claude:search" content="Site de uma empresa de limpeza profissional da Margem Sul: limpeza pós-obra, clínicas e escritórios. O visitante vê os serviços e prepara um pedido de orçamento que abre no WhatsApp. Visual azul-marinho e dourado com fotografias grandes. Também conhecido como landing page de limpezas.">
-<meta name="description" content="Limpeza pós-obra, de clínicas e de escritórios em toda a Margem Sul. Peça orçamento pelo WhatsApp: 964 982 879.">
+<meta name="claude:search" content="Site de uma empresa de limpeza profissional da Margem Sul: limpeza pós-obra, clínicas, escritórios, condomínios e casas. O visitante vê os serviços e prepara um pedido de orçamento que abre no WhatsApp. Visual azul-marinho e dourado com fotografias grandes. Também conhecido como landing page de limpezas.">
+<meta name="description" content="Limpeza pós-obra, de clínicas, escritórios, condomínios e casas em toda a Margem Sul. Peça orçamento pelo WhatsApp: 964 982 879.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
@@ -53,10 +53,10 @@ header .btn{min-height:44px;padding:8px 20px;background:var(--navy);color:#fff}
 .serv li{padding:11px 0 11px 32px;position:relative}
 .serv li::before{content:"";position:absolute;left:4px;top:16px;width:14px;height:8px;border:solid var(--gold);border-width:0 0 3px 3px;transform:rotate(-45deg)}
 .serv a{font-weight:600;text-underline-offset:5px;padding:10px 0}
-#obra{background:var(--navy);color:#fff}
-#clinicas{background:#fff}
-#clinicas .foto{order:2}
-#clinicas li::before,#escritorios li::before{border-color:#b27f1b}
+#obra,#casas{background:var(--navy);color:#fff}
+#clinicas,#condominios{background:#fff}
+#clinicas .foto,#condominios .foto{order:2}
+#clinicas li::before,#condominios li::before,#escritorios li::before{border-color:#b27f1b}
 #escritorios{background:var(--mist)}
 
 .passos{padding-block:clamp(56px,8vw,104px)}
@@ -82,11 +82,11 @@ footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:baseline}
 footer .logo{color:#fff}footer .logo span{color:var(--gold)}
 footer small{font-size:14px;color:#c3cde4;width:100%}
 
-@media(max-width:860px){
+@media(max-width:960px){
  nav{display:none}
  .serv,.pedido .in,.passos ol{grid-template-columns:minmax(0,1fr)}
  .serv .foto{min-height:0;aspect-ratio:4/3}
- #clinicas .foto{order:0}
+ #clinicas .foto,#condominios .foto{order:0}
  .passos li{grid-template-columns:52px minmax(0,1fr);column-gap:12px}
  .passos li::before{grid-row:span 2}
  .hero::before{background:linear-gradient(0deg,rgba(8,23,57,.95) 38%,rgba(8,23,57,.1))}
@@ -98,7 +98,7 @@ footer small{font-size:14px;color:#c3cde4;width:100%}
 <body>
 <header><div class="in">
  <a class="logo" href="#topo"><b>Premium</b><span>House Clean</span></a>
- <nav aria-label="Serviços"><a href="#obra">Pós-obra</a><a href="#clinicas">Clínicas</a><a href="#escritorios">Escritórios</a></nav>
+ <nav aria-label="Serviços"><a href="#obra">Pós-obra</a><a href="#clinicas">Clínicas</a><a href="#escritorios">Escritórios</a><a href="#condominios">Condomínios</a><a href="#casas">Casas</a></nav>
  <a class="btn" href="#orcamento">Pedir orçamento</a>
 </div></header>
 
@@ -108,7 +108,7 @@ footer small{font-size:14px;color:#c3cde4;width:100%}
  <div class="po" aria-hidden="true"></div>
  <div class="in">
   <h1>A obra acabou.<br>O pó é connosco.</h1>
-  <p>Limpeza profissional pós-obra, de clínicas e de escritórios em toda a Margem Sul.</p>
+  <p>Limpeza profissional pós-obra, de clínicas, escritórios, condomínios e casas em toda a Margem Sul.</p>
   <a class="btn" href="#orcamento">Pedir orçamento</a>
  </div>
 </section>
@@ -143,6 +143,26 @@ footer small{font-size:14px;color:#c3cde4;width:100%}
  </div>
 </section>
 
+<section class="serv" id="condominios">
+ <div class="foto"><img src="img/condominio.jpg" alt="Entrada de prédio com escadaria e chão polido" loading="lazy"></div>
+ <div class="txt">
+  <h2>Limpeza de condomínios</h2>
+  <p>A entrada é a primeira coisa que moradores e visitas veem. Tratamos das zonas comuns com a frequência combinada com a administração.</p>
+  <ul><li>Entradas, átrios e corredores</li><li>Escadas, corrimões e patamares</li><li>Elevadores e espelhos</li><li>Portas, vidros e caixas de correio</li></ul>
+  <a href="#orcamento" data-t="Condomínio">Orçamento para condomínio</a>
+ </div>
+</section>
+
+<section class="serv" id="casas">
+ <div class="foto"><img src="img/casa.jpg" alt="Sala de estar limpa e luminosa" loading="lazy"></div>
+ <div class="txt">
+  <h2>Limpeza de casas</h2>
+  <p>Limpeza regular ou pontual, combinada à medida da sua casa e da sua rotina.</p>
+  <ul><li>Cozinha e casas de banho</li><li>Quartos e salas</li><li>Pó, móveis e superfícies</li><li>Chão, tapetes e vidros</li></ul>
+  <a href="#orcamento" data-t="Casa">Orçamento para casa</a>
+ </div>
+</section>
+
 <section class="passos"><div class="in">
  <h2>Do pedido à limpeza</h2>
  <ol>
@@ -160,7 +180,7 @@ footer small{font-size:14px;color:#c3cde4;width:100%}
   <p>Atendimento das 9h às 18h<br>Toda a Margem Sul<br><a href="https://www.instagram.com/premiumhouseclean.pt/">@premiumhouseclean.pt</a> no Instagram</p>
  </div>
  <form id="f">
-  <label>Tipo de espaço<select id="tipo"><option>Pós-obra</option><option>Clínica</option><option>Escritório</option></select></label>
+  <label>Tipo de espaço<select id="tipo"><option>Pós-obra</option><option>Clínica</option><option>Escritório</option><option>Condomínio</option><option>Casa</option></select></label>
   <label>Zona<input id="zona" placeholder="Ex.: Almada" autocomplete="address-level2"></label>
   <label>O que precisa?<textarea id="msg" placeholder="Área aproximada, datas e outros detalhes"></textarea></label>
   <a class="btn" id="zap" href="https://wa.me/351964982879">Abrir pedido no WhatsApp</a>
@@ -171,7 +191,7 @@ footer small{font-size:14px;color:#c3cde4;width:100%}
 
 <footer><div class="in">
  <a class="logo" href="#topo"><b>Premium</b><span>House Clean</span></a>
- <span>Pós-obra, clínicas e escritórios na Margem Sul</span>
+ <span>Pós-obra, clínicas, escritórios, condomínios e casas na Margem Sul</span>
  <small>Fotografias ilustrativas.</small>
 </div></footer>
 <script>
