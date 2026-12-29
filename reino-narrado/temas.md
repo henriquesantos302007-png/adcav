@@ -9,7 +9,8 @@ Ler antes de sugerir um tema. Atualizar a cada vídeo. Os títulos são os suger
 | Poder inútil | O poder mais inútil do reino | feito |
 | Rei Demônio no Natal | O Rei Demônio recebeu uma carta de Natal | feito |
 | Cruzeiro, parte 1 | O navio bateu e só cabia mais um no bote | feito |
-| Cruzeiro, parte 2 | Ele apitou três vezes e uma mão segurou o barco | feito |
+| Cruzeiro, parte 2 | Ele apitou três vezes e uma mão segurou o barco (no canal: "Meu Deus ele não imaginava isso") | postado |
+| Cruzeiro, parte final | Quem é a menina do apito? A resposta estava na parte 2 | prévia feita, falta a voz |
 | Homem sem rosto, parte 1 | Ele só pega os inteligentes. Eu errei tudo de propósito | postado |
 | Homem sem rosto, parte 2 | Não responde sua mãe! Ele só pega os inteligentes, parte 2 | postado |
 | Caio, o irmão a mais | Apareceu um irmão a mais e ninguém estranhou | feito |
@@ -22,4 +23,4 @@ Ler antes de sugerir um tema. Atualizar a cada vídeo. Os títulos são os suger
 | Máscaras de Chumbo | por definir | não fazer: já tem vídeo na Kenia e Lumi |
 | O rei que nunca fala | por definir | parado |
 
-A confirmar: "Irmão do mal" (será o Caio?) e "Meu Deus ele não imaginava isso" estão no canal, mas não se sabe ao certo a que história correspondem.
+A confirmar: "Irmão do mal" (será o Caio?) está no canal, mas não se sabe ao certo a que história corresponde.
