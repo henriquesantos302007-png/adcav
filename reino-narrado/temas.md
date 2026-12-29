@@ -33,3 +33,5 @@ Série "A história que muda na segunda vez" (ficção): o fim emenda no começo
 1. **"Não abre a porta, mãe. Sou eu."** O narrador está dentro de casa e ouve lá fora alguém com a voz dele a pedir para entrar. A mãe abre, e entra um rapaz igual, a chorar. No espelho do corredor, o narrador não tem reflexo: a cópia é ele. Na segunda vez, a primeira frase é a cópia a defender-se.
 2. **"O pintor pediu para eu não me mexer."** Escolhida pelo dono em 29/12/2026: ver a tabela. A menina passou a soldado do rei, por causa da voz do canal.
 3. **"O dragão pediu desculpa antes de me engolir."** Lá dentro, o herói encontra a aldeia inteira viva, à volta de uma fogueira. Cá fora, o exército do rei queima tudo: o dragão engole as pessoas para as salvar. Fecha com a boca a abrir-se para a próxima pessoa: "Desculpa." Na segunda vez, o vilão é outro.
+
+Série **"A Torre"** (5 partes, ficção): textos em `reino-narrado/series/a-torre.md`, à espera da aprovação do dono.
