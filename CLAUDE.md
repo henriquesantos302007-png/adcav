@@ -26,6 +26,7 @@ As skills foram escritas em inglês, para quem fala com a câmera e vende algo. 
 - Escrever tudo em português do Brasil. O perfil de voz é este arquivo, não `~/.claude/youtube/voice.md` nem `~/.claude/instagram/voice.md`. Não gravar nada em `~/.claude`, que é apagado com o ambiente.
 - `hookscore.py` só entende inglês e dá nota baixa a gancho bom em português. Usar as fórmulas de `hooks.json` como ideia e julgar o gancho sem a nota.
 - `caption.py` não reconhece pedidos em português ("salva", "comenta") e corta hashtag com acento. Valem o tamanho, a primeira linha e o limite de 5 hashtags.
-- `beats.py`: usar `--wpm 152`, o ritmo da voz oficial. Funcionam em português: a duração de `beats.py`, os limites de tamanho de `title.py` e `retention.py`.
+- `beats.py`: usar `--wpm 152`, o ritmo da voz oficial. Funcionam em português: a duração de `beats.py` e os limites de tamanho de `title.py`.
+- `retention.py` chama de abertura os primeiros 30 s, que num Short são quase o vídeo todo: ignorar o veredito "HOOK LEAK" e olhar a queda nos primeiros 3 s e os "CLIFFS".
 - Post de frase não precisa de número, oferta nem venda. Não inventar autor de frase.
 - `ig-human`, `yt-seo` e outras citadas dentro das skills não foram instaladas: pular essa etapa.
