@@ -12,6 +12,7 @@ CAPAS=dict(varginha=(3,2.2,330,1.25,0,'ELAS VIRAM','UM ET?!',A,C),bermudas=(2,2.
  pepsi=(0,5,330,1.2,0,'RICOS POR','ENGANO?!',A,C),
  freddy=('fundo.jpg',0,0,0,0,'','',((548,350),(770,350)),((330,352),(572,352))),     # imagem enviada pelo dono do canal, arte assinada L7NC; sem letreiro, as duas com medo
  roanoke=(13,0,455,1.5,0,'','',((548,350),(770,350)),((330,352),(572,352))),
+ detetive=(11,0,520,1.35,0,'','',((548,350),(770,350)),((330,352),(572,352))),
  **{'elisa-short':('fundo.jpg',0,0,0,0,'A PORTA','NÃO FECHAVA',A,C)})     # quadro real do elevador, vazio
 def capa(ep):
     cena,u,cy,zoom,dx,t1,t2,mk,ml=CAPAS[ep];tmp=f'{ep}/capa-fundo.jpg'
