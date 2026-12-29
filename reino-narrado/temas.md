@@ -20,7 +20,7 @@ Ler antes de sugerir um tema. Atualizar a cada vídeo. Os títulos são os suger
 | Annabelle | Você consegue achar a boneca? A verdadeira Annabelle | pronto, por postar (29/12) |
 | Ilha das Cobras | Ilha da Queimada Grande: 5 cobras por metro quadrado? | pronto, por postar (30/12), dá a resposta do jogo da Annabelle |
 | Loira do Banheiro | Loira do Banheiro: o que aconteceu com Maria Augusta? | pronto, por postar (31/12) |
-| O soldado do quadro (série "A história que muda na segunda vez", nº 1) | Que horas são? Ninguém responde ao soldado do rei | prévia feita, falta a voz |
+| O soldado do quadro (série "A história que muda na segunda vez", nº 1) | Que horas são? Ninguém responde ao soldado do rei | pronto, por postar (02/01) |
 | Máscaras de Chumbo | por definir | não fazer: já tem vídeo na Kenia e Lumi |
 | O rei que nunca fala | por definir | parado |
 
