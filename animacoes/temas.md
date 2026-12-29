@@ -1,0 +1,24 @@
+# Temas do canal @keniaelumi
+
+Ler antes de sugerir um tema e atualizar a cada vídeo. Os títulos são os sugeridos; o dono pode ter mudado ao publicar (a confirmar).
+
+| Tema | Título | Estado |
+|---|---|---|
+| Mary Celeste (navio) | 10 pessoas SUMIRAM e o navio continuou navegando 😨 | vídeo pronto |
+| ET de Varginha | 3 jovens viram um ET no Brasil? 👽 O caso Varginha | vídeo pronto |
+| Triângulo das Bermudas (Voo 19) | 6 AVIÕES SUMIRAM NO MESMO DIA 😱 O Triângulo das Bermudas | vídeo pronto |
+| Amelia Earhart | ELA SUMIU DANDO A VOLTA AO MUNDO 😱 O mistério de Amelia Earhart | vídeo pronto |
+| Trégua de Natal de 1914 | O NATAL QUE PAROU UMA GUERRA 🎄😭 História real | vídeo pronto |
+| Cabral e o Brasil | ELES IAM PARA A ÍNDIA E PARARAM NO BRASIL?! 😱⛵ | vídeo pronto |
+| Máscaras de Chumbo | O mistério das Máscaras de Chumbo 😱 Ninguém sabe até hoje! | vídeo pronto |
+| Fuga de Alcatraz | Eles fugiram de Alcatraz com COLHERES?! 🥄😱 | vídeo pronto |
+| Cacareco | O rinoceronte que ganhou uma eleição em São Paulo 🦏 | vídeo pronto |
+| Pepsi 349 | A Pepsi errou UM número e deu nisso 😱 | vídeo pronto |
+| Elisa Lam | O vídeo do elevador que ninguém esqueceu 😨 | Short pronto; documentário longo por acabar |
+| Freddy Krueger (origem real) | A história REAL por trás do Freddy Krueger 😱 | publicado |
+| Roanoke | Mais de 100 pessoas sumiram e deixaram UMA palavra 😨 | vídeo pronto |
+| Detetive: a coroa (caso inventado) | A coroa sumiu no escuro: jardineiro, cozinheira ou mordomo? 👑 | vídeo pronto; resposta C no dia seguinte |
+| Operação Prato (Colares) | por definir | só texto, à espera das vozes |
+| Roubo da Mona Lisa | por definir | só texto |
+| D. B. Cooper | por definir | só texto |
+| Dragão de Klagenfurt | por definir | só texto, por encurtar |

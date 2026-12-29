@@ -26,3 +26,16 @@
 - **Estrutura:** 1) a primeira frase já traz o mais surpreendente; 2) uma conta e a outra faz perguntas curtas, trocando de papel entre vídeos; 3) lugar e data cedo; 4) virada ou o que se sabe de verdade perto do fim; 5) quem perguntou fecha.
 - **Final fixo na forma, variável no texto:** pergunta ou reação ligada ao assunto + pedido de comentário + convite para seguir usando algo do próprio vídeo. Ex.: Roanoke "Segue a gente, antes que a gente suma também!"; Operação Prato "Segue a gente, e deixa a luz acesa!". Em tragédias, final sóbrio, sem brincadeira.
 - **Nunca:** Kenia ou Lumi em 3D ou só uma no vídeo; trocar as vozes; inventar facto ou tratar teoria como verdade (caso inventado leva aviso na tela); piada com tragédia; capa com palavras ou montagem repetida.
+
+## Temas e títulos (regra do dono, 29/12/2026)
+- Antes de sugerir um tema, ler animacoes/temas.md. Nunca repetir tema, salvo continuação ou pedido do dono. Atualizar a lista a cada vídeo.
+- Título com algo que só existe naquele vídeo: nome, lugar, número ou objeto. Se servir para outro vídeo, é genérico: refazer.
+- Escrever 5, descartar os genéricos e mostrar os 2 melhores. Não repetir a fórmula do título anterior nem prometer o que o vídeo não mostra.
+
+## Nada fraco (regra do dono, 29/12/2026)
+Antes de mostrar ao dono, reprovar e refazer o que falhar:
+- **Título**: abre uma pergunta que só o vídeo responde, sem entregar o final. Genérico ou morno: refazer.
+- **Capa**: além das regras de capa acima, mostra algo que não devia estar ali ou o instante antes da descoberta, nunca a resposta. Entendida em 1 segundo. Título e capa completam-se, não repetem a mesma coisa.
+- **História**: o mais surpreendente na primeira frase, cada fala acrescenta algo novo, virada que não se adivinha e final que paga o que o título prometeu. Se der para cortar uma fala sem fazer falta, cortar.
+- Curiosidade sem enganar: título e capa só prometem o que o vídeo mostra, e só com factos confirmados. Em tragédias, sóbrio.
+- Entregar com uma linha a dizer qual é a pergunta que deixa o público curioso. Se não houver, a ideia é fraca: trocar.
