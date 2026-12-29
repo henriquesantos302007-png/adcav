@@ -23,13 +23,13 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Os títulos são os suge
 | D. B. Cooper | por definir | só texto |
 | Dragão de Klagenfurt | por definir | só texto, por encurtar |
 | Epidemia de dança de 1518 (Estrasburgo) | Os médicos de 1518 mandaram dançar mais. Foi um erro 💃 | vídeo pronto |
+| Guerra dos emus (Austrália, 1932), série "Uma de nós está mentindo" nº 1 | Uma de nós está mentindo sobre a guerra dos emus 🤥 | texto pronto, à espera das vozes; mentira: soldados vestidos de emu (Lumi) |
 
 ## Ideias novas, à espera do dono
 Série "Uma de nós está mentindo": caso real, uma delas põe um detalhe falso e o público comenta quem mentiu. A mentira é desmentida nos últimos segundos do próprio vídeo, com aviso na tela. Não usar em tragédias. Testar 3 vídeos antes de mudar o canal. Factos por confirmar antes do guião.
 
 | Tema | Verdade a confirmar | Mentira |
 |---|---|---|
-| Guerra dos emus (Austrália, 1932) | Kenia: soldados foram com metralhadoras contra as aves | Lumi: um emu ganhou uma medalha |
 | Tama, a gata chefe de estação (Japão, 2007) | Lumi: ela tinha chapéu de chefe | Kenia: ela conduziu um trem uma vez |
 
 A terceira ideia era a dança de Estrasburgo: já feita (ver tabela), falta outra para o lugar dela.

@@ -32,6 +32,11 @@ danca=[(L,'[serious] Em 1518, uma mulher começou a dançar na rua, e não conse
 (L,'[excited] Mandaram dançar mais! Contam que teve até músicos.'),(K,'[curious] Dançar pra parar de dançar?'),
 (L,'[serious] Deu errado! Podem ter sido quatrocentas pessoas, com os pés sangrando.'),(K,'[nervous] Tô arrepiada! E por quê?'),
 (L,'[softly] Ninguém tem certeza. Talvez o desespero, numa época de fome.'),(K,'[playful] Se a Lumi dançar, eu corro! E você? Comenta! E segue a gente, antes que a música comece!')],
+# serie "Uma de nos esta mentindo", 1. Factos: Wikipedia (Emu War). MENTIRA (da Lumi, desmentida no fim, com aviso na tela): os soldados vestidos de emu
+emus=[(L,'[excited] O exército da Austrália foi à guerra contra aves, e levou a pior! Mas uma de nós vai mentir!'),(K,'[playful] Descobre quem!'),
+(L,'[serious] Foi em 1932. Vinte mil emus invadiram as plantações, e mandaram soldados com metralhadoras!'),(K,'[excited] Eles botaram uma arma num caminhão, mas os emus correram mais!'),
+(L,'[serious] E os soldados se vestiram de emu, pra chegar perto!'),(K,'[curious] Quem mentiu? Comenta: Kenia ou Lumi! Três, dois, um!'),
+(L,'[playful] Fui eu! Ninguém se vestiu de emu!'),(K,'[excited] O caminhão foi verdade! E segue a gente, que a próxima mentira é minha!')],
 # estes dois sao mais curtos de proposito (~35 s)
 cacareco=[(L,'Um rinoceronte ganhou uma eleição em São Paulo!'),(K,'Quê? Um bicho?'),
 (L,'Sério! Em 1959, o povo tava cansado dos políticos. E um jornalista teve a ideia de votar na Cacareco, a rinoceronte do zoológico!'),(K,'Mas dava pra votar nela?'),
