@@ -82,7 +82,8 @@ H map(V p,bool det=false){H h{50,0};F r=l2(p.x,p.z);
   // janelinhas mais abaixo
   F yy=p.y+10;F k=roundf(yy/11);if(k<=0){V q=p-V(k*0+((int)k&1?1.5f:-1.5f),-10+k*11,3.38f);U(h,box(q,{.3f,.55f,.28f},.05f),((int)k&1)?DARK:WIN);}
   F cd=p.y+46-5.5f*noi({p.x*.07f+T_*.05f,0,p.z*.07f})-2.2f*noi({p.x*.2f,T_*.08f,p.z*.2f});U(h,cd*.8f,CLOUD);}
- if(fShape){V q=p-V(ropeX(shapeY,ropeA)*1.05f,shapeY,4.05f);U(h,smin(ell(q,{.5f,.62f,.45f}),ell(q-V(0,.62f,0),{.2f,.3f,.2f}),.2f),DARK);}
+ if(fShape){V q=p-V(ropeX(shapeY,ropeA)*1.05f,shapeY,4.1f);F bd=len(q)-1.5f;if(bd>.4f)U(h,bd,DARK);else{q=ry(q,T_*.9f);F w=.10f*sinf(T_*9+q.y*5);F a=ell(q-V(0,.35f,0),{.30f,.42f,.28f});a=smin(a,ell(q-V(.16f,-.25f,.05f),{.46f,.42f,.34f}),.16f);a=smin(a,ell(q-V(-.34f,-.12f,-.08f),{.26f,.5f,.2f}),.14f);
+  a=smin(a,cap(q,{.35f,-.35f,0},{.85f,-.62f+w,.12f+w},.09f),.16f);a=smin(a,cap(q,{-.35f,-.4f,0},{-.62f,-.95f+w,-.15f-w},.08f),.16f);a+=.045f*sinf(q.x*11+q.y*4)*sinf(q.z*9+q.y*7)+.10f*(noi(q*3.1f)-.5f);U(h,a*.6f,DARK);}}
  if(fBask)basket(p,h,det);
  if(fDavi)davi(p,h);
  if(fFall)U(h,ell(rz(p-V(.75f,fallY,.9f),fallY*3),{.17f,.095f,.11f}),BREAD);
@@ -105,7 +106,7 @@ V alb(int m,V p,V n,F&sp,F&gl,F&em){sp=.08f;gl=16;em=0;switch(m){
  case ROPE:return V(.52f,.37f,.2f)*(.7f+.5f*noi(p*40));case BASK:sp=.14f;return V(.50f,.29f,.12f)*(.65f+.6f*noi(p*V(35,60,35)));
  case BREAD:{F f=fbm(p*7);sp=.15f;return mix(V(.42f,.17f,.05f),V(.78f,.47f,.2f),f*.8f+.25f*(n.y<.3f));}case PAPER:return V(.92f,.84f,.66f)*(.88f+.16f*fbm(p*9));
  case METAL:sp=1.2f;gl=60;return{.3f,.31f,.34f};case CHAIN:sp=.9f;gl=30;return{.16f,.15f,.15f};case CLOUD:return{.40f,.48f,.68f};case ROOF:{F k=sinf(p.y*9)*.5f+.5f;return V(.22f,.09f,.11f)*(.6f+.6f*k)*(.8f+.4f*noi(p*4));}
- case DARK:return{.03f,.028f,.035f};case MOUTH:return{.12f,.02f,.02f};case CANDLE:em=.35f;return{.9f,.75f,.5f};case FLAME:em=1;return{4.f,2.1f,.6f};case QUILL:return{.9f,.9f,.9f};case WIN:em=1;return V(1.9f,.95f,.3f)*(.8f+.2f*sinf(T_*7+p.y));}
+ case DARK:return shot==12?V(.055f,.05f,.075f):V(.03f,.028f,.035f);case MOUTH:return{.12f,.02f,.02f};case CANDLE:em=.35f;return{.9f,.75f,.5f};case FLAME:em=1;return{4.f,2.1f,.6f};case QUILL:return{.9f,.9f,.9f};case WIN:em=1;return V(1.9f,.95f,.3f)*(.8f+.2f*sinf(T_*7+p.y));}
  return{1,0,1};}
 V render(V o,V d){F t=.02f,mx=fExt?150:16;H h{0,0};bool hit=false;for(int i=0;i<(fExt?190:110);i++){h=map(o+d*t);if(h.d<.0009f*t+.0004f){hit=true;break;}t+=h.d*.92f;if(t>mx)break;}
  V S=sky(d);if(!hit)return S;V p=o+d*t,n=nor(p,max(.0012f,.0009f*t));F sp,gl,em;V a=alb(h.m,p,n,sp,gl,em);V c;if(em>=1)c=a;else{F A=ao(p,n);V v=d*-1;
@@ -125,13 +126,13 @@ void scene(F t){T_=t;int i=13;while(i>0&&t<ts[i])i--;F s=ts[i];u=t-s;F dur=(i<13
  switch(i){
  case 0:{fRoom=fDavi=fBask=fNote=true;F k=io((u+.3f)/1.2f);dP={0,0,2.05f};leanX=-.10f;bP={0,lerp(.72f,.93f,k),3.12f};bRot=.35f+.12f*sinf(t*2.2f)*(1-k*.6f);F w=io((u-1.1f)/.5f);lid=lerp(.5f,1.15f,w);browUp=.03f*w;brow=-1.2f*w;mou=.55f*w;look=nrm({0,-.42f,1});hPit=.16f-.05f*w;hR={.26f,.93f,.52f};hL={-.26f,.93f,.52f};camP={lerp(.32f,.12f,u/dur),1.52f,lerp(4.75f,4.25f,u/dur)};camT={0,1.16f,2.2f};fov=52;keyP={.55f,1.42f,3.7f};keyC={1.1f,.85f,.68f};keyI=1.25f;break;}
  case 1:{fExt=fBask=fRope=true;F k=u/dur;nBread=4;bP={0,lerp(.6f,-13.5f,io(k*.98f)),4.02f};bRot=t*.4f;ropeA=0;camP=mix(V(7.5f,3.2f,17.f),V(4.6f,-6.5f,13.5f),io(k));camT=mix(V(0,2.6f,1),V(0,-13.5f,2.5f),io(k));fov=54;exp_=.62f;break;}
- case 2:{fRoom=fDavi=fTable=fTrap=true;F k=u/dur;dP={-.25f,0,-.25f};dYaw=.12f;hPit=.30f;hYaw=-.25f;look=nrm({.2f,-.5f,1});lid=.5f;brow=.4f;hR={.2f,.72f,.3f};hL={-.2f,.72f,.3f};camP=mix(V(1.35f,2.25f,3.0f),V(.95f,1.75f,2.75f),io(k));camT=mix(V(-.1f,.95f,-.1f),V(.12f,.55f,.35f),io(k));fov=58;keyP={1.2f,2.8f,2.2f};keyC={1.1f,1.0f,1.f};keyI=1.1f;break;}
+ case 2:{fRoom=fDavi=fTable=fTrap=true;F k=u/dur;dP={-.25f,0,-.25f};dYaw=.12f;hPit=.30f;hYaw=-.25f;look=nrm({.2f,-.5f,1});lid=.5f;brow=.4f;hR={.2f,.72f,.3f};hL={-.2f,.72f,.3f};camP=mix(V(1.05f,2.15f,2.72f),V(.85f,1.75f,2.5f),io(k));camT=mix(V(-.1f,.95f,-.1f),V(.12f,.55f,.35f),io(k));fov=58;keyP={1.2f,2.8f,2.2f};keyC={1.1f,1.0f,1.f};keyI=1.1f;break;}
  case 3:{fRoom=fTable=fBask=true;fNote=t>ts[14];bP={1.5f,.83f,-1.4f};bRot=.5f;F k=u/dur;camP=mix(V(1.35f,2.05f,-.45f),V(1.42f,1.72f,-.75f),io(k));camT={1.5f,.95f,-1.42f};fov=50;keyP={1.9f,2.0f,-.8f};keyC={1.5f,1.0f,.6f};keyI=1.1f;break;}
  case 4:case 6:case 7:case 8:{fTable=fPaper=true;fRoom=true;F z=i==4?lerp(1.12f,1.0f,u/dur):i==6?.86f:lerp(1.02f,.96f,u/dur);z=1.12f;camP={1.55f,.832f+z,-1.42f};camT={1.55f,0,-1.4201f};fov=50;keyP={1.85f,1.25f,-1.86f};keyC={2.1f,1.15f,.45f};keyI=.40f;ovI=.8f;moonI=.6f;break;}
  case 5:{fRoom=fDavi=true;dP={0,0,-.1f};F k=u/dur;F e=io((u-.15f)/.25f);lid=lerp(.5f,1.2f,e);browUp=.035f*e;brow=-1.3f*e;mou=.35f*e;F sd=sinf(floorf(u*1.7f)*2.4f)*.55f;look=nrm({u>.9f?sd:0,0,1});hYaw=u>.9f?-sd*.3f:0;camP=mix(V(.22f,1.5f,1.42f),V(.1f,1.48f,1.12f),io(k));camT={0,1.38f,0};fov=46;keyP={.8f,1.9f,1.2f};keyC={.55f,.7f,1.1f};keyI=1.2f;ovI=1.25f;break;}
  case 9:{fRoom=fDavi=true;F k=u/dur;dP={0,0,lerp(.2f,-.35f,io(k))};lid=1.1f;browUp=.03f;brow=-1.2f;look=nrm({0,-.1f,1});hRol=.06f;mou=.15f;hR={.24f,1.02f,.33f};hL={-.2f,.98f,.33f};camP={-.35f,1.2f,1.75f};camT={0,1.3f,0};fov=48;keyP={-.7f,.75f,1.1f};keyC={1.2f,.75f,.45f};keyI=.75f;break;}
  case 10:{fRoom=fDavi=fFall=fRope=true;F f=cl((u-.55f)/.38f);fallY=max(.1f,1.0f-f*f*.9f);F k=io((u-1.0f)/2.6f);dP={0,0,lerp(.35f,2.3f,k)};F st=sinf(t*8)*(k>0&&k<1);dP.y=fabsf(st)*.03f;hRol=st*.02f;leanX=lerp(0,-.16f,io((u-3.1f)/1.f));hPit=lerp(0,.28f,io((u-3.1f)/1.f));hR={.3f,lerp(.6f,.98f,k),lerp(.12f,.4f,k)};hL={-.3f,lerp(.6f,.98f,k),lerp(.12f,.4f,k)};camP=mix(V(.55f,1.75f,-2.5f),V(.3f,1.75f,-.1f),io(u/dur));camT=mix(V(.15f,1.15f,1.5f),V(0,1.45f,3.4f),io(u/dur));fov=56;keyI=0;moonI=1.6f;break;}
- case 11:case 12:{fExt=fRope=true;F a=i==11?u:t-ts[11];ropeA=.35f+.45f*io(a/2);camP={.35f*sinf(t*.7f),2.0f,5.0f-.0f*a};camT={0,-20,4.6f};fov=62;exp_=.60f;if(i==12){fShape=true;shapeY=lerp(-15,-5.5f,u/dur);camP.x+=.05f*sinf(t*21);}break;}
+ case 11:case 12:{fExt=fRope=true;F a=i==11?u:t-ts[11];ropeA=.35f+.45f*io(a/2);camP={.35f*sinf(t*.7f),2.0f,5.0f-.0f*a};camT={0,-20,4.6f};fov=62;exp_=.60f;if(i==12){fShape=true;shapeY=lerp(-10.5f,-3.6f,u/dur);camP.x+=.05f*sinf(t*21);}break;}
  default:{fRoom=fDavi=fRope=fKnife=true;ropeA=0;dP={-.24f,0,2.55f};leanX=-.08f;lid=.95f;brow=.9f;browUp=.005f;mou=.1f;F tr=.006f*sinf(t*31);look=nrm({.35f,-.3f,1});hPit=.08f;hYaw=-.22f;hR={.24f+tr,1.02f,.74f};hL={-.22f,.93f,.6f};camP=mix(V(.25f,1.62f,6.1f),V(.2f,1.55f,5.6f),io(u/dur));camT={0,1.24f,3.0f};fov=38;keyP={.9f,2.1f,4.6f};keyC={.6f,.72f,1.1f};keyI=1.3f;break;}}
  if(blink(t)&&lid<.9f)lid=-.9f;}
 int main(int c,char**v){int W=atoi(v[2]),Hh=atoi(v[3]);F fps=atof(v[4]);FILE*f=fopen(v[1],"r");fscanf(f,"%f",&D);for(int i=0;i<15;i++)fscanf(f,"%f",&ts[i]);fclose(f);

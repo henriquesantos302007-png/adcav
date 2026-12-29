@@ -41,7 +41,7 @@ void davi(V w,H&h){V p=ry(w-dP,dYaw);F bd=len(p-V(0,.95f,.05f))-1.15f;if(bd>.35f
  V q=headL(b);F bh=len(q-V(0,1.45f,0))-.42f;if(bh>.15f){U(h,bh,SKIN);return;}
  F hd=ell(q-V(0,1.45f,0),{.225f,.245f,.225f});hd=smin(hd,ell(q-V(0,1.33f,.035f),{.175f,.15f,.165f}),.07f);hd=smin(hd,cap(q,{0,1.05f,-.02f},{0,1.25f,0},.085f),.04f);V a{fabsf(q.x),q.y,q.z};
  hd=smin(hd,ell(a-V(.075f,1.395f,.165f),{.07f,.05f,.06f}),.04f);hd=smin(hd,ell(q-V(0,1.415f,.245f),{.043f,.05f,.055f}),.025f);hd=smin(hd,ell(a-V(.03f,1.4f,.235f),{.025f,.022f,.03f}),.015f);hd=smin(hd,ell(a-V(.232f,1.43f,-.01f),{.03f,.062f,.045f}),.015f);
- F mo=ell(q-V(0,1.292f,.215f),{.05f,.012f+.045f*mou,.06f});
+ F mo=ell(q-V(0,1.285f,.200f),{.062f,.012f+.055f*mou,.06f});
  // órbitas
  hd=max(hd,-(len(a-V(.088f,1.478f,.205f))-.058f));
  U(h,hd,SKIN);
@@ -105,7 +105,7 @@ V alb(int m,V p,V n,F&sp,F&gl,F&em){sp=.08f;gl=16;em=0;switch(m){
  case ROPE:return V(.52f,.37f,.2f)*(.7f+.5f*noi(p*40));case BASK:sp=.14f;return V(.50f,.29f,.12f)*(.65f+.6f*noi(p*V(35,60,35)));
  case BREAD:{F f=fbm(p*7);sp=.15f;return mix(V(.42f,.17f,.05f),V(.78f,.47f,.2f),f*.8f+.25f*(n.y<.3f));}case PAPER:return V(.92f,.84f,.66f)*(.88f+.16f*fbm(p*9));
  case METAL:sp=1.2f;gl=60;return{.3f,.31f,.34f};case CHAIN:sp=.9f;gl=30;return{.16f,.15f,.15f};case CLOUD:return{.40f,.48f,.68f};case ROOF:{F k=sinf(p.y*9)*.5f+.5f;return V(.22f,.09f,.11f)*(.6f+.6f*k)*(.8f+.4f*noi(p*4));}
- case DARK:return{.03f,.028f,.035f};case MOUTH:return{.12f,.02f,.02f};case CANDLE:em=.35f;return{.9f,.75f,.5f};case FLAME:em=1;return{4.f,2.1f,.6f};case QUILL:return{.9f,.9f,.9f};case WIN:em=1;return mix(V(2.6f,.95f,.2f),V(.35f,.06f,.03f),cl(len(p-V(-.35f,1.2f,3.05f))*.95f));}
+ case DARK:return{.03f,.028f,.035f};case MOUTH:sp=0;return{.012f,.003f,.003f};case CANDLE:em=.35f;return{.9f,.75f,.5f};case FLAME:em=1;return{4.f,2.1f,.6f};case QUILL:return{.9f,.9f,.9f};case WIN:em=1;return mix(V(2.6f,.95f,.2f),V(.35f,.06f,.03f),cl(len(p-V(-.35f,1.2f,3.05f))*.95f));}
  return{1,0,1};}
 V render(V o,V d){F t=.02f,mx=fExt?150:16;H h{0,0};bool hit=false;for(int i=0;i<(fExt?190:110);i++){h=map(o+d*t);if(h.d<.0009f*t+.0004f){hit=true;break;}t+=h.d*.92f;if(t>mx)break;}
  V S=sky(d);if(!hit)return S;V p=o+d*t,n=nor(p,max(.0012f,.0009f*t));F sp,gl,em;V a=alb(h.m,p,n,sp,gl,em);V c;if(em>=1)c=a;else{F A=ao(p,n);V v=d*-1;

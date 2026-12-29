@@ -21,6 +21,7 @@ Ler antes de sugerir um tema. Atualizar a cada vídeo. Os títulos são os suger
 | Ilha das Cobras | Ilha da Queimada Grande: 5 cobras por metro quadrado? | pronto, por postar (30/12), dá a resposta do jogo da Annabelle |
 | Loira do Banheiro | Loira do Banheiro: o que aconteceu com Maria Augusta? | pronto, por postar (31/12) |
 | O soldado do quadro (série "A história que muda na segunda vez", nº 1) | Que horas são? Ninguém responde ao soldado do rei | pronto, por postar (02/01) |
+| A Torre, parte 1 (ficção, 5 partes) | O bilhete na cesta tinha a letra dele | pronto, por postar (03/01) |
 | Máscaras de Chumbo | por definir | não fazer: já tem vídeo na Kenia e Lumi |
 | O rei que nunca fala | por definir | parado |
 
@@ -34,4 +35,4 @@ Série "A história que muda na segunda vez" (ficção): o fim emenda no começo
 2. **"O pintor pediu para eu não me mexer."** Escolhida pelo dono em 29/12/2026: ver a tabela. A menina passou a soldado do rei, por causa da voz do canal.
 3. **"O dragão pediu desculpa antes de me engolir."** Lá dentro, o herói encontra a aldeia inteira viva, à volta de uma fogueira. Cá fora, o exército do rei queima tudo: o dragão engole as pessoas para as salvar. Fecha com a boca a abrir-se para a próxima pessoa: "Desculpa." Na segunda vez, o vilão é outro.
 
-Série **"A Torre"** (5 partes, ficção): textos em `reino-narrado/series/a-torre.md`, à espera da aprovação do dono.
+Série **"A Torre"** (5 partes, ficção): textos em `reino-narrado/series/a-torre.md`, aprovada pelo dono em 29/12/2026.

@@ -1,6 +1,8 @@
-# A Torre (série em 5 partes): à espera de aprovação do dono
+# A Torre (série em 5 partes): aprovada pelo dono em 29/12/2026
 
 Ficção original. O segredo: Davi é o rei. Na fome, trancou-se na torre com toda a comida. Depois mandou fazer um pão que apaga a memória, para esquecer o que fez. Já se lembrou quatro vezes e, das quatro, voltou a comer. O menino que não come é o filho dele.
+
+Parte 1 feita em 3D (`reino-narrado/torre3d/`). Na corda vê-se um vulto escuro de pano: a parte 2 explica que era a cesta coberta.
 
 Duração pedida pelo dono: 50 a 60 segundos por parte (120 a 135 palavras na voz do canal).
 
@@ -21,7 +23,7 @@ Alguém... estava subindo.
 Você cortava a corda? Sim ou não?
 
 ## Parte 2: A mulher que sorria
-Eu não cortei a corda. E quem estava subindo... era só a cesta.
+Eu não cortei a corda. E quem estava subindo... era só a cesta, coberta com um pano. Alguém puxava lá de baixo.
 Dentro dela, outro bilhete. Uma palavra só: desce.
 Eu desci. Dois dias sem comer, com as mãos queimando na corda.
 No primeiro andar, tinha uma mulher. Comendo o meu pão, e sorrindo.
