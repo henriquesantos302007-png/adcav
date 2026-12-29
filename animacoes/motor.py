@@ -4,8 +4,8 @@ import cv2,numpy as np,json,subprocess,sys,os,wave
 from PIL import Image,ImageDraw,ImageFont
 sys.path.append(os.getcwd())
 from ep import LN,TXT,PO,CLOSE,som,cenas
-import ep;CALMO=getattr(ep,'CALMO',())     # falas em que ninguem pula
-from puppet import Puppet,REST
+import ep;SENTA=getattr(ep,'SENTA',None);CALMO=getattr(ep,'CALMO',())     # falas em que ninguem pula
+from puppet import Puppet,REST,SENTA as ANCA
 FPS,SR=30,44100;GAP=.14
 T0=[];t=.05
 for w,a,b in LN:T0.append(t);t+=b-a+GAP
@@ -107,7 +107,8 @@ class Act:
             elif .12<=d<.5:c=np.sin(np.pi*(d-.12)/.38);hop=max(hop,62*A*c);sq+=.045*A*c
             elif .5<=d<.68:sq-=.05*A*np.sin(np.pi*(d-.5)/.18)
         rot=(1.6+2.2*tk)*np.sin(t*(3.1 if me else 2.1)+w)
-        return dict(px=px,hop=hop,sq=sq,rot=rot,handL=h[0],handR=h[1],mouth=E,mw=float(s.C[f]),blink=bl,wide=.9*max(0,E-.75)*3+(.5 if abs(a)>=4 else 0),look=side*(1.5+3.5*np.sin(t*.9)*.4) if me else side*5,
+        si=SENTA(T0,t) if SENTA else 0;px*=1-.6*si;hop*=1-.72*si;rot*=1-.6*si
+        return dict(sit=si,px=px,hop=hop,sq=sq,rot=rot,handL=h[0],handR=h[1],mouth=E,mw=float(s.C[f]),blink=bl,wide=.9*max(0,E-.75)*3+(.5 if abs(a)>=4 else 0),look=side*(1.5+3.5*np.sin(t*.9)*.4) if me else side*5,
           tilt=a+1.8*np.sin(t*1.1+w)+tk*2*np.sin(t*4.1*w),lean=b+5*np.sin(t*.8+w)+tk*6*np.sin(t*2.6*w),hip=8*np.sin(t*1.25*w)+tk*8*np.sin(t*2.6*w+1),
           bounce=tk*7*abs(np.sin(t*3.6*w)),nod=E*7+(0 if me else 4*np.sin(t*2.2)**8*2),hair=1+.5*tk+.5*hr,drag=hr*6*np.sin(t*2.7),glow=.3+E if me else .15,me=me)
 CX={'kenia':655,'lumi':452};PX={'kenia':268,'lumi':800};SZ=.80
@@ -119,6 +120,7 @@ def cam(t):
     i=max(0,sum(x-.08<=t for x in T0)-1);e=float(np.clip((t-T0[i]+.08)/.45,0,1));e=e*e*(3-2*e)
     return g(i-1)*(1-e)+g(i)*e if i else g(0)
 BG='d3' if os.path.exists('d3/world.js') else '.'    # varginha tem o seu proprio d3/
+BANCO=cv2.imread('banco.png',-1).astype(np.float32) if SENTA else None
 SCN,CUE=cenas(T0)    # [(instante, cena 3D, segundo inicial dentro da cena)]
 def cena(t):return max(0,sum(x[0]<=t for x in SCN)-1)
 def scene(t):
@@ -129,12 +131,14 @@ def frame(f,A,caps):
     im=cv2.warpAffine(im,np.float32([[bz,0,540-(540+(cx-540)*.15)*bz],[0,bz,300*(1-bz)]]),(1080,1920),flags=1,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     im[1000:]*=np.linspace(1,.72,920)[:,None,None]
     st={n:a.at(f) for n,a in A.items()}
+    if SENTA:     # banco.png: fardo em 3D onde elas se sentam, com o topo a altura das ancas
+        h,w=BANCO.shape[:2];q=1180/w;b=cv2.warpAffine(BANCO,np.float32([[q*z,0,540+(540-cx-590)*z],[0,q*z,1290+(1812-cy-h*q)*z]]),(1080,1920),flags=cv2.INTER_AREA);im=im*(1-b[...,3:]/255)+b[...,:3]
     for n in sorted(A,key=lambda n:st[n]['me']):
-        o=st[n];r=P[n].render(t,o);s=SZ*z;tx=540+(PX[n]-cx)*z-CX[n]*s;ty=1290+(1822-cy)*z-1225*s
+        o=st[n];r=P[n].render(t,o);s=SZ*z;tx=540+(PX[n]-cx)*z-CX[n]*s;ty=1290+(1822-cy)*z-1225*s+((ANCA[1]-ANCA[0])*ANCA[2]-105)*o['sit']*s
         r[...,:3]=255*(r[...,:3]/255)**(.80 if n=='lumi' else .92);r[...,:3]*=r[...,3:]/255
         c,q=np.cos(np.radians(o['rot'])),np.sin(np.radians(o['rot']));sx,sy=s*(1-o['sq']*.7),s*(1+o['sq']);fx=tx+CX[n]*s+o['px']*z;fy=ty+1225*s;tx=fx-CX[n]*s;gy=fy-o['hop']*z
         r=cv2.warpAffine(r,np.float32([[sx*c,-sy*q,fx-sx*c*CX[n]+sy*q*1225],[sx*q,sy*c,gy-sx*q*CX[n]-sy*c*1225]]),(1080,1920),flags=cv2.INTER_AREA);a=r[...,3:]/255
-        sh=np.zeros((480,270),np.float32);cv2.ellipse(sh,(int((tx+CX[n]*s)/4),int((ty+1226*s)/4)),(int(76*s*(1-o['hop']/220)),int(9*s)),0,0,360,.6,-1);im*=1-cv2.resize(cv2.GaussianBlur(sh,(0,0),3),(1080,1920))[...,None]
+        sh=np.zeros((480,270),np.float32);cv2.ellipse(sh,(int((tx+CX[n]*s)/4),int((ty+1226*s)/4)),(int(76*s*(1-o['hop']/220)),int(9*s)),0,0,360,.6*(1-o['sit']),-1);im*=1-cv2.resize(cv2.GaussianBlur(sh,(0,0),3),(1080,1920))[...,None]
         if o['me']:   # halo de quem fala
             q=cv2.resize(cv2.GaussianBlur(cv2.resize(a[...,0],(270,480),interpolation=3),(0,0),8),(1080,1920))[...,None];im+=q*np.array(COL[n][::-1],np.float32)*(.16+.22*o['mouth'])
         im=im*(1-a)+r[...,:3]*(1 if o['me'] else .80)

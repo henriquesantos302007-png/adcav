@@ -10,11 +10,11 @@ SPEC={
 'kenia':dict(px=1,mouth=(656,292),skin=(212,212,236),L=340,W=230,
   arm=[(486,424),(545,428),(562,447),(580,482),(574,535),(592,560),(592,600),(585,640),(565,672),(530,692),(498,682),(468,642),(449,600),(446,570),(462,530),(468,500),(484,470)],
   ax=((522,424),(532,690)),sh=((527,436),(772,452)),mid=1299,rs=.94,
-  rem=[(752,508),(785,515),(805,550),(822,590),(830,620),(826,662),(803,695),(778,692),(762,660),(757,620),(750,575)]),
+  pernas=640,joelho=((562,86,72),(738,86,72)),rem=[(752,508),(785,515),(805,550),(822,590),(830,620),(826,662),(803,695),(778,692),(762,660),(757,620),(750,575)]),
 'lumi':dict(px=0,mouth=(450,297),skin=None,L=392,W=230,
   arm=[(262,453),(326,451),(334,488),(350,522),(357,562),(358,650),(349,745),(325,802),(290,817),(272,822),(230,806),(186,785),(181,745),(180,700),(198,640),(222,570),(247,502),(252,470)],
   ax=((303,453),(250,812)),sh=((312,470),(638,470)),mid=950,rs=1.,
-  rem=[(502,292),(540,286),(585,288),(604,297),(628,303),(664,368),(709,408),(716,470),(706,530),(694,572),(660,594),(618,584),(588,535),(556,472),(522,412),(497,352),(495,315)])}
+  pernas=478,joelho=((335,122,80),(592,118,80)),rem=[(502,292),(540,286),(585,288),(604,297),(628,303),(664,368),(709,408),(716,470),(706,530),(694,572),(660,594),(618,584),(588,535),(556,472),(522,412),(497,352),(495,315)])}
 def silhouette(n,f):
     B,G,R=f[...,0],f[...,1],f[...,2]
     if n=='kenia':
@@ -112,6 +112,16 @@ class Puppet:
         t=np.linspace(0,1,9)[:,None];A=S0+(E-S0)*.45;B=E+(H-E)*.55
         bz=(1-t)**2*A+2*t*(1-t)*E+t*t*B
         return np.vstack([S0,bz,H]).astype(np.float32)
+    def joelhos(s,out,src,yk,k,t):
+        """coxas vistas de frente: dois joelhos redondos com o tecido da propria calca e contorno"""
+        z=5 if s.c['px'] else 1
+        for i,(cx,rx,ry) in enumerate(s.c['joelho']):
+            ry=ry*k;cy=yk-ry*.30+5*k*np.sin(t*2.7+i*2.4);R=int(rx+14);x0,y0=int(cx-R),int(cy-R);yy,xx=np.mgrid[y0:y0+2*R,x0:x0+2*R].astype(np.float32)
+            gx,gy=(np.floor(a/z)*z+z/2 for a in(xx,yy));q=np.hypot((gx-cx)/rx,(gy-cy)/ry);g=np.hypot((gx-cx)/(rx+9),(gy-cy)/(ry+9))
+            w=(lambda a:(a<1).astype(np.float32)) if z>1 else (lambda a:np.clip((1-a)*rx/2,0,1))
+            tx=cv2.remap(src[...,:3],xx,np.float32((yy-cy)*1.15+905),cv2.INTER_LINEAR).astype(np.float32)*(1.55-.6*np.clip((gy-cy)/ry,-.4,1))[...,None]
+            n_=(np.clip((q-.90)/.05,0,1)*(q<1)*np.clip((gy-cy-ry*.1)/(ry*.3),0,1))[...,None]*.85;tx=tx*(1-n_)+np.array((235,105,60) if s.c['px'] else (225,60,150))*n_;p=out[y0:y0+2*R,x0:x0+2*R];o_=(w(g)*np.clip((gy-cy+ry*.45)/(ry*.3),0,1))[...,None];m=(w(q)*np.clip((gy-cy+ry*.75)/(ry*.3),0,1))[...,None]
+            p[...,:3]=p[...,:3]*(1-o_)+np.array((14,6,10))*o_;p[...,:3]=p[...,:3]*(1-m)+tx*m;p[...,3]=np.maximum(p[...,3],np.maximum(o_,m)[...,0]*255)
     def arm(s,out,pts,side,L):
         t=s.tex if side<0 else s.tex[:,::-1];rs=s.c['rs'] if side>0 else 1.;W=s.c['W'];w=W/2*rs
         seg=np.diff(pts,axis=0);ln=np.hypot(*seg.T);cum=np.r_[0,np.cumsum(ln)];tot=cum[-1]
@@ -145,9 +155,17 @@ class Puppet:
             dx+=e*o['look'];dy+=np.exp(-((X-cx)/(x1-x0))**4-((Y-cy)/26)**4)*o['wide']*(Y-cy)*.3
         src=s.base.copy();src[...,:3]=s.mouth(blink(src[...,:3],s.eyes,o['blink'],s.g['lid']),o['mouth'],o['mw'])
         fx=cv2.warpAffine(dx,np.float32([[Q,0,0],[0,Q,0]]),(S,S),flags=1,borderMode=1);fy=cv2.warpAffine(dy,np.float32([[Q,0,0],[0,Q,0]]),(S,S),flags=1,borderMode=1)
-        yy,xx=np.mgrid[0:S,0:S].astype(np.float32);mx,my=xx-fx,yy-fy
+        yy,xx=np.mgrid[0:S,0:S].astype(np.float32);mx,my=xx-fx,yy-fy;k=o.get('sit',0)
+        if k:     # sentada de frente: coxas encurtadas, pernas penduradas a baloicar (AN = quanto os pes sobem, em pixels da arte)
+            c=1-SENTA[2]*k;W0,K0,_=SENTA;yk=W0+(K0-W0)*c;ys=np.where(yy<W0,yy,np.where(yy<yk,W0+(yy-W0)/c,yy+(K0-W0)*(1-c))).astype(np.float32)
+            e=np.where(xx<s.c['pernas'],0,1);v=np.clip((yy-yk)/200,0,1.2)*k*sm(yy,yk-10,yk+30);f=np.sin(t*2.7+e*2.4)
+            ys-=v*13*f*(xx*0+1);xs=(xx-(v*(12*np.sin(t*2.7+e*2.4+.8)+np.where(e,20,-20)))).astype(np.float32);ys=ys.astype(np.float32);cj=np.where(e,s.c['joelho'][1][0],s.c['joelho'][0][0]);xs=(cj+(xs-cj)/(1-.17*np.minimum(v*3,1))).astype(np.float32)     # canela e pe mais atras: mais estreitos
+            mx=xs-cv2.remap(fx,xs,ys,1,borderMode=1);my=ys-cv2.remap(fy,xs,ys,1,borderMode=1)
         body=cv2.remap(src,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=0).astype(np.float32)
         ne=cv2.remap(s.neon,mx,my,cv2.INTER_LINEAR)[...,None]
+        if k:body[(v>0)&((e==0)&(xs>s.c['pernas']-2)|(e==1)&(xs<s.c['pernas']+2))]=0     # nao apanha a perna do outro lado
+        if k:body[...,:3]*=(1-k*(.45*sm(yy,yk-14,yk+26)*(1-.6*sm(yy,yk+110,yk+170))-.10*np.exp(-((yy-yk+30)/34)**2)))[...,None]     # luz no joelho, canela na sombra
+        if k>.02:s.joelhos(body,src,yk,k,t)
         out=body.copy();out[...,:3]*=1+ne*o['glow']*.5
         for sd,hd,sh in((-1,o['handL'],s.c['sh'][0]),(1,o['handR'],s.c['sh'][1])):
             iy,ix=int(sh[1]/Q),int(sh[0]/Q);p=(sh[0]+dx[iy,ix],sh[1]+dy[iy,ix]);L=s.c['L']-55
@@ -155,6 +173,7 @@ class Puppet:
         cv=cv2.remap(s.cov,mx,my,cv2.INTER_LINEAR)[...,None]
         out[...,:3]=out[...,:3]*(1-cv)+body[...,:3]*cv
         return np.clip(out,0,255)
+SENTA=(690,1010,.62)     # altura da anca e do joelho na arte, encurtamento da coxa
 REST={'kenia':((492,735),(806,735)),'lumi':((262,815),(688,815))}
 if __name__=='__main__':
     z=dict(mouth=0,mw=.5,blink=0,wide=0,look=0,tilt=0,lean=0,hip=0,bounce=0,nod=0,hair=1,drag=0,glow=0);rows=[]

@@ -23,7 +23,7 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Os títulos são os suge
 | D. B. Cooper | por definir | só texto |
 | Dragão de Klagenfurt | por definir | só texto, por encurtar |
 | Epidemia de dança de 1518 (Estrasburgo) | Os médicos de 1518 mandaram dançar mais. Foi um erro 💃 | vídeo pronto |
-| Guerra dos emus (Austrália, 1932), série "Uma de nós está mentindo" nº 1 | Uma de nós está mentindo sobre a guerra dos emus 🤥 | texto pronto, à espera das vozes; mentira: soldados vestidos de emu (Lumi) |
+| Guerra dos emus (Austrália, 1932), série "Uma de nós está mentindo" nº 1 | Uma de nós está mentindo sobre a guerra dos emus 🤥 | pronto (29/12/2026); mentira: soldados vestidos de emu (Lumi) |
 
 ## Ideias novas, à espera do dono
 Série "Uma de nós está mentindo": caso real, uma delas põe um detalhe falso e o público comenta quem mentiu. A mentira é desmentida nos últimos segundos do próprio vídeo, com aviso na tela. Não usar em tragédias. Testar 3 vídeos antes de mudar o canal. Factos por confirmar antes do guião.
