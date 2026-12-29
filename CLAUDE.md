@@ -46,3 +46,11 @@ Aprovada pelo dono em 29/12/2026. Os nomes Farofa e Vó Zefa e o bordão do Tonh
 - Antes de sugerir um tema, ler `temas.md`. Nunca repetir tema, salvo continuação ou pedido do dono. Atualizar a lista a cada vídeo.
 - Título com algo que só existe naquele vídeo: nome, lugar, número ou objeto. Se servir para outro vídeo, é genérico: refazer. Ex.: não "Tonho teve uma péssima ideia"; sim "Tonho colocou 12 ovos no micro-ondas".
 - Escrever 5, descartar os genéricos e mostrar os 2 melhores. Não repetir a fórmula do título anterior nem prometer o que o vídeo não mostra.
+
+## Nada fraco (regra do dono, 29/12/2026)
+Antes de mostrar ao dono, reprovar e refazer o que falhar:
+- **Título**: abre uma pergunta que só o vídeo responde, sem entregar o final. Genérico ou morno: refazer.
+- **Capa**: mostra o instante antes do desastre ou algo que não devia estar ali, nunca o final. Um foco só, emoção clara, entendida em 1 segundo e em tamanho pequeno. Sem palavras. Título e capa se completam, não repetem a mesma coisa.
+- **História**: problema na primeira frase, algo em jogo, cada cena piora a anterior, virada que não se adivinha e final que paga o que o título prometeu. Se der para cortar uma cena sem fazer falta, cortar.
+- Curiosidade sem enganar: título e capa só prometem o que o vídeo mostra.
+- Entregar com uma linha dizendo qual é a pergunta que deixa o público curioso. Se não houver, a ideia é fraca: trocar.
