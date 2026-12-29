@@ -31,6 +31,7 @@
 - Antes de sugerir um tema, ler animacoes/temas.md. Nunca repetir tema, salvo continuação ou pedido do dono. Atualizar a lista a cada vídeo.
 - Título com algo que só existe naquele vídeo: nome, lugar, número ou objeto. Se servir para outro vídeo, é genérico: refazer.
 - Escrever 5, descartar os genéricos e mostrar os 2 melhores. Não repetir a fórmula do título anterior nem prometer o que o vídeo não mostra.
+- Não repetir tema entre canais. Antes de sugerir, ver também a lista do Reino Narrado: `git fetch origin claude/pensive-dijkstra-e12lbi && git show FETCH_HEAD:reino-narrado/temas.md`. Tema que lá esteja não se usa aqui, salvo pedido do dono ou se lá estiver marcado "não fazer". Máscaras de Chumbo fica neste canal.
 
 ## Nada fraco (regra do dono, 29/12/2026)
 Antes de mostrar ao dono, reprovar e refazer o que falhar:
