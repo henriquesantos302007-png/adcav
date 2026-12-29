@@ -17,3 +17,12 @@
 - Cenário feito só para a capa (última cena do `world.js`, ver `roanoke`), nunca um quadro qualquer do vídeo.
 - Antes de entregar, analisar como especialista: um foco só, fundo e meninas bem separados, cores em contraste, nada importante tapado, e ainda se entende com 180 px de largura. Se falhar, refazer.
 - Mudar sempre o tipo da capa: nunca repetir a composição da anterior (posição das meninas, expressão, cores, o que fica à frente). Ver `MONTA` em `capa.py`. Já usadas: roanoke (as duas em baixo, apavoradas, azul), detetive (objeto gigante à frente, as duas no meio a pensar, vermelho).
+
+## Ficha do canal (aprovada pelo dono em 29/12/2026)
+- Kenia e Lumi são irmãs. Kenia tem 16 anos (a mais velha), Lumi tem 15. São menores: visual, poses e falas sempre adequados à idade.
+- **Kenia:** azul, em pixels. Cabelo preto com loiro, presilha em X, olhos azuis, casaco azul, preto e branco, calça larga. Curiosa e desconfiada, põe-se na história ("Eu não passava lá!", "Eu votava nela!"). Costuma dizer "Tô arrepiada!".
+- **Lumi:** roxo. Cabelo preto cacheado com mechas brancas, fones com estrela, colar de cruz, mangas às riscas, correntes na calça. Assusta-se fácil e diz o que pensa ("Eu saía correndo!", "Hoje eu durmo de luz acesa"). Costuma dizer "Que medo!", "Meu Deus!" e, quando conta, "Calma!".
+- As falas acima são hábitos, não bordões obrigatórios: não repetir em todos os vídeos.
+- **Estrutura:** 1) a primeira frase já traz o mais surpreendente; 2) uma conta e a outra faz perguntas curtas, trocando de papel entre vídeos; 3) lugar e data cedo; 4) virada ou o que se sabe de verdade perto do fim; 5) quem perguntou fecha.
+- **Final fixo na forma, variável no texto:** pergunta ou reação ligada ao assunto + pedido de comentário + convite para seguir usando algo do próprio vídeo. Ex.: Roanoke "Segue a gente, antes que a gente suma também!"; Operação Prato "Segue a gente, e deixa a luz acesa!". Em tragédias, final sóbrio, sem brincadeira.
+- **Nunca:** Kenia ou Lumi em 3D ou só uma no vídeo; trocar as vozes; inventar facto ou tratar teoria como verdade (caso inventado leva aviso na tela); piada com tragédia; capa com palavras ou montagem repetida.
