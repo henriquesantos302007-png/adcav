@@ -21,6 +21,11 @@ colares=[(K,'[nervous] No Brasil, uma ilha inteira dizia que era atacada por uma
 (K,'[serious] Foi em 1977, em Colares, no Pará. Diziam que a luz queimava a pele! O apelido dela era chupa-chupa.'),(L,'[nervous] Credo! Você dormiria lá?'),
 (K,'[softly] Muita gente passava a noite acordada, com fogueira e fogos. Até que a Força Aérea foi investigar!'),(L,'[curious] E o que eles acharam?'),
 (K,'[serious] Ficaram meses lá, e tiraram fotos das luzes. Mas no fim, disseram que não era nada de estranho!'),(L,'[playful] Nada? Você acredita neles, ou no povo? Comenta! E segue a gente, que tem mais mistério real!')],
+# interativo: caso INVENTADO (dizer na tela "CASO INVENTADO"). Resposta: C, a cidade estava sem luz e ele diz que via televisao
+detetive=[(L,'[serious] Um desses três é o ladrão. Descubra antes do vídeo acabar!'),(K,'[excited] Eu vou descobrir antes de você!'),
+(L,'[softly] Uma coroa sumiu de uma mansão. Chovia forte, e a cidade ficou sem luz a noite toda.'),(K,'[curious] E onde eles estavam?'),
+(L,'[serious] Letra A: o jardineiro, com uma lanterna, procurava o cachorro. Letra B: a cozinheira dormia. Letra C: o mordomo via o jogo na televisão.'),(K,'[playful] Já sei! Um deles mentiu!'),
+(L,'[excited] Não conta! Você aí, comenta: A, B ou C?'),(K,'[playful] E diz qual foi a pista! Segue a gente, que amanhã tem a resposta!')],
 # estes dois sao mais curtos de proposito (~35 s)
 cacareco=[(L,'Um rinoceronte ganhou uma eleição em São Paulo!'),(K,'Quê? Um bicho?'),
 (L,'Sério! Em 1959, o povo tava cansado dos políticos. E um jornalista teve a ideia de votar na Cacareco, a rinoceronte do zoológico!'),(K,'Mas dava pra votar nela?'),
