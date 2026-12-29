@@ -41,3 +41,8 @@ Aprovada pelo dono em 29/12/2026. Os nomes Farofa e Vó Zefa e o bordão do Tonh
 **Capas**: sem palavras, com os personagens grandes.
 
 **Nunca**: sangue ou violência realista; personagem de marca (criar versão própria); fato científico inventado; outra voz.
+
+## Temas e títulos (regra do dono, 29/12/2026)
+- Antes de sugerir um tema, ler `temas.md`. Nunca repetir tema, salvo continuação ou pedido do dono. Atualizar a lista a cada vídeo.
+- Título com algo que só existe naquele vídeo: nome, lugar, número ou objeto. Se servir para outro vídeo, é genérico: refazer. Ex.: não "Tonho teve uma péssima ideia"; sim "Tonho colocou 12 ovos no micro-ondas".
+- Escrever 5, descartar os genéricos e mostrar os 2 melhores. Não repetir a fórmula do título anterior nem prometer o que o vídeo não mostra.
