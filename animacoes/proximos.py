@@ -26,6 +26,12 @@ detetive=[(L,'[serious] Um desses três é o ladrão. Descubra antes do vídeo a
 (L,'[softly] Uma coroa sumiu de uma mansão. Chovia forte, e a cidade ficou sem luz a noite toda.'),(K,'[curious] E onde eles estavam?'),
 (L,'[serious] Letra A: o jardineiro, com uma lanterna, procurava o cachorro. Letra B: a cozinheira dormia. Letra C: o mordomo via o jogo na televisão.'),(K,'[playful] Já sei! Um deles mentiu!'),
 (L,'[excited] Não conta! Você aí, comenta: A, B ou C?'),(K,'[playful] E diz qual foi a pista! Segue a gente, que amanhã tem a resposta!')],
+# factos: Wikipedia (Dancing plague of 1518). Nao falar em mortes: os registos da cidade nao as mencionam
+danca=[(L,'[serious] Em 1518, uma mulher começou a dançar na rua, e não conseguia parar!'),(K,'[curious] Era festa?'),
+(L,'[softly] Não tinha nem música! Foi em Estrasburgo, na França de hoje. Em poucos dias, já eram mais de trinta!'),(K,'[nervous] E os médicos?'),
+(L,'[excited] Mandaram dançar mais! Contam que teve até músicos.'),(K,'[curious] Dançar pra parar de dançar?'),
+(L,'[serious] Deu errado! Podem ter sido quatrocentas pessoas, com os pés sangrando.'),(K,'[nervous] Tô arrepiada! E por quê?'),
+(L,'[softly] Ninguém tem certeza. Talvez o desespero, numa época de fome.'),(K,'[playful] Se a Lumi dançar, eu corro! E você? Comenta! E segue a gente, antes que a música comece!')],
 # estes dois sao mais curtos de proposito (~35 s)
 cacareco=[(L,'Um rinoceronte ganhou uma eleição em São Paulo!'),(K,'Quê? Um bicho?'),
 (L,'Sério! Em 1959, o povo tava cansado dos políticos. E um jornalista teve a ideia de votar na Cacareco, a rinoceronte do zoológico!'),(K,'Mas dava pra votar nela?'),
