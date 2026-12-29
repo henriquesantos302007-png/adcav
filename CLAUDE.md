@@ -16,3 +16,26 @@ Para cada roteiro novo, sem pedir gravação ao utilizador:
 Se a voz deixar de existir na ElevenLabs, avisa o utilizador antes de usar outra. `referencia.mp3` é a gravação original e serve para comparar ou para uma ferramenta que exija áudio de referência.
 
 Capas: chamativas, sem texto e diferentes umas das outras. Muda a cor e a cena em cada vídeo; a lua vermelha não é para repetir em todas.
+
+## Ficha do canal
+
+Tema: lendas e casos reais, com a fórmula "toda a gente conta assim, mas a verdade é outra". Histórias inventadas só quando o dono pedir.
+
+Narrador: sério, calmo e próximo, fala com "você". Frases curtas e pausa antes da revelação. Desconfia da lenda: "Dizem que..." e depois o que tem prova.
+
+Visual: desenhos 2D originais, escuros, com uma cor forte por cena. Legendas grandes ao centro, com as palavras fortes a vermelho. Etiquetas no topo ("DIZEM QUE...") e carimbos ("MENTIRA", "SEM PROVA").
+
+Estrutura, 30 a 40 segundos:
+1. Primeira frase que contraria o que toda a gente pensa ("Esta não é a Annabelle.").
+2. A lenda.
+3. O que se sabe de verdade.
+4. A reviravolta.
+5. Uma pergunta fácil, de sim ou não ou de um número ("Comenta o número").
+
+Fecho: sem frase fixa na voz, para não alongar o fim. "No Reino, toda lenda tem um segredo." pode aparecer escrita no ecrã. Se um vídeo prometer uma resposta, o seguinte dá-a no fim.
+
+Nunca:
+- Inventar factos ou apresentar lenda como verdade. Confirmar em fontes antes de escrever.
+- Mostrar sangue explícito ou vítimas reais de forma realista.
+- Trocar a voz ou dizer que foi clonada. De vídeo para vídeo só mudam o texto e a emoção.
+- Repetir a mesma capa.
