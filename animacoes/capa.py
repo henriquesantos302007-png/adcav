@@ -12,28 +12,38 @@ CAPAS=dict(varginha=(3,2.2,330,1.25,0,'ELAS VIRAM','UM ET?!',A,C),bermudas=(2,2.
  pepsi=(0,5,330,1.2,0,'RICOS POR','ENGANO?!',A,C),
  freddy=('fundo.jpg',0,0,0,0,'','',((548,350),(770,350)),((330,352),(572,352))),     # imagem enviada pelo dono do canal, arte assinada L7NC; sem letreiro, as duas com medo
  roanoke=(13,0,455,1.5,0,'','',((548,350),(770,350)),((330,352),(572,352))),
- detetive=(11,0,520,1.35,0,'','',((548,350),(770,350)),((330,352),(572,352))),
+ detetive=(11,0,400,1.5,0,'','',A,D),
  **{'elisa-short':('fundo.jpg',0,0,0,0,'A PORTA','NÃO FECHAVA',A,C)})     # quadro real do elevador, vazio
+# cada capa de um tipo diferente (regra do dono). Tipos: 'susto' (as duas em baixo, apavoradas: freddy, roanoke) e os de MONTA: escala, x e y da cara, inclinacao, olhar; frente = cena recortada a frente delas
+MONTA=dict(detetive=dict(kenia=(1.22,262,985,4,1),lumi=(1.22,815,985,-4,-1),frente=(12,1010,1.75)))
+CARA=dict(kenia=(656,292),lumi=(450,297))
+def cena3d(ep,cena,u,cy,zoom,dx):
+    tmp=f'{ep}/capa-fundo.png';subprocess.run(['node','capa.js',ep,*map(str,(cena,u,cy,zoom,dx)),tmp],check=True);im=cv2.imread(tmp).astype(np.float32);os.remove(tmp);return im
 def capa(ep):
-    cena,u,cy,zoom,dx,t1,t2,mk,ml=CAPAS[ep];tmp=f'{ep}/capa-fundo.jpg'
+    cena,u,cy,zoom,dx,t1,t2,mk,ml=CAPAS[ep];mt=MONTA.get(ep)
     foto=isinstance(cena,str)
     if foto:im=cv2.imread(f'{ep}/{cena}').astype(np.float32)
-    else:subprocess.run(['node','capa.js',ep,*map(str,(cena,u,cy,zoom,dx)),tmp],check=True);im=cv2.imread(tmp).astype(np.float32);os.remove(tmp)
+    else:im=cena3d(ep,cena,u,cy,zoom,dx)
     assert im.shape[:2]==(1920,1080)
-    medo=not t1
+    sem=not t1;medo=sem and not mt
     if not foto and im[:900].mean()<70:im=255*(im/255)**(.48 if ep=='navio' else .68)     # cenas de noite: clareia para se ver no telemovel
     im[1000:]*=np.linspace(1,.55,920)[:,None,None]
-    if medo and not foto:     # tratamento: contraste, cor e bordas escuras para o olhar ir ao centro
+    if sem and not foto:     # tratamento: contraste, cor e bordas escuras para o olhar ir ao centro
         im=im+.55*cv2.GaussianBlur(np.clip(im-120,0,None),(0,0),38);g=im.mean(2,keepdims=True);im=np.clip(g+(im-g)*1.2,0,255);im=255*(im/255)**.85;y,x=np.mgrid[:1920,:1080];im*=np.clip(1.18-.62*(((x-540)/760)**2+((y-820)/1150)**2),.25,1)[...,None]
     z=dict(mw=.6,mouth=.2 if foto else .8,wide=1.4,blink=0,look=0,lean=0,hip=0,bounce=0,nod=0,hair=1,drag=0,glow=.9);s=.95;Z=1.2 if medo else 1;TX=dict(kenia=-462,lumi=300)     # sem letreiro as duas ficam maiores
     if medo:z.update(mouth=1,mw=0,wide=2.2,glow=.5)
     for n,h,tx,tilt,cor in(('kenia',mk,-290,5 if medo else -5,(255,150,90)),('lumi',ml,400,-5 if medo else 5,(255,95,190))):
         r=Puppet(n).render(.5,{**z,'handL':h[0],'handR':h[1],'tilt':tilt}).astype(np.float32)
+        if mt:e,x,y,g,o=mt[n];r=Puppet(n).render(.5,{**z,'handL':h[0],'handR':h[1],'tilt':g,'look':o,'mouth':.35,'glow':.4}).astype(np.float32)
         r[...,:3]=255*(r[...,:3]/255)**(.72 if n=='lumi' else .85)*r[...,3:]/255
-        r=cv2.warpAffine(r,np.float32([[s*Z,0,(tx if not medo else TX[n])],[0,s*Z,1080 if medo else 1130]]),(1080,1920),flags=cv2.INTER_AREA);a=r[...,3:]/255
+        G=np.float32([[e,0,x-CARA[n][0]*e],[0,e,y-CARA[n][1]*e]]) if mt else np.float32([[s*Z,0,(tx if not medo else TX[n])],[0,s*Z,1080 if medo else 1130]])
+        r=cv2.warpAffine(r,G,(1080,1920),flags=cv2.INTER_AREA);a=r[...,3:]/255
         for q,c in((cv2.GaussianBlur(a[...,0],(0,0),26)*.9,cor),(cv2.dilate(a[...,0],np.ones((13,13))),(255,255,255))):
             q=q[...,None];im=im*(1-q)+np.array(c,np.float32)*q
         im=im*(1-a)+r[...,:3]
+    if mt:     # recorte exato: a mesma cena em preto e em branco da a transparencia
+        c,y,k=mt['frente'];p,b=(cena3d(ep,c,v,y,k,0) for v in(0,1));a=1-((b-p)/(b[0,0]-p[0,0])).mean(2,keepdims=True).clip(0,1);p=p-p[0,0]*(1-a)
+        im+=.8*cv2.GaussianBlur(a[...,0],(0,0),70)[...,None]*np.float32([40,130,215]);im=im*(1-a)+p
     P=Image.fromarray(np.clip(im,0,255).astype(np.uint8)[...,::-1]);d=ImageDraw.Draw(P)
     if medo:     # olhos arregalados, boca a tremer, lagrimas e suor (a Kenia em pixels de 4, como o desenho dela)
         for px,cor,olhos,(bx,by) in((4,'#2f7dff',((296,1368),(380,1376)),(337,1413)),(1,'#a040ff',((764,1382),(858,1362)),(824,1415))):
