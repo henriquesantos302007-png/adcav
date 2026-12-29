@@ -12,9 +12,14 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Atualizado em 29/12/2026
 | 6 | Herói, parte 2: treino contra o Barão Boleto (som, raio) | O vilão levou o caramelo e SÓ VOCÊ pode salvar 😱 (Parte 2) | Pronto, postagem a confirmar |
 | 7 | Herói, parte 3: Barão gigante e o chinelo da vó | Sua vó entrou no filme e o vilão se arrependeu 🩴 (Parte 3) | Desenhado, falta a narração |
 | 8 | Paródia de terror: Cara de Retalho e a motosserra que trava no pano | Você entrou no filme de terror ERRADO 🪚😱 | Postado |
-| 9 | Ano Novo: pular sete ondas e a corrente de retorno | Você foi pular 7 ondas e o mar te levou 🌊😱 | Pronto, postar em 31/12 |
+| 9 | Ano Novo: pular sete ondas e a corrente de retorno | Você foi pular 7 ondas e o mar te levou 🌊😱 | Postado |
 | 10 | Totonho, o irmão feito de saco de ração, na caixa debaixo da cama | O que a Vó Zefa escondia debaixo da cama 📦 | Pronto, postagem sugerida para 02/01 |
 | 11 | O caramelo vira Lobicaramelo na lua cheia | a definir | Prometido para 19 a 21/01, sem roteiro |
 | 12 | A vó comanda um jogo mortal de brincadeiras de rua | a definir | Prometido para 26 e 27/01, sem roteiro |
 | 13 | Desligar a gravidade | a definir | Citado na descrição sugerida do canal, a confirmar |
 | 14 | Apagar o Sol no meio do churrasco | a definir | Citado na descrição sugerida do canal, a confirmar |
+| 15 | Série "O boneco que não reseta": Tonho passa a camisa sem tirar do corpo; a Vó Zefa remenda com a cortina da sala. Marca que fica: remendo florido no peito | Tonho passou a camisa sem tirar do corpo | Ideia nova, à espera do dono |
+| 16 | Série "O boneco que não reseta": Tonho entra na máquina de lavar com uma meia vermelha. Fato a confirmar: água quente solta mais tinta do tecido. Marca que fica: braço rosa | Tonho entrou na máquina com UMA meia vermelha | Ideia nova, à espera do dono |
+| 17 | Série "O boneco que não reseta": Tonho troca o algodão por milho de pipoca e dorme encostado no forno. Fato a confirmar: o milho estoura porque a água dentro dele vira vapor. Marca que fica: solta uma pipoca quando leva susto | Tonho trocou o algodão por milho de pipoca | Ideia nova, à espera do dono |
+
+**Série "O boneco que não reseta"** (proposta, ainda não aprovada): cada desastre deixa uma marca que fica no Tonho nos vídeos seguintes. O comentário mais curtido pode escolher a próxima ideia ruim. Testar 3 vídeos antes de mudar o canal.
