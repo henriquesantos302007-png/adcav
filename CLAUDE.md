@@ -3,7 +3,7 @@
 Shorts verticais em português do Brasil: o Tonho (boneco de pano) testa uma ideia ruim, o caramelo acompanha e a vó dá a bronca no fim.
 
 ## Voz oficial da narração (usar sempre)
-Confirmada pelo dono do canal em 28/12/2026. Vale só para o canal do Tonho; os outros canais têm voz própria. De um vídeo para outro mudam só o texto e a emoção.
+Confirmada pelo dono do canal em 28/12/2026. Esta regra é do canal do Tonho. O Reino Narrado usa esta mesma voz, com regras próprias na branch dele; Kenia e Lumi e O Rei Calado têm outras vozes. De um vídeo para outro mudam só o texto e a emoção.
 
 - Voz: **Will - Deep, Smooth and Affectionate**, biblioteca da ElevenLabs.
 - `voice_id`: `CstacWqMhJQlnfLPxRG4`. Modelo: `eleven_v4`.
