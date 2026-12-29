@@ -3,7 +3,7 @@
 Shorts verticais em português do Brasil: o Tonho (boneco de pano) testa uma ideia ruim, o caramelo acompanha e a vó dá a bronca no fim.
 
 ## Voz oficial da narração (usar sempre)
-Confirmada pelo dono do canal em 28/12/2026. Vale para todos os vídeos, inclusive os do canal de mistérios.
+Confirmada pelo dono do canal em 28/12/2026. Vale só para o canal do Tonho; os outros canais têm voz própria. De um vídeo para outro mudam só o texto e a emoção.
 
 - Voz: **Will - Deep, Smooth and Affectionate**, biblioteca da ElevenLabs.
 - `voice_id`: `CstacWqMhJQlnfLPxRG4`. Modelo: `eleven_v4`.
@@ -18,3 +18,26 @@ Todo vídeo novo tem narração gerada assim, sem perguntar:
 5. Transcrever o áudio e comparar com o roteiro antes de montar o vídeo.
 
 Isto não é clonagem: é a própria voz da biblioteca. Não clonar a referência em outra ferramenta, porque a voz é de um locutor real. Se ela sair da biblioteca, avisar o dono em vez de trocar por uma parecida.
+
+## Ficha do canal
+Aprovada pelo dono em 29/12/2026. Os nomes Farofa e Vó Zefa e o bordão do Tonho valem a partir do próximo roteiro novo.
+
+**Personagens**
+- **Tonho**: boneco de pano com enchimento de algodão, cabelo ruivo espetado, costura na testa, olhos de botão, camisa xadrez e macacão verde-azulado. Otimista, só tem ideia ruim. O narrador fala com ele como "você".
+- **Farofa, o caramelo**: vira-lata mais esperto que o Tonho. Não fala. Na primeira menção dizer "o Farofa, seu caramelo", para quem não conhece o canal.
+- **Vó Zefa**: coque branco, vestido roxo, avental e chinelo na mão. Brava, resolve tudo e dá a bronca.
+- **Convidados**: Capitão Marmita, Dona Trovoada, Barão Boleto (vilão) e Cara de Retalho (vilão que virou costureiro de pano de prato).
+
+**Bordões**
+- Tonho, logo antes de dar errado: "Relaxa, eu sou de pano!"
+- Vó Zefa, sempre no fim: "Quem mandou, Tonho?"
+
+**Estrutura (30 a 40 segundos)**
+1. A primeira frase já coloca "você" no problema.
+2. O Tonho solta o bordão, tenta e piora tudo, com um fato real no meio.
+3. A vó aparece ou resolve.
+4. "Quem mandou, Tonho?" e uma pergunta para os comentários.
+
+**Capas**: sem palavras, com os personagens grandes.
+
+**Nunca**: sangue ou violência realista; personagem de marca (criar versão própria); fato científico inventado; outra voz.
