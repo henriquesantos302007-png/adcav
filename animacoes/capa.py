@@ -13,9 +13,11 @@ CAPAS=dict(varginha=(3,2.2,330,1.25,0,'ELAS VIRAM','UM ET?!',A,C),bermudas=(2,2.
  freddy=('fundo.jpg',0,0,0,0,'','',((548,350),(770,350)),((330,352),(572,352))),     # imagem enviada pelo dono do canal, arte assinada L7NC; sem letreiro, as duas com medo
  roanoke=(13,0,455,1.5,0,'','',((548,350),(770,350)),((330,352),(572,352))),
  detetive=(11,0,400,1.5,0,'','',A,D),
+ danca=(14,0,430,1.15,0,'','',((492,735),(735,330)),((262,815),(715,95))),
  **{'elisa-short':('fundo.jpg',0,0,0,0,'A PORTA','NÃO FECHAVA',A,C)})     # quadro real do elevador, vazio
 # cada capa de um tipo diferente (regra do dono). Tipos: 'susto' (as duas em baixo, apavoradas: freddy, roanoke) e os de MONTA: escala, x e y da cara, inclinacao, olhar; frente = cena recortada a frente delas
-MONTA=dict(detetive=dict(kenia=(1.22,262,985,4,1),lumi=(1.22,815,985,-4,-1),frente=(12,1010,1.75)))
+MONTA=dict(detetive=dict(kenia=(1.22,262,985,4,1),lumi=(1.22,815,985,-4,-1),frente=(12,1010,1.75)),
+ danca=dict(kenia=(1.12,235,930,-5,1),lumi=(1.12,745,850,8,-1),frente=(15,985,1.27),boca=.9))
 CARA=dict(kenia=(656,292),lumi=(450,297))
 def cena3d(ep,cena,u,cy,zoom,dx):
     tmp=f'{ep}/capa-fundo.png';subprocess.run(['node','capa.js',ep,*map(str,(cena,u,cy,zoom,dx)),tmp],check=True);im=cv2.imread(tmp).astype(np.float32);os.remove(tmp);return im
@@ -34,7 +36,7 @@ def capa(ep):
     if medo:z.update(mouth=1,mw=0,wide=2.2,glow=.5)
     for n,h,tx,tilt,cor in(('kenia',mk,-290,5 if medo else -5,(255,150,90)),('lumi',ml,400,-5 if medo else 5,(255,95,190))):
         r=Puppet(n).render(.5,{**z,'handL':h[0],'handR':h[1],'tilt':tilt}).astype(np.float32)
-        if mt:e,x,y,g,o=mt[n];r=Puppet(n).render(.5,{**z,'handL':h[0],'handR':h[1],'tilt':g,'look':o,'mouth':.35,'glow':.4}).astype(np.float32)
+        if mt:e,x,y,g,o=mt[n];r=Puppet(n).render(.5,{**z,'handL':h[0],'handR':h[1],'tilt':g,'look':o,'mouth':mt.get('boca',.35),'glow':.4}).astype(np.float32)
         r[...,:3]=255*(r[...,:3]/255)**(.72 if n=='lumi' else .85)*r[...,3:]/255
         G=np.float32([[e,0,x-CARA[n][0]*e],[0,e,y-CARA[n][1]*e]]) if mt else np.float32([[s*Z,0,(tx if not medo else TX[n])],[0,s*Z,1080 if medo else 1130]])
         r=cv2.warpAffine(r,G,(1080,1920),flags=cv2.INTER_AREA);a=r[...,3:]/255

@@ -22,4 +22,4 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Os títulos são os suge
 | Roubo da Mona Lisa | por definir | só texto |
 | D. B. Cooper | por definir | só texto |
 | Dragão de Klagenfurt | por definir | só texto, por encurtar |
-| Epidemia de dança de 1518 (Estrasburgo) | Os médicos de 1518 mandaram dançar mais. Foi um erro 💃 | texto aprovado, à espera das vozes |
+| Epidemia de dança de 1518 (Estrasburgo) | Os médicos de 1518 mandaram dançar mais. Foi um erro 💃 | vídeo a gravar |

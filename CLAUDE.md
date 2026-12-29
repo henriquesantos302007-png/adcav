@@ -16,7 +16,7 @@
 - Sem palavras: em `capa.py`, os dois textos ficam `''`. Kenia e Lumi grandes, assustadas ou com a emoção da história.
 - Cenário feito só para a capa (última cena do `world.js`, ver `roanoke`), nunca um quadro qualquer do vídeo.
 - Antes de entregar, analisar como especialista: um foco só, fundo e meninas bem separados, cores em contraste, nada importante tapado, e ainda se entende com 180 px de largura. Se falhar, refazer.
-- Mudar sempre o tipo da capa: nunca repetir a composição da anterior (posição das meninas, expressão, cores, o que fica à frente). Ver `MONTA` em `capa.py`. Já usadas: roanoke (as duas em baixo, apavoradas, azul), detetive (objeto gigante à frente, as duas no meio a pensar, vermelho).
+- Mudar sempre o tipo da capa: nunca repetir a composição da anterior (posição das meninas, expressão, cores, o que fica à frente). Ver `MONTA` em `capa.py`. Já usadas: roanoke (as duas em baixo, apavoradas, azul), detetive (objeto gigante à frente, as duas no meio a pensar, vermelho), danca (sapatos vermelhos à frente, Lumi de braço no ar e Kenia ao lado, vultos a dançar, verde e laranja).
 
 ## Ficha do canal (aprovada pelo dono em 29/12/2026)
 - Kenia e Lumi são irmãs. Kenia tem 16 anos (a mais velha), Lumi tem 15. São menores: visual, poses e falas sempre adequados à idade.
