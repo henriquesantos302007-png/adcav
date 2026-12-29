@@ -21,5 +21,6 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Atualizado em 29/12/2026
 | 15 | Série "O boneco que não reseta": Tonho passa a camisa sem tirar do corpo; a Vó Zefa remenda com a cortina da sala. Marca que fica: remendo florido no peito | Tonho passou a camisa sem tirar do corpo | Ideia nova, à espera do dono |
 | 16 | Série "O boneco que não reseta": Tonho entra na máquina de lavar com uma meia vermelha. Fato a confirmar: água quente solta mais tinta do tecido. Marca que fica: braço rosa | Tonho entrou na máquina com UMA meia vermelha | Ideia nova, à espera do dono |
 | 17 | Série "O boneco que não reseta": Tonho troca o algodão por milho de pipoca e dorme encostado no forno. Fato a confirmar: o milho estoura porque a água dentro dele vira vapor. Marca que fica: solta uma pipoca quando leva susto | Tonho trocou o algodão por milho de pipoca | Ideia nova, à espera do dono |
+| 18 | Totonho ataca às 3 da manhã: aspirador na costura do Tonho, e a dentadura da vó volta junto | O que o Totonho fez às 3 da manhã 🌙 | Desenhado, falta a narração |
 
 **Série "O boneco que não reseta"** (proposta, ainda não aprovada): cada desastre deixa uma marca que fica no Tonho nos vídeos seguintes. O comentário mais curtido pode escolher a próxima ideia ruim. Testar 3 vídeos antes de mudar o canal.
