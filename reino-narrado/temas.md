@@ -22,7 +22,7 @@ Ler antes de sugerir um tema. Atualizar a cada vídeo. Os títulos são os suger
 | Loira do Banheiro | Loira do Banheiro: o que aconteceu com Maria Augusta? | pronto, por postar (31/12) |
 | O soldado do quadro (série "A história que muda na segunda vez", nº 1) | Que horas são? Ninguém responde ao soldado do rei | pronto, por postar (02/01) |
 | A Torre, parte 1 (ficção, 5 partes) | O bilhete na cesta tinha a letra dele | pronto, por postar (03/01) |
-| O Banguela do livro (Como Treinar o Seu Dragão) | O segredo do Banguela que o filme não contou | texto pronto, à espera da voz |
+| O Banguela do livro (Como Treinar o Seu Dragão) | O segredo do Banguela que o filme não contou | em montagem, por postar (05/01) |
 | Máscaras de Chumbo | por definir | não fazer: já tem vídeo na Kenia e Lumi |
 | O rei que nunca fala | por definir | parado |
 
