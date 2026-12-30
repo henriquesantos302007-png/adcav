@@ -11,3 +11,10 @@
 3. O bolo aceso e uma cadeira vazia.
 4. A parede de fotos, com o rosto da mulher rasgado.
 5. As mãos de duas pessoas sobre a mesma chave.
+
+## A chave do 304: títulos e capas prontas (`capas/`, geradas por `video/capas.js`)
+| Ep. | Título | Texto da capa |
+|---|---|---|
+| 1 | Ele ganhou a chave de um apartamento que não existe | O 304 não existe |
+| 2 | O cheiro de comida vinha de trás do armário | Quem cozinha aí atrás? |
+| 3 | Alguém sabia o aniversário que ele nunca contou | Ele não contou pra ninguém |
