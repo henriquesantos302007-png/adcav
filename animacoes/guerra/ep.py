@@ -1,11 +1,11 @@
-"""Primeira Guerra Mundial em ~9 min, 16:9. Narra so a Lumi; a Kenia reage. Fotos reais (creditos.md). Os trechos 9 e 10 do roteiro ficaram sem voz (conta do ElevenLabs limitada): o fim e contado em texto, em silencio."""
+"""Primeira Guerra Mundial em ~9 min, 16:9. Narra so a Lumi; a Kenia reage. Fotos reais (creditos.md)."""
 import json,os
 import cv2,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from texto import B as _B
-NARRA='lumi';B=_B[:9]
-DATAS=['','Sarajevo, 28 de junho de 1914','Uma semana em 1914','Frente ocidental, 1914 a 1918','Dezembro de 1914','1915','1916','1917','Outubro de 1918']
-PAUSA={(0,2):.6,(1,3):1.6,(2,2):.6,(3,3):.8,(4,0):1.2,(4,2):.8,(4,3):1.,(5,3):1.8,(6,1):1.4,(6,2):.6,(7,2):.6,(8,1):.6,(8,3):.8}
+NARRA='lumi';B=_B
+DATAS=['','Sarajevo, 28 de junho de 1914','Uma semana em 1914','Frente ocidental, 1914 a 1918','Dezembro de 1914','1915','1916','1917','Outubro de 1918','11 de novembro de 1918','Depois da guerra']
+PAUSA={(0,2):.6,(1,3):1.6,(2,2):.6,(3,3):.8,(4,0):1.2,(4,2):.8,(4,3):1.,(5,3):1.8,(6,1):1.4,(6,2):.6,(7,2):.6,(8,1):.6,(8,3):.8,(9,1):.5,(9,2):.4,(9,3):.6,(9,4):1.6,(9,5):2.6,(10,0):.6,(10,1):.9,(10,2):1.2}
 PULA=[(1,1),(6,2),(7,2),(8,2)]
 C=(.5,.42);FR='Frente ocidental'
 def SHOTS(q):
@@ -40,26 +40,23 @@ def SHOTS(q):
     s(7,2,None,'map:brasil',(.5,.45),1.0,1.1,'Mapa · fronteiras de hoje');s(7,2,'submarinos','uboat',(.5,.5),1.2,1.35,'Foto real · um submarino alemão, o U-155');s(7,2,'26','brasil',(.5,.4),1.0,1.12,'Foto real · o presidente Venceslau Brás e a guerra, 1917');s(7,2,'nossa','bahia',C,1.02,1.12,'Foto real · cruzador Bahia, da Marinha do Brasil');s(7,2,'caminho','riogrande',C,1.02,1.12,'Foto real · Rio Grande do Norte, da Marinha do Brasil');s(7,2,'gripe','gripe',C,1.02,1.14,'Foto real · hospital da gripe, Estados Unidos, 1918')
     s(8,0,None,'argonne',(.55,.5),1.1,1.25,'Foto real · floresta de Argonne, 26/9/1918');s(8,0,'pior','canhao',C,1.02,1.14,'Foto real · canhão americano, 1918');s(8,1,None,'pombal',C,1.02,1.12,'Foto real · ônibus transformado em pombal, 1916');s(8,1,'voou','cherami2',(.5,.4),1.0,1.12,'Foto real · Cher Ami, conservado num museu em Washington')
     s(8,2,None,'map:voo',(.5,.45),1.0,1.05,'Ilustração');s(8,2,'cento','argonne',(.4,.5),1.3,1.1,'Foto real · floresta de Argonne, 26/9/1918');s(8,3,None,'cherami2',(.5,.36),1.05,1.25,'Foto real · Cher Ami, conservado num museu em Washington')
+    N='Foto real · Henry Gunther'
+    s(9,0,None,'kaiser',(.5,.4),1.02,1.12,'Foto real · Hindenburg, o imperador Guilherme II e Ludendorff, 1917');s(9,0,'dia','nyt',(.5,.12),1.0,1.1,'Jornal real · The New York Times, 11/11/1918');s(9,0,'vagao','vagao2',C,1.02,1.12,'Foto real · o vagão do armistício, 1918')
+    s(9,1,None,'vagao2',(.3,.5),1.3,1.4,'Foto real · o vagão do armistício, 1918');s(9,1,'seis','nyt',(.5,.14),1.2,1.3,'Jornal real · The New York Times, 11/11/1918');s(9,1,'nesse','nomans',C,1.05,1.2,'Foto real · Terra de Ninguém')
+    s(9,2,None,'henry',(.5,.3),1.0,1.08,N);s(9,2,'meses','royal',(.45,.5),1.04,1.16,'Foto real · soldados irlandeses no Somme, 1916');s(9,2,'contou','lama',(.5,.5),1.04,1.16,'Foto real · resgate na lama, Bélgica, 1/8/1917');s(9,2,'faz','henry',(.5,.3),1.1,1.16,N)
+    s(9,3,None,'trincheira',(.6,.5),1.15,1.3,'Foto real · trincheira no Somme, 1916');s(9,3,'os','henry',(.5,.3),1.16,1.26,N)
+    s(9,4,None,'verdunataq',(.36,.4,.33,.4),1.0,1.25,'Foto real · soldados franceses no ataque, 1918');s(9,4,'atira','map:preto',C,1,1,'')
+    L.append((q(9,5,'acabou')+1.3,'festa',(.5,.45),1.02,1.12,'Foto real · soldados americanos festejam o fim da guerra, 11/11/1918'))
+    s(10,0,None,'cruzes',C,1.02,1.14,'Foto real · cemitério francês em Ypres');s(10,0,'quatro','czar',C,1.02,1.1,'Foto real · o czar Nicolau II');s(10,0,'paises','otomano',(.5,.6),1.02,1.12,'Foto real · tropas otomanas, 1917');s(10,0,'paz','forte2',(.5,.5),1.0,1.08,'Foto real · forte de Douaumont, fim de 1916')
+    s(10,1,None,'campa',(.5,.5),1.0,1.08,'Foto real · o túmulo de Henry, em Baltimore');s(10,1,'ele','henry',(.5,.3),1.0,1.12,N)
+    s(10,2,None,'chateau',C,1.1,1.2,'')
     return L
-def LAY(q):return [(0,'normal'),(q(0,2,'eu')-.2,'duas'),(q(1,0)-4.2,'normal'),(q(3,3)-.2,'duas'),(q(4,0)-4.3,'normal')]
+def LAY(q):return [(0,'normal'),(q(0,2,'eu')-.2,'duas'),(q(1,0)-4.2,'normal'),(q(3,3)-.2,'duas'),(q(4,0)-4.3,'normal'),(q(10,2)-.2,'duas')]
 def REAC(q):
-    R=[(q(0,1,'ele'),'boca',2.4),(q(0,2,'essa')-.1,'adeus',2.6),(q(1,1,'bomba')-.15,'ouvidos',2.6),(q(1,1,'vomitar')-.2,'boca',2.2),(q(1,3,'foram')-.1,'olhos',3.4),(q(2,2,'tudo'),'boca',1.8),(q(3,2,'milhoes'),'olhos',3),(q(3,2,'pe')-.2,'boca',3),(q(4,1,'apertaram'),'peito',4),(q(4,3,'tiros')-.2,'ouvidos',3),(q(5,0,'gas'),'boca',4),(q(5,1,'fazer'),'olhos',3),(q(5,2,'morreram'),'peito',4),(q(5,3),'peito',9),(q(6,0,'setecentas'),'boca',3),(q(6,1,'morreram'),'olhos',4),(q(7,0,'texas')-.1,'boca',2.4),(q(7,2,'gripe')-.2,'boca',2.6),(q(8,0,'cair')-.2,'ouvidos',3.2),(q(8,2,'levou'),'olhos',2.6),(q(8,3,'sem')-.1,'peito',4)]
-    return [(a,'kenia',g,d) for a,g,d in R]+[(q(5,3),'lumi','peito',10),(q(0,2,'eu')-.1,'lumi','adeus',1.2),(q(1,2,'ninguem')-.1,'lumi','testa',2.2)]
-FIM=[(7,'kaiser',(.5,.4),1.02,1.12,'Foto real · Hindenburg, o imperador Guilherme II e Ludendorff, 1917','Novembro de 1918.|A Alemanha não aguenta mais.'),
-(8,'vagao2',C,1.02,1.1,'Foto real · o vagão do armistício, 1918','Dia 11, cinco da manhã.|A paz é assinada dentro deste vagão de trem.'),
-(7.5,'nyt',(.5,.1),1.0,1.1,'Jornal real · The New York Times, 11/11/1918','Mas ela só vale a partir das onze horas.|Seis horas depois.'),
-(8,'nomans',C,1.05,1.2,'Foto real · Terra de Ninguém','Nesse último dia, com a paz já assinada,|morreram mais de 2.700 pessoas.'),
-(8,'henry',(.5,.3),1.0,1.06,'Foto real · Henry Gunther','Uma delas foi Henry Gunther.|É o soldado do começo do vídeo.'),
-(10,'henry',(.5,.3),1.06,1.14,'Foto real · Henry Gunther','Meses antes, ele tinha escrito a um amigo que a guerra|era horrível, e que fizesse de tudo para não vir.'),
-(9,'trincheira',(.6,.5),1.2,1.35,'Foto real · trincheira no Somme, 1916','O exército abriu a carta. Henry perdeu o posto de sargento,|e só pensava em provar o seu valor.'),
-(9,'verdunataq',(.36,.4,.33,.4),1.0,1.25,'Foto real · soldados franceses no ataque, 1918','10h59. Ele corre na direção das metralhadoras.|Os alemães já sabiam da paz, e acenam para ele voltar.'),
-(5.5,'map:preto',C,1,1,'','Ele continua, e atira.|Eles também.'),(6.5,'map:preto',C,1,1,'','Um minuto depois, a guerra acabou.'),
-(6.5,'festa',(.5,.45),1.02,1.12,'Foto real · soldados americanos festejam o fim da guerra, 11/11/1918','Onze horas.'),
-(9,'cruzes',C,1.02,1.14,'Foto real · cemitério francês em Ypres','Morreram entre 15 e 22 milhões de pessoas.|E 21 anos depois começou outra guerra mundial.'),
-(9,'campa',(.5,.5),1.0,1.1,'Foto real · o túmulo de Henry, em Baltimore','O exército devolveu a Henry o posto de sargento.|Depois de morto.'),
-(10,'chateau',C,1.1,1.2,'','E você: o que escreveria para o seu amigo nessa carta?|Conta aqui nos comentários. E segue a gente!'),
-(7,'map:preto',C,1,1,'','Fatos e fotos: Wikipédia e Wikimedia Commons.|Autores e licenças na descrição.')]
-LAYFIM=[(sum(x[0] for x in FIM[:13])-.2,'duas'),(sum(x[0] for x in FIM[:14])-.2,'fora')]
+    R=[(q(0,1,'ele'),'boca',2.4),(q(0,2,'essa')-.1,'adeus',2.6),(q(1,1,'bomba')-.15,'ouvidos',2.6),(q(1,1,'vomitar')-.2,'boca',2.2),(q(1,3,'foram')-.1,'olhos',3.4),(q(2,2,'tudo'),'boca',1.8),(q(3,2,'milhoes'),'olhos',3),(q(3,2,'pe')-.2,'boca',3),(q(4,1,'apertaram'),'peito',4),(q(4,3,'tiros')-.2,'ouvidos',3),(q(5,0,'gas'),'boca',4),(q(5,1,'fazer'),'olhos',3),(q(5,2,'morreram'),'peito',4),(q(5,3),'peito',9),(q(6,0,'setecentas'),'boca',3),(q(6,1,'morreram'),'olhos',4),(q(7,0,'texas')-.1,'boca',2.4),(q(7,2,'gripe')-.2,'boca',2.6),(q(8,0,'cair')-.2,'ouvidos',3.2),(q(8,2,'levou'),'olhos',2.6),(q(8,3,'sem')-.1,'peito',4),(q(9,1,'seis'),'boca',2.6),(q(9,1,'morreram'),'olhos',3.4),(q(9,2,'horrivel')-.1,'peito',3.4),(q(9,3,'castigo'),'boca',3),(q(9,4,'atira')-.3,'ouvidos',3.4),(q(9,5),'peito',4.5),(q(10,0,'milhoes')-.3,'olhos',3),(q(10,1,'morto')-.2,'peito',3.5),(q(10,2,'segue')-.1,'adeus',3.4)]
+    return [(a,'kenia',g,d) for a,g,d in R]+[(q(5,3),'lumi','peito',10),(q(0,2,'eu')-.1,'lumi','adeus',1.2),(q(1,2,'ninguem')-.1,'lumi','testa',2.2),(q(9,3,'provar')-.1,'lumi','peito',2.2),(q(10,2,'segue')-.1,'lumi','adeus',2.4)]
+FIM=[(5.5,'map:preto',C,1,1,'','Fatos e fotos: Wikipédia e Wikimedia Commons.|Autores e licenças na descrição.')]
+LAYFIM=[]
 # ---------- mapas e esquemas (desenhados; nunca apresentados como foto)
 ft=lambda z,k='ExtraBold':ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{k}.otf',z)
 VM,AZ,OC=(226,72,72),(86,150,255),(255,214,120)
@@ -136,10 +133,10 @@ def som(tt,noise,L):
     def boom(t,v=.16,d=2.6):
         a=int(t*SR);b=min(n,a+int(d*SR));x=np.arange(b-a)/SR;r=np.random.default_rng(int(t*10)).standard_normal(b-a);r=np.convolve(r,np.ones(60)/60,'same')*6;o[a:b]+=(v*(np.exp(-2.2*x)*r+np.sin(2*np.pi*(34+40*np.exp(-9*x))*x)*np.exp(-3*x))).astype(np.float32)
     na,nb=q(4,0)-2.5,q(4,3)-.4;AC=[(45,52,57,60,64),(41,48,57,60,65),(48,55,60,64,67),(43,50,59,62,67),(45,52,57,60,64),(38,50,57,62,65),(40,52,56,59,64),(40,47,56,59,62)];t=.2;i=0;P=[0,2,3,4,3,2]
-    fs=F[8][0];fe=F[10][0]
+    fs=q(9,4);fe=q(9,5,'acabou')+1.8
     while t<L['DUR']-4:
-        if not(na-3<t<nb) and not(fs-1.5<t<fe):
-            a=AC[i%8];nota(a[0]-12,t,.030,.5,5.5);cal=t>L['TFIM']
+        if not(na-3<t<nb) and not(fs-2.5<t<fe):
+            a=AC[i%8];nota(a[0]-12,t,.030,.5,5.5);cal=t>q(9)
             for j in range(6):
                 if not cal or j%2==0:nota(a[P[j]]+12*(j==3 and i%3==1),t+j*.78,.024,.9)
         t+=4.68;i+=1
@@ -147,10 +144,10 @@ def som(tt,noise,L):
     for m,d in MEL:
         if z<nb:nota(m+12,z,.034,1.4);nota(m-12,z,.012,.8);z+=d*.66
     for a,_,k,_,_ in CA:boom(a+.05,.07,2.2)
-    for t in(q(1,1,'bomba')+.3,q(4,3,'voltaram')+.35,q(4,3,'guerra')+.2,q(6,1)-.2,q(8,0,'cair')):boom(t)
+    for t in(q(1,1,'bomba')+.3,q(4,3,'voltaram')+.35,q(4,3,'guerra')+.2,q(6,1)-.2,q(8,0,'cair'),q(9,4,'atira')+.45):boom(t)
     for k in(0,.55):boom(q(1,3,'dois')+.9+k,.10,.8)
-    for t in np.arange(F[7][0],F[8][0]+4.5,1.):x=int(t*SR);y=np.arange(1500)/SR;o[x:x+1500]+=(.05*np.sin(2*np.pi*2300*y)*np.exp(-90*y)).astype(np.float32)
-    for j,t in enumerate((F[9][0]+3.2,F[9][0]+5.8,F[10][0]+2)):
+    for t in np.arange(q(9,4)-.6,q(9,5)-.8,1.):x=int(t*SR);y=np.arange(1500)/SR;o[x:x+1500]+=(.05*np.sin(2*np.pi*2300*y)*np.exp(-90*y)).astype(np.float32)
+    for j,t in enumerate((fe-.8,fe+2.,fe+4.8)):
         for h,v in((1,.05),(2.0,.03),(2.76,.022),(5.4,.01)):
             a=int(t*SR);b=min(n,a+6*SR);y=np.arange(b-a)/SR;o[a:b]+=(v*np.sin(2*np.pi*262*h*y)*np.exp(-(.6+.3*h)*y)*np.minimum(1,y/.004)).astype(np.float32)
     return o+(noise(60,420)*(.6+.4*np.sin(2*np.pi*tt/9))*.0035).astype(np.float32)

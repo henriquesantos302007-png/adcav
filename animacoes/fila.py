@@ -3,7 +3,7 @@ import sys,os,subprocess,time
 sys.path[:0]=[os.path.dirname(os.path.abspath(__file__))];n=int(sys.argv[1]);sys.argv=['longo.py','x']
 import longo as l
 def precisa(i):
-    a,b=l.NF*i//n/l.FPS,l.NF*(i+1)//n/l.FPS;return {x[1] for j,x in enumerate(l.SH) if x[0]<b and (l.SH[j+1][0] if j+1<len(l.SH) else l.DUR)>a-.6 and not x[1].startswith('map:')}
+    d=int(os.environ.get('DE',0));a,b=(d+(l.NF-d)*i//n)/l.FPS,(d+(l.NF-d)*(i+1)//n)/l.FPS;return {x[1] for j,x in enumerate(l.SH) if x[0]<b and (l.SH[j+1][0] if j+1<len(l.SH) else l.DUR)>a-.6 and not x[1].startswith('map:')}
 falta=[i for i in range(n) if not os.path.exists(f'seg{i}.ok')];R={}
 while falta or R:
     for i,p in list(R.items()):

@@ -19,7 +19,8 @@ A Lumi conta a guerra inteira com fotos reais da época: a curva errada em Saraj
 5:03 O pior dia
 5:48 O mundo inteiro
 6:38 O pombo
-7:34 O último minuto
+7:33 O último minuto
+8:54 A carta
 
 Fatos conferidos na Wikipédia (em inglês). Fotos e documentos: Wikimedia Commons, a maioria em domínio público. Com licença: Walter Tausch (CC BY-SA 3.0), Falk2 (CC BY-SA 4.0), Bundesarchiv DVM 10 Bild-23-61-17 (CC BY-SA 3.0 DE), Concord (CC BY-SA 3.0), Marinha do Brasil. As imagens foram cortadas e receberam movimento. Mapas e esquemas são desenhos nossos. Vozes geradas por IA (ElevenLabs).
 

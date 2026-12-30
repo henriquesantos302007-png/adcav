@@ -182,6 +182,6 @@ if __name__=='__main__':
         if c=='frame':
             r=[cv2.resize(frame(int(float(x)*FPS),P,A),(960,540),interpolation=3) for x in sys.argv[2].split(',')];r+=[r[0]*0]*(len(r)%2);cv2.imwrite(sys.argv[3],np.vstack([np.hstack(r[i:i+2]) for i in range(0,len(r),2)]),[1,88])
         else:
-            i,n=int(sys.argv[2]),int(sys.argv[3]);a,b=NF*i//n,NF*(i+1)//n;p=subprocess.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt bgr24 -s 1920x1080 -r {FPS} -i - -c:v libx264 -crf 21 -preset fast -threads 1 -pix_fmt yuv420p seg{i}.mp4'.split(),stdin=subprocess.PIPE)
+            i,n=int(sys.argv[2]),int(sys.argv[3]);a0=int(os.environ.get('DE',0));a,b=a0+(NF-a0)*i//n,a0+(NF-a0)*(i+1)//n;p=subprocess.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt bgr24 -s 1920x1080 -r {FPS} -i - -c:v libx264 -crf 21 -preset fast -threads 1 -pix_fmt yuv420p seg{i}.mp4'.split(),stdin=subprocess.PIPE)
             for f in range(a,b):p.stdin.write(np.ascontiguousarray(frame(f,P,A)).tobytes())
             p.stdin.close();assert p.wait()==0

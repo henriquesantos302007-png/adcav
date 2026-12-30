@@ -49,6 +49,7 @@
 | gripe | Emergency hospital during Influenza epidemic, Camp Funston, Kansas - NCP 1603.jpg | Otis Historical Archives, National Museum of Health and Medi | circa 1918 date QS:P,+1918-00- | Public domain |
 | pombal | BusPigeonLoft-WWI-IWM-Q 6230.jpg | John Warwick Brooke | 1916-07 | Public domain |
 | kaiser | Hindenburg, Kaiser, Ludendorff HD-SN-99-02150.JPG | Robert Sennecke | Taken on 8 January 1917 | Public domain |
+| vagao | Armisticetrain.jpg | autor desconhecido | 1918-11-11 | Public domain |
 | vagao2 | Foch train.jpg | autor desconhecido | circa 1918 date QS:P,+1918-00- | Public domain |
 | nyt | NYTimes-Page1-11-11-1918.jpg | Charles Ransom Miller | 1918-11-11 | Public domain |
 | festa | US 64th regiment celebrate the Armistice.jpg | U.S. Army | 1918-11-11 | Public domain |
