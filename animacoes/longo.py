@@ -153,7 +153,8 @@ def frame(f,P,A):
     esc=0
     for a,b,_,_,_,_,_,tx in FIM:
         if a<=t<b and tx:esc=min(1,(t-a)/.8,(b-t)/.5)
-    im*=1-.42*max(0,esc)
+    if esc and not SH[i][1].startswith('map:') and bl<.02:im*=1-.12*esc-(.72*esc*np.clip((np.arange(1080)-560)/300,0,1))[:,None,None].astype(np.float32)      # texto em baixo: nao tapa a foto
+    else:im*=1-.42*max(0,esc)
     pil=None
     for n,k in((OU,3),(NAR,0)):
         if -300<m[k]<2220:
@@ -167,7 +168,7 @@ def frame(f,P,A):
         k=min(1,(t-card[0]+.3)/.5);cola(pil,tira(f'PARTE {card[2]}','Bold',40,(208,150,255,255),'m',1500),190,330-20*(1-k),ca);cola(pil,tira(card[3],'Black',118,(255,255,255,255),'m',1700),90,395,ca);cola(pil,tira(card[4],'SemiBold',46,(255,224,150,255),'m',1500),190,570+20*(1-k),ca)
     for a,b,_,_,_,_,_,tx in FIM:
         if a<=t<b and tx:
-            L=tira(tx,'ExtraBold',56,(255,255,255,255),'m',1760);cola(pil,L,960-L.width/2,470-240*bl-L.height/2+12*(1-min(1,(t-a)/.8)),max(0,min(1,(t-a)/.8,(b-t)/.5)))
+            L=tira(tx,'ExtraBold',56,(255,255,255,255),'m',1760);cola(pil,L,960-L.width/2,(470-240*bl if bl>.02 or SH[i][1].startswith('map:') else 900)-L.height/2+12*(1-min(1,(t-a)/.8)),max(0,min(1,(t-a)/.8,(b-t)/.5)))
     legenda(pil,t);o=np.asarray(pil)[...,::-1]
     pr=min(1,t/.4,(DUR-t)/1.2);return o if pr>=1 else (o*max(0,pr)).astype(np.uint8)
 if __name__=='__main__':
