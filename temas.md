@@ -13,7 +13,7 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Atualizado em 29/12/2026
 | 7 | Herói, parte 3: Barão gigante e o chinelo da vó | Sua vó entrou no filme e o vilão se arrependeu 🩴 (Parte 3) | Pronto, falta postar |
 | 8 | Paródia de terror: Cara de Retalho e a motosserra que trava no pano | Você entrou no filme de terror ERRADO 🪚😱 | Postado |
 | 9 | Ano Novo: pular sete ondas e a corrente de retorno | Você foi pular 7 ondas e o mar te levou 🌊😱 | Postado |
-| 10 | Totonho, o irmão feito de saco de ração, na caixa debaixo da cama | O que a Vó Zefa escondia debaixo da cama 📦 | Pronto, postagem sugerida para 02/01 |
+| 10 | Totonho, o irmão feito de saco de ração, na caixa debaixo da cama | O que a Vó Zefa escondia debaixo da cama 📦 | Postado em 29/12 |
 | 11 | O caramelo vira Lobicaramelo na lua cheia | a definir | Prometido para 19 a 21/01, sem roteiro |
 | 12 | A vó comanda um jogo mortal de brincadeiras de rua | a definir | Prometido para 26 e 27/01, sem roteiro |
 | 13 | Desligar a gravidade | a definir | Citado na descrição sugerida do canal, a confirmar |
