@@ -11,3 +11,6 @@ Ler antes de sugerir um vídeo. Atualizar a cada vídeo novo. Se já foi postado
 | 05 | Edição | "Eu tô na Terra. Agora, tô na Lua... Parece mágica, mas é edição." | Terra, Lua, tanque, sol, tempo parado | pronto |
 | 06 | Superação | "Eu era o mais fraco da sala... Levantem-se." | masmorra, exército de sombras | pronto |
 | 07 | Ser ignorado | "Eu avisei que tava cansado... Todo mundo percebeu o silêncio." | festa que se cala | pronto |
+| 08 | Virada de ano sozinho | "Todo solteiro vai passar a virada com alguém... Eu namoro... e vou passar sozinho..." | muro de grafite, fogos | pronto; feito com a outra Will |
+| - | Saudade (áudio guardado) | "Guardei um áudio seu... São só três segundos..." | corredor, porta com luz | sugerido, à espera da voz |
+| - | Saudade (café) | "Todo dia eu fazia café pra dois..." | cozinha com xícaras | sugerido, à espera da voz |
