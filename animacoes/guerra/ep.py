@@ -11,7 +11,7 @@ C=(.5,.42);FR='Frente ocidental'
 def SHOTS(q):
     L=[]
     def s(b,p,w,im,fo=C,z0=1.02,z1=1.12,le='',n=0,d=-.12):L.append((max(0,q(b,p,w,n)+(d if w else -.3)),im,fo,z0,z1,le))
-    s(0,0,None,'argonne',(.45,.45),1.02,1.16,'Foto real · soldados americanos na floresta de Argonne, 26/9/1918');s(0,0,'mesmo','verdunataq',(.42,.45,.36,.42),1.35,1.75,'Foto real · soldados franceses no ataque, 1918')
+    s(0,0,None,'argonne',(.45,.45),1.02,1.16,'Foto real · soldados americanos na floresta de Argonne, 26/9/1918');s(0,0,'mesmo','verdunataq',(.36,.4,.33,.4),1.0,1.2,'Foto real · soldados franceses no ataque, 1918')
     s(0,1,None,'nomans',(.5,.5),1.04,1.2,'Foto real · Terra de Ninguém, 1917 a 1919');s(0,1,'por','henry',(.5,.36),1.0,1.1,'Foto real · quem é ele? A gente volta nesta foto')
     s(0,2,None,'nyt',(.5,.16),1.0,1.12,'Jornal real · The New York Times, 11/11/1918');s(0,2,'ate','carro',(.6,.35),1.05,1.2,'Foto real · Sarajevo, 28/6/1914')
     s(1,0,None,'map:sarajevo',(.5,.45),1.0,1.25,'Mapa · fronteiras de hoje');s(1,0,'francisco','franz',(.5,.4),1.,1.1,'Foto real · Francisco Ferdinando, por volta de 1896');s(1,0,'passa','carro',(.55,.4),1.02,1.3,'Foto real · o casal em Sarajevo, no próprio dia 28/6/1914');s(1,0,'so','julgamento',(.45,.5),1.04,1.3,'Foto real · o grupo no julgamento, em outubro de 1914')
@@ -52,7 +52,7 @@ FIM=[(7,'kaiser',(.5,.4),1.02,1.12,'Foto real · Hindenburg, o imperador Guilher
 (8,'henry',(.5,.3),1.0,1.06,'Foto real · Henry Gunther','Uma delas foi Henry Gunther.|É o soldado do começo do vídeo.'),
 (10,'henry',(.5,.3),1.06,1.14,'Foto real · Henry Gunther','Meses antes, ele tinha escrito a um amigo que a guerra|era horrível, e que fizesse de tudo para não vir.'),
 (9,'trincheira',(.6,.5),1.2,1.35,'Foto real · trincheira no Somme, 1916','O exército abriu a carta. Henry perdeu o posto de sargento,|e só pensava em provar o seu valor.'),
-(9,'verdunataq',(.42,.45,.36,.42),1.4,1.8,'Foto real · soldados franceses no ataque, 1918','10h59. Ele corre na direção das metralhadoras.|Os alemães já sabiam da paz, e acenam para ele voltar.'),
+(9,'verdunataq',(.36,.4,.33,.4),1.0,1.25,'Foto real · soldados franceses no ataque, 1918','10h59. Ele corre na direção das metralhadoras.|Os alemães já sabiam da paz, e acenam para ele voltar.'),
 (5.5,'map:preto',C,1,1,'','Ele continua, e atira.|Eles também.'),(6.5,'map:preto',C,1,1,'','Um minuto depois, a guerra acabou.'),
 (6.5,'festa',(.5,.45),1.02,1.12,'Foto real · soldados americanos festejam o fim da guerra, 11/11/1918','Onze horas.'),
 (9,'cruzes',C,1.02,1.14,'Foto real · cemitério francês em Ypres','Morreram entre 15 e 22 milhões de pessoas.|E 21 anos depois começou outra guerra mundial.'),

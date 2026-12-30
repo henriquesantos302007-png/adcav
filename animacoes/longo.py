@@ -128,8 +128,12 @@ def prepara():
     for n in G2:M.G[n].update(G2[n])
     M.G['lumi']['hip']=M.G['lumi']['rest'];M.LN=[x[:3] for x in LN];M.T0=T0;M.DUR=DUR;M.NF=NF;M.FPS=FPS;M.PO=gestos();M.CALMO=[i for i in range(len(LN)) if LN[i][3:]!=() and i not in [BL[b][p] for b,p in E.PULA]]
     L=lips();P={n:M.Puppet(n) for n in('kenia','lumi')};return P,{n:M.Act(n,L) for n in P}
+CH={};LG={n:np.uint8([round(255*(i/255)**g) for i in range(256)]) for n,g in(('lumi',.80),('kenia',.92))}
 def boneca(im,P,o,n,x,s,y,luz):
-    r=P[n].render(o['t'],o);r[...,:3]=255*(r[...,:3]/255)**(.80 if n=='lumi' else .92);r[...,:3]*=r[...,3:]/255*luz
+    k=int(round(o['t']*FPS))//(1 if n==NAR else 2)      # quem so ouve e desenhada a 15 quadros/s; o corpo continua a mover-se a 30
+    if CH.get(n,(None,))[0]!=(k,luz):
+        r=P[n].render(o['t'],o);u=cv2.LUT(np.clip(r[...,:3],0,255).astype(np.uint8),LG[n]);al=r[...,3].astype(np.float32);m=al*(luz/255);u=cv2.multiply(u.astype(np.float32),cv2.merge([m,m,m]));CH[n]=((k,luz),cv2.merge([*cv2.split(u),al]))
+    r=CH[n][1]
     c,qn=np.cos(np.radians(o['rot']*.6)),np.sin(np.radians(o['rot']*.6));cx=M.CX[n];sx,sy=s*(1-o['sq']*.7),s*(1+o['sq']);gx=x+o['px']*.5*s;gy=y-o['hop']*.6*s
     x0,x1=int(max(0,x-620*s)),int(min(1920,x+620*s))
     if x1-x0<8:return
