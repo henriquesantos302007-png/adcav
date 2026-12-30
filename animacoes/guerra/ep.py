@@ -33,7 +33,7 @@ def SHOTS(q):
     s(5,2,None,'uboat',(.55,.45),1.02,1.14,'Foto real · um submarino alemão, o U-155');s(5,2,'lusitania','lusitania',(.47,.5),1.05,1.4,'Foto real · o Lusitânia deixa Nova York, 1/5/1915');s(5,2,'ele','lusiafunda',(.5,.5),1.02,1.12,'Pintura da época · o naufrágio');s(5,2,'morreram','lusijornal',(.45,.3),1.05,1.2,'Jornal real · The New York Times, 8/5/1915')
     s(5,3,None,'map:otomano',(.5,.45),1.0,1.1,'Mapa · fronteiras de hoje')
     s(6,0,None,'verdunb',(.5,.45),1.02,1.12,'Foto real · soldados franceses em Verdun, 1916');s(6,0,'uma','forte1',(.5,.5),1.0,1.05,'Foto real · forte de Douaumont, início de 1916');s(6,0,'foram','forte2',(.5,.5),1.0,1.05,'Foto real · o MESMO forte, fim de 1916');s(6,0,'contando','verdun',C,1.02,1.12,'Foto real · bateria francesa em Verdun, 1916')
-    s(6,1,None,'mina',C,1.02,1.14,'Foto real · Somme, manhã de 1/7/1916');s(6,1,'exercito','gordon',(.5,.5),1.02,1.2,'Foto real · soldados avançam no Somme, 1/7/1916');s(6,1,'em','eastyork',(.5,.45),1.02,1.14,'Foto real · a caminho da batalha, 28/6/1916');s(6,1,'e','cruzes',C,1.02,1.14,'Foto real · cemitério francês em Ypres',1)
+    s(6,1,None,'trincheira',(.5,.5),1.02,1.14,'Foto real · trincheira no Somme, julho de 1916');s(6,1,'exercito','gordon',(.5,.5),1.02,1.2,'Foto real · soldados avançam no Somme, 1/7/1916');s(6,1,'em','eastyork',(.5,.45),1.02,1.14,'Foto real · a caminho da batalha, 28/6/1916');s(6,1,'e','cruzes',C,1.02,1.14,'Foto real · cemitério francês em Ypres',1)
     s(6,2,None,'tanque',(.5,.5),1.25,1.02,'Foto real · um dos primeiros tanques, 25/9/1916');s(6,2,'so','tanquelama',(.5,.5),1.02,1.14,'Foto real · tanque preso numa trincheira, 20/11/1917')
     s(7,0,None,'zimmer',(.5,.36),1.0,1.1,'Foto real · Arthur Zimmermann, ministro alemão');s(7,0,'proposta','telemex',(.5,.4),1.0,1.15,'Documento real · o telegrama em código, janeiro de 1917');s(7,0,'recuperem','map:texas',(.5,.45),1.0,1.1,'Mapa · fronteiras de hoje');s(7,0,'so','telegrama',(.5,.35),1.0,1.15,'Documento real · o telegrama decifrado')
     s(7,1,None,'wilson',(.5,.5),1.02,1.14,'Foto real · o presidente Wilson no Congresso, 2/4/1917');s(7,1,'entraram','unclesam',(.5,.35),1.0,1.1,'Cartaz real de 1917');s(7,1,'enquanto','petro',(.5,.55),1.02,1.14,'Foto real · Petrogrado, julho de 1917');s(7,1,'czar','czar',C,1.02,1.12,'Foto real · o czar Nicolau II')
@@ -68,7 +68,7 @@ def mapa(n):
     W,H=2300,1294
     if n=='preto':return np.full((H,W,3),(14,8,10),np.uint8)
     J=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../d3/mundo.json')))
-    lon,lat,larg=dict(sarajevo=(17,46.5,34),marne=(4,49.2,15),linha=(4.5,49.3,14),ypres=(4,50.6,14),otomano=(36,38,38),mundo=(20,18,290),texas=(-100,30,52),brasil=(-32,2,130)).get(n,(14,51,52));esc=n in('rio','curva1','curva2','voo')
+    lon,lat,larg=dict(sarajevo=(17,46.5,34),marne=(4,49.2,15),linha=(4.5,49.3,14),ypres=(4,50.6,14),otomano=(36,38,38),mundo=(20,18,290),texas=(-100,26,52),brasil=(-32,2,130)).get(n,(14,51,52));esc=n in('rio','curva1','curva2','voo')
     im=Image.new('RGB',(W,H),(26,38,58));d=ImageDraw.Draw(im);k=W/larg;m=lambda x,y:(W/2+(x-lon)*k,H*.44-(y-lat)*k*(1 if n in('mundo','brasil') else 1/np.cos(np.radians(lat))))
     if not esc:
         for g in range(-180,181,5 if larg<60 else 20):d.line([m(g,-80),m(g,84)],fill=(34,48,70),width=2);d.line([m(-200,g/2),m(200,g/2)],fill=(34,48,70),width=2)

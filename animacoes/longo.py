@@ -143,7 +143,8 @@ def boneca(im,P,o,n,x,s,y,luz):
 def frame(f,P,A):
     t=f/FPS;i=max(0,sum(x[0]<=t for x in SH)-1);im=quadro(i,t)
     if i and t-SH[i][0]<.45:e=(t-SH[i][0])/.45;im=quadro(i-1,t)*(1-e)+im*e
-    m=modo(t);bl=m[6]
+    m=modo(t);bl=m[6];cb=next((min(1,(t-c[0]+.3)/.35,(c[1]+.3-t)/.35) for c in CARDS if c[0]-.3<=t<c[1]+.3),0)
+    if cb>.02:im=im*(1-cb)+cv2.resize(cv2.GaussianBlur(cv2.resize(im,(480,270),interpolation=3),(0,0),9),(1920,1080))*cb      # fundo desfocado atras do titulo da parte
     if bl>.02:b=cv2.resize(cv2.GaussianBlur(cv2.resize(im,(480,270),interpolation=3),(0,0),7),(1920,1080))*.55;im=im*(1-bl)+b*bl
     im=im*VI+cv2.resize(np.roll(GR[f%6],(f*37%540,f*91%960),(0,1)),(1920,1080),interpolation=0)[...,None];im*=1+.012*np.sin(t*23)*np.sin(t*7.1)
     card=next((c for c in CARDS if c[0]-.3<=t<c[1]+.3),None);ca=0

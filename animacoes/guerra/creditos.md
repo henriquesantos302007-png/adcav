@@ -34,7 +34,6 @@
 | forte1 | Fort Douaumont Anfang 1916.jpg | "Photographisches Bild- und Film-Amt" | 1916 | Public domain |
 | forte2 | Fort Douaumont Ende 1916.jpg | "Photographisches Bild- und Film-Amt" | late 1916 date QS:P,+1916-00-0 | Public domain |
 | verdunataq | Soldats-français-attaque.jpg | Collier and Son | 1918 | Public domain |
-| mina | Hawthorn Ridge mine 1 July 1916.jpg | Ernest Brooks |  | Public domain |
 | gordon | Gordon Highlanders Mametz 1 July 1916.jpg | Royal Engineers No 1 Printing Company | 1 July 1916 | Public domain |
 | eastyork | The Battle of the Somme, July-november 1916 Q724.jpg | Ernest Brooks | 28 June 1916 (First World War) | Public domain |
 | tanque | British Mark I male tank Somme 25 September 1916.jpg | Ernest Brooks | Taken on 25 September 1916 | Public domain |
