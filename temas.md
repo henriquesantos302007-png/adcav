@@ -16,7 +16,7 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Atualizado em 29/12/2026
 | 10 | Totonho, o irmão feito de saco de ração, na caixa debaixo da cama | O que a Vó Zefa escondia debaixo da cama 📦 | Postado em 29/12 |
 | 11 | O caramelo vira Lobicaramelo na lua cheia | a definir | Prometido para 19 a 21/01, sem roteiro |
 | 12 | A vó comanda um jogo mortal de brincadeiras de rua | a definir | Prometido para 26 e 27/01, sem roteiro |
-| 13 | Desligar a gravidade | a definir | Citado na descrição sugerida do canal, a confirmar |
+| 13 | A gravidade desliga por 5 segundos: pulo de 30 cm vira 12 metros, e foi a vó que desligou para varrer | Se a gravidade desligasse 5 segundos na casa da sua vó 🙃 | Pronto, postagem sugerida para 01/01 |
 | 14 | Apagar o Sol no meio do churrasco | a definir | Citado na descrição sugerida do canal, a confirmar |
 | 15 | Série "O boneco que não reseta": Tonho passa a camisa sem tirar do corpo; a Vó Zefa remenda com a cortina da sala. Marca que fica: remendo florido no peito | Tonho passou a camisa sem tirar do corpo | Ideia nova, à espera do dono |
 | 16 | Série "O boneco que não reseta": Tonho entra na máquina de lavar com uma meia vermelha. Fato a confirmar: água quente solta mais tinta do tecido. Marca que fica: braço rosa | Tonho entrou na máquina com UMA meia vermelha | Ideia nova, à espera do dono |
