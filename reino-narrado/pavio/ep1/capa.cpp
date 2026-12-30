@@ -95,8 +95,8 @@ V render(V o,V d){F t=.02f,mx=town?40:12;H h{0,0};bool hit=false;V gl_;pri=true;
   case WIN:em=1;a=V(1.5f,.75f,.22f)*(.75f+.3f*noi(p*5));break;}
  V c;if(em>=1)c=a;else{F O=ao(p,n);c=a*mix(V(.05f,.04f,.05f),V(.11f,.12f,.21f),n.y*.5f+.5f)*(O*1.6f);auto L=[&](V l,V col,F s,F w=0){F nl=max((dot(n,l)+w)/(1+w),0.f);V hv=nrm(l+v);c=c+a*col*(nl*s)+col*(sp*powf(max(dot(n,hv),0.f),gl)*s*nl);};
  V ml=nrm({-.5f,.75f,-.45f});L(ml,V(.40f,.45f,.75f)*1.2f,sha(p+n*.012f,ml,7,10));
- for(int i=0;i<nP;i++){V f=flameW(P[i])+V(0,.03f,.0f)-p;F dd=len(f);V l=f*(1/dd);F s=dd<.20f*P[i].s?1:sha(p+n*.012f,l,dd-.17f*P[i].s,5);F W=m==WAX?.5f:0;L(l,P[i].fc*(2.5f/(.22f+dd*dd)),s,W);if(m==WAX&&i==pi)c=c+a*A.fc*(1.9f*expf(-dd*3.6f));}
- V kp{1.5f,2.6f,4.4f};kp=kp+V(0,0,keyZ);V f=kp-p;F dd=len(f);V l=f*(1/dd);L(l,V(1.f,.85f,.8f)*(town?9.f:11.f)*keyI*(1/(.5f+dd*dd)),sha(p+n*.012f,l,min(dd,6.f),7));
+ for(int i=0;i<nP;i++){V f=flameW(P[i])+V(0,.03f,.0f)-p;F dd=len(f);V l=f*(1/dd);F s=(dd<.20f*P[i].s||(m>=PSK&&m<=FLU))?1:sha(p+n*.012f,l,dd-.17f*P[i].s,5);F W=m==WAX?.5f:0;L(l,P[i].fc*(2.5f/(.22f+dd*dd)),s,W);if(m==WAX&&i==pi)c=c+a*A.fc*(1.9f*expf(-dd*3.6f));}
+ V kp{1.5f,2.6f,4.4f};kp=kp+V(0,0,keyZ);V f=kp-p;F dd=len(f);V l=f*(1/dd);L(l,V(1.f,.85f,.8f)*(town?9.f:11.f)*keyI*(1/(.5f+dd*dd)),(m>=PSK&&m<=FLU)?1.f:sha(p+n*.012f,l,min(dd,6.f),7));
  F fr=powf(1-max(dot(n,v),0.f),3.f);if((m<=METAL&&m!=FACE)||m>X_)c=c+(V(.28f,.30f,.60f)+A.fc*.15f)*(fr*O*.7f);}
  F k=1-expf(-max(0.f,t-4)*fogD);if(town)c=mix(c,V(.035f,.15f,.085f),k);return c+halo;}
 F lerp(F a,F b,F k){return a+(b-a)*k;}F io(F k){k=cl(k);return k*k*(3-2*k);}F bk(F k){k=cl(k)-1;return 1+2.7f*k*k*k+1.7f*k*k;}

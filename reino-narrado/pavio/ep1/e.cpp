@@ -111,7 +111,7 @@ void scene(F t){T_=t;int i=NS-1;while(i>0&&t<ts[i])i--;shot=i;F s=ts[i],dur=(i<N
  case 2:{nP=1;town=false;exp_=.66f;int c=t<ts[DOU]?1:t<ts[AZU]?0:2;F t0=c==1?s:c==0?ts[DOU]:ts[AZU];P[0]=pose(c,io((t-t0)/.25f));corr(P[0],c==1?FC[0]:c==0?FC[1]:FC[0],FC[c],t0);camP={.15f,1.35f,lerp(3.1f,2.6f,k)};camT={0,1.30f,0};fov=46;break;}
  case 3:{fRat=true;ratV=1.5f;ratZ1=1.9f;camP={lerp(-.35f,.3f,k),lerp(.42f,.85f,io(k)),2.9f};camT={0,lerp(.30f,.75f,io(k)),-2};fov=54;exp_=.95f;break;}
  case 4:{fPip=fRat=true;pipP={0,0,-1.1f+u*.6f};ratV=.6f;ratZ1=pipP.z-.35f;camP={lerp(-1.0f,-.6f,k),lerp(1.9f,1.6f,k),3.5f+u*.3f};camT={0,1.0f,-1.2f+u*.4f};fov=54;exp_=.95f;break;}
- case 5:{nP=1;town=false;exp_=.66f;bool v=t>ts[VER];P[0]=pose(v?1:0,v?io((t-ts[VER])/.2f):0);corr(P[0],FC[0],v?FC[1]:FC[0],ts[VER]);if(!v)P[0].hR={.30f,1.25f,.30f};camP={.1f,1.55f,lerp(2.7f,2.1f,io(k))};camT={.05f,1.52f,0};fov=46;break;}
+ case 5:{nP=1;town=false;exp_=.66f;bool v=t>ts[VER];P[0]=pose(v?1:0,v?io((t-ts[VER])/.2f):0);corr(P[0],FC[0],v?FC[1]:FC[0],ts[VER]);if(!v)P[0].hR={.30f,1.25f,.30f};camP={.1f,1.35f,lerp(2.9f,2.5f,io(k))};camT={.05f,1.20f,0};fov=50;break;}
  case 6:{fRat=true;nP=1;P[0]=pose(1,1);P[0].p={.55f,.02f,.1f};P[0].yaw=.28f;P[0].s=.95f;ratZ1=1.4f;ratX=1.0f;ratS=1-io((t-ts[SUME])/.5f);camP={-.25f,1.05f,lerp(4.0f,3.6f,k)};camT={.05f,.80f,-.3f};fov=50;break;}
  case 7:{town=false;camP={0,1,3};camT={0,1,0};break;}
  case 8:{fKid=fPip=true;pipY=3.14159f;kidZ=2.3f-u*.75f;pipP={0,0,-10.f-u*.6f};camP={lerp(.25f,-.1f,k),lerp(1.15f,1.75f,io(k)),4.0f};camT={0,.85f,-3};fov=52;exp_=1.f;fogD=.045f;break;}
