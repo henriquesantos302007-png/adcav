@@ -2,7 +2,7 @@
 
 | Série | Episódios | Estado |
 |---|---|---|
-| 1. A chave do 304 | 5 | ep. 1 em vídeo 2D, à espera da aprovação do dono; 2 a 5 com roteiro e narração |
+| 1. A chave do 304 | 5 | eps. 1 a 3 em vídeo 2D com a voz do Will; 4 e 5 com roteiro, faltam voz do Will e vídeo |
 | 2. O barulho no teto do 101 | por definir | só o gancho, no fim da série 1 |
 
 ## A chave do 304: capas (sem revelar a resposta)

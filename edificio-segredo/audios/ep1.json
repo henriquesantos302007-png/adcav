@@ -2,46 +2,156 @@
  {
   "texto": "No primeiro dia de trabalho, o porteiro novo recebeu a chave de um apartamento que não existe.",
   "ini": 0.0,
-  "fim": 5.739
+  "fim": 5.59,
+  "pal": [
+   0.0,
+   0.18,
+   0.46,
+   0.82,
+   0.96,
+   1.76,
+   1.92,
+   2.28,
+   2.62,
+   3.22,
+   3.34,
+   3.58,
+   3.72,
+   3.8,
+   4.36,
+   4.7,
+   5.02
+  ]
  },
  {
   "texto": "Ela estava num envelope em cima da mesa, com o nome dele: Davi.",
-  "ini": 6.139,
-  "fim": 9.808
+  "ini": 6.12,
+  "fim": 10.06,
+  "pal": [
+   6.06,
+   6.24,
+   6.5,
+   6.7,
+   7.06,
+   7.48,
+   7.74,
+   7.9,
+   8.26,
+   8.6,
+   8.7,
+   8.86,
+   9.6
+  ]
  },
  {
   "texto": "Na etiqueta, um número: trezentos e quatro.",
-  "ini": 10.208,
-  "fim": 12.853
+  "ini": 10.58,
+  "fim": 13.99,
+  "pal": [
+   10.56,
+   10.68,
+   11.5,
+   11.6,
+   12.28,
+   12.99,
+   13.07
+  ]
  },
  {
   "texto": "Só que naquele prédio, cada andar tem três apartamentos.",
-  "ini": 13.653,
-  "fim": 17.195
+  "ini": 14.44,
+  "fim": 17.71,
+  "pal": [
+   14.36,
+   14.54,
+   14.66,
+   14.94,
+   15.62,
+   15.82,
+   16.24,
+   16.46,
+   16.9
+  ]
  },
  {
   "texto": "Ele mostrou a chave para a síndica, Dona Célia, e ela ficou branca.",
-  "ini": 17.595,
-  "fim": 21.499
+  "ini": 18.13,
+  "fim": 22.08,
+  "pal": [
+   18.08,
+   18.24,
+   18.56,
+   18.74,
+   18.98,
+   19.2,
+   19.32,
+   19.9,
+   20.12,
+   20.78,
+   20.88,
+   21.02,
+   21.3
+  ]
  },
  {
   "texto": "Joga isso fora. Esse apartamento não existe.",
-  "ini": 21.899,
-  "fim": 24.736
+  "ini": 22.5,
+  "fim": 25.13,
+  "pal": [
+   22.46,
+   22.78,
+   22.94,
+   23.6,
+   23.74,
+   24.24,
+   24.52
+  ]
  },
  {
   "texto": "De madrugada, o interfone tocou. No painel, acendeu uma luz sem número.",
-  "ini": 25.536,
-  "fim": 29.717
+  "ini": 25.63,
+  "fim": 30.65,
+  "pal": [
+   25.6,
+   25.76,
+   26.72,
+   26.78,
+   27.32,
+   27.76,
+   28.34,
+   29.0,
+   29.42,
+   29.62,
+   29.9,
+   30.2
+  ]
  },
  {
   "texto": "Davi atendeu, e uma voz de mulher sussurrou:",
-  "ini": 30.117,
-  "fim": 32.848
+  "ini": 31.08,
+  "fim": 33.88,
+  "pal": [
+   31.1,
+   31.4,
+   31.78,
+   32.28,
+   32.42,
+   32.76,
+   32.9,
+   33.22
+  ]
  },
  {
   "texto": "Sobe, Davi. A comida está esfriando.",
-  "ini": 33.648,
-  "fim": 35.824
+  "ini": 34.34,
+  "fim": 36.77,
+  "pal": [
+   34.4,
+   34.92,
+   35.54,
+   35.58,
+   35.84,
+   36.16
+  ]
  }
 ]

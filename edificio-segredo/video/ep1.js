@@ -1,17 +1,6 @@
 // Episódio 1: cada cena acompanha uma fala. T = tempos (audios/ep1.json)
-const W=1080,H=1920;
 function cenas(T){const i=k=>T[k].ini-.12, F=T[8].fim+1.6;return [
  [0,i(1),abertura],[i(1),i(2),envelope],[i(2),i(3)-.2,etiqueta],[i(3)-.2,i(4),corredor],[i(4),i(5),sindica],[i(5),i(6)-.3,bronca],[i(6)-.3,i(7),madrugada],[i(7),i(8)-.35,atende],[i(8)-.35,F,janela]]}
-const cam=(k,a,b,c,ox=540,oy=960,tx=0,ty=0)=>{const z=a+(b-a)*ez(k);return `<g transform="translate(${ox+tx*k} ${oy+ty*k}) scale(${z}) translate(${-ox} ${-oy})">${c}</g>`};
-const pisca=t=>(t%3.1)>2.95;
-function portaria(noite){const a=noite?'#141036':'#332c78',b=noite?'#241a54':'#5a3f9a';
- let s=grad(-200,-200,1480,1700,a,b)+azulejo(-200,1080,1480,700,noite?'#182054':'#2c3f8f',noite?'#3a4a92':'#6f8ce0');
- s+=R(640,330,400,470,'#3b2350',11)+R(620,300,440,40,'#5a3570',9);
- for(let r=0;r<4;r++)for(let c=0;c<3;c++){const x=664+c*122,y=358+r*108;s+=R(x,y,106,92,noite?'#160f33':'#23173f',6);if((r*3+c)%4!=1)s+=LN(`M${x+53} ${y+20}v34`,'#b98d3c',7)+C(x+53,y+24,11,'#b98d3c',4)}
- s+=P('M60 1080V520Q210 330 360 520V1080z',noite?'#0c1238':'#4b67c8',12)+LN('M210 425V1080M60 760H360',INK,10)+(noite?C(150,600,34,'#cfd9ff'):LN('M100 700L190 560M130 760L250 580','#a9c0ff',10,'opacity=".6"'));
- return s}
-const mesa=(y=1430,c='#7a4634')=>R(-100,y,1280,700,c,12)+R(-100,y,1280,46,'#a0614a',9)+LN(`M-60 ${y+150}Q300 ${y+120} 620 ${y+160}T1140 ${y+140}M-60 ${y+320}Q420 ${y+280} 1140 ${y+330}`,'#5b3024',8);
-
 function abertura(k,t){const b=Math.sin(t*2.2)*6, g=.75+.2*Math.sin(t*5);
  return cam(k,1.32,1.06,portaria(0)+planta(975,1400,1.05)+brilho(330,1000,820,g*.55)+G(610,1130+b,1.28,davi({luz:1,olhar:[-15,5],pisca:pisca(t+.6),susto:t>3.6,boca:t>3.6?'o':'fecha'}))+
   brilho(306,900,380,g)+G(318,1010+b,1.12,G(0,0,[1.05,-1.05],chave({et:false}))+LN('M-14 34Q-70 90 -100 130',INK,12)+LN('M-14 34Q-70 90 -100 130','#e8ddc4',5)+G(-100,128,1,P('M-70 26L-44 0H44L70 26V122H-70z','#f6ecd2',8)+C(0,20,9,INK)+TX(0,104,'304',72,'#8d1b2f','font-family="CaveatBrush"'),Math.sin(t*3)*7)+mao())+mesa(1600),470,1000)}
@@ -45,25 +34,12 @@ function atende(k,t){const s=t>1.35;
  return cam(k,1.02,1.26,grad(-200,-200,1480,2400,'#0f0c2e','#2a1d63')+brilho(120,900,900,.35)+[...Array(7)].map((_,i)=>LN(`M${-60+i*190} -100V2100`,'#1c1650',16)).join('')+
   G(560,1270,1.62,davi({luz:.8,susto:s,medo:1,olhar:s?[-4,0]:[-16,3],pisca:t>.9&&t<1.02,boca:s?'medo':'fecha',suor:s?cl((t-1.4)*34,0,60):0}))+G(300,1000,1.35,telefone(),-9)+G(310,1010,1.1,G(0,0,[-1,1],limb('M-40 70L60 78',44,PELE)+limb('M-44 14L66 20',46,PELE)+limb('M-40 -44L62 -38',46,PELE)+limb('M60 120L170 700',120,'#3f5fc4')+P('M36 -70C110 -80 130 60 104 150C70 170 36 150 30 120z',PELE)))+
   [0,1,2].map(i=>{const a=((t*1.1+i/3)%1);return `<path d="M${150-a*90} ${800-a*70}Q${90-a*120} ${900} ${150-a*90} ${1000+a*70}" fill="none" stroke="${AMB}" stroke-width="10" stroke-linecap="round" opacity="${s?1-a:0}"/>`}).join(''),540,1000)}
-function janela(k,t){const l=ez((t-.45)/.25)*(.93+.07*Math.sin(t*11)),z=1+ez(t/3.6)*1.5,fim=ez((t-3.25)/.12);let s=grad(-300,-300,1680,2600,'#0a0826','#3a2580');
+function janela(k,t){const l=ez((t-.45)/.25)*(.93+.07*Math.sin(t*11)),z=1+ez(t/3.6)*1.5;let s=grad(-300,-300,1680,2600,'#0a0826','#3a2580');
  s+=C(880,230,90,'#e6ecff')+C(915,210,80,'#120d36')+[[120,160],[330,90],[560,210],[700,80],[90,420],[1000,480]].map(a=>C(a[0],a[1],5,'#cfd9ff')).join('');
  s+=R(130,430,820,1700,'#3b3384',14)+R(90,380,900,70,'#564cae',12)+P('M700 450H950V2130H760z','#2a2466',0)+R(420,300,220,86,'#564cae',10);
  for(let r=0;r<4;r++)for(let c=0;c<3;c++){const x=190+c*170,y=530+r*290;s+=R(x,y,124,190,'#15113c',9)+LN(`M${x+62} ${y}v190M${x} ${y+95}h124`,INK,7)+R(x-12,y+190,148,22,'#564cae',7)}
  const x=742,y=820; s+=(l?brilho(x+76,y+100,560,l*.85):'')+R(x,y,152,200,mix('#2a2466','#ffcf5a',l),10);
  if(l>.05) s+=clip(`M${x+5} ${y+5}h142v190h-142z`,`<g opacity="${l}">`+C(x+84,y+66,27,INK)+C(x+84,y+36,15,INK)+`<path d="M${x+30} ${y+200}C${x+32} ${y+110} ${x+60} ${y+94} ${x+84} ${y+94}C${x+112} ${y+94} ${x+138} ${y+112} ${x+138} ${y+200}z" fill="${INK}"/>`+[0,1].map(i=>LN(`M${x+24+i*16} ${y+150-((t*30+i*14)%34)}q-10 -14 0 -28t0 -28`,'#8a5a14',5,'opacity=".7"')).join('')+'</g>');
  s+=R(x-14,y+200,180,22,'#564cae',7)+LN(`M${x+76} ${y}v200`,INK,6);
- return `<g transform="translate(540 900) scale(${z}) translate(${-540-(z-1)*185} ${-900-(z-1)*-12})">${s}</g>`+(fim?`<rect width="1080" height="1920" fill="${INK}" opacity="${fim}"/>`+`<g opacity="${ez((t-3.35)/.2)}">`+TX(540,930,'EPISÓDIO 2',150,AMB,'font-family="Anton"')+TX(540,1030,'atrás do armário',84,'#fff','font-family="CaveatBrush"')+'</g>':'')}
-
-// legendas: blocos curtos, tempo proporcional às letras
-const CHAVES=/chave|existe|davi|trezentos|quatro|três|célia|branca|fora|interfone|sem número|sussurrou|sobe|esfriando|envelope/i;
-function legendas(T){const out=[];T.forEach(l=>{const p=l.texto.split(' '),b=[];let c=[];p.forEach((w,i)=>{c.push(w);const s=c.join(' ');if(/[.,:!?]$/.test(w)||s.length>=15||(p[i+1]&&(s+' '+p[i+1]).length>21)){b.push(s);c=[]}});if(c.length)b.push(c.join(' '));
- for(let i=1;i<b.length;i++)if(b[i].length<5&&!/[.,:]$/.test(b[i-1])){b[i-1]+=' '+b[i];b.splice(i--,1)}
- const w=b.map(s=>s.length+(/[.:]$/.test(s)?6:/,$/.test(s)?4:0)),tot=w.reduce((a,x)=>a+x,0)-(/[.:]$/.test(l.texto)?6:0);let t=l.ini;b.forEach((s,i)=>{const d=(l.fim-l.ini)*w[i]/tot;out.push([t,i==b.length-1?l.fim+.25:t+d,s.replace(/[.,:]$/,'').toUpperCase().replace('TREZENTOS E QUATRO','304')]);t+=d})});return out}
-function quadro(t,T){_id=0;const cs=cenas(T);let c=cs.find(c=>t<c[1])||cs[cs.length-1];const u=t-c[0],k=cl(u/(c[1]-c[0]));
- let s=c[2](k,u);
- s+=`<rect width="1080" height="1920" fill="url(#pontos)"/><rect width="1080" height="1920" fill="url(#vin)"/>`;
- if(u<.1&&t>.2)s+=`<rect width="1080" height="1920" fill="#fff" opacity="${.35*(1-u/.1)}"/>`;
- if(t<3)s+=`<g opacity="${ez((3-t)/.3)}">`+R(290,215,500,96,AMB,9,14)+TX(540,287,'A CHAVE DO 304 · EP. 1',50,INK,'font-family="Anton"')+'</g>';
- const lg=legendas(T).find(l=>t>=l[0]&&t<l[1]);
- if(lg&&!(c[2]===janela&&u>3.2)){const a=.86+.14*ez((t-lg[0])/.09),h=CHAVES.test(lg[2])||/304/.test(lg[2]);s+=G(540,1490,a,TX(0,0,lg[2],lg[2].length>17?88:104,h?AMB:'#fff',`font-family="Anton" stroke="${INK}" stroke-width="22" paint-order="stroke" stroke-linejoin="round"`))}
- return `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs><radialGradient id="vin" cx=".5" cy=".46" r=".75"><stop offset=".5" stop-color="#070418" stop-opacity="0"/><stop offset="1" stop-color="#070418" stop-opacity=".78"/></radialGradient><radialGradient id="pm" cx=".5" cy=".45" r=".72"><stop offset=".5" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><mask id="m"><rect width="1080" height="1920" fill="url(#pm)"/></mask><pattern id="pontos" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="8" cy="8" r="2.6" fill="#0a0626" opacity=".28"/></pattern></defs>${s}</svg>`}
+ return `<g transform="translate(540 900) scale(${z}) translate(${-540-(z-1)*185} ${-900-(z-1)*-12})">${s}</g>`}
+EP={n:1,cenas,fim:['EPISÓDIO 2','atrás do armário'],chaves:/chave|existe|davi|trezentos|quatro|três|célia|branca|fora|interfone|sem número|sussurrou|sobe|esfriando|envelope/i};

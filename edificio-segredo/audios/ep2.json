@@ -2,46 +2,166 @@
  {
   "texto": "O interfone tocou de um apartamento que não existe, e o Davi subiu para ver.",
   "ini": 0.0,
-  "fim": 4.544
+  "fim": 4.68,
+  "pal": [
+   0.0,
+   0.14,
+   0.58,
+   1.06,
+   1.22,
+   1.32,
+   1.88,
+   2.08,
+   2.32,
+   3.34,
+   3.42,
+   3.48,
+   3.78,
+   4.22,
+   4.4
+  ]
  },
  {
   "texto": "No terceiro andar, ele contou as portas. Trezentos e um. Trezentos e dois. Trezentos e três.",
-  "ini": 4.944,
-  "fim": 10.725
+  "ini": 5.28,
+  "fim": 12.21,
+  "pal": [
+   5.24,
+   5.36,
+   5.8,
+   6.44,
+   6.58,
+   6.94,
+   7.12,
+   8.22,
+   8.73,
+   8.79,
+   9.36,
+   9.89,
+   9.95,
+   10.84,
+   11.95,
+   12.07
+  ]
  },
  {
   "texto": "E no fim do corredor, só um armário velho.",
-  "ini": 11.525,
-  "fim": 13.936
+  "ini": 12.71,
+  "fim": 15.48,
+  "pal": [
+   12.56,
+   12.78,
+   12.88,
+   13.12,
+   13.26,
+   14.1,
+   14.48,
+   14.64,
+   15.04
+  ]
  },
  {
   "texto": "Ele já ia embora, quando sentiu cheiro de comida. Vinha de trás do armário.",
-  "ini": 14.336,
-  "fim": 18.901
+  "ini": 16.0,
+  "fim": 20.9,
+  "pal": [
+   15.96,
+   16.14,
+   16.34,
+   16.46,
+   16.94,
+   17.44,
+   17.94,
+   18.28,
+   18.44,
+   19.36,
+   19.7,
+   19.88,
+   20.24,
+   20.44
+  ]
  },
  {
   "texto": "Davi empurrou com o ombro, e a madeira arrastou no chão.",
-  "ini": 19.701,
-  "fim": 22.923
+  "ini": 21.46,
+  "fim": 24.83,
+  "pal": [
+   21.38,
+   21.78,
+   22.2,
+   22.44,
+   22.6,
+   23.14,
+   23.24,
+   23.3,
+   23.74,
+   24.38,
+   24.54
+  ]
  },
  {
   "texto": "Atrás dela, havia uma porta. Trezentos e quatro.",
-  "ini": 23.323,
-  "fim": 26.352
+  "ini": 25.31,
+  "fim": 28.79,
+  "pal": [
+   25.26,
+   25.6,
+   26.2,
+   26.52,
+   26.74,
+   27.92,
+   28.3,
+   28.35
+  ]
  },
  {
   "texto": "O armário estava coberto de pó, mas a maçaneta estava limpa. Alguém usava aquela porta.",
-  "ini": 26.752,
-  "fim": 31.893
+  "ini": 29.32,
+  "fim": 35.09,
+  "pal": [
+   29.04,
+   29.36,
+   29.74,
+   30.0,
+   30.74,
+   30.86,
+   31.36,
+   31.6,
+   31.74,
+   32.24,
+   32.56,
+   33.34,
+   33.88,
+   34.4,
+   34.58
+  ]
  },
  {
   "texto": "Ele colocou a chave, e ela girou.",
-  "ini": 32.693,
-  "fim": 34.784
+  "ini": 35.58,
+  "fim": 37.67,
+  "pal": [
+   35.56,
+   35.7,
+   36.18,
+   36.3,
+   36.7,
+   37.08,
+   37.26
+  ]
  },
  {
   "texto": "Lá dentro, a luz já estava acesa.",
-  "ini": 35.184,
-  "fim": 37.445
+  "ini": 38.1,
+  "fim": 40.52,
+  "pal": [
+   38.04,
+   38.28,
+   38.96,
+   39.02,
+   39.26,
+   39.54,
+   39.98
+  ]
  }
 ]
