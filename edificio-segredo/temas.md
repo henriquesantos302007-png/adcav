@@ -2,7 +2,7 @@
 
 | Série | Episódios | Estado |
 |---|---|---|
-| 1. A chave do 304 | 5 | roteiros e narração prontos; faltam as imagens |
+| 1. A chave do 304 | 5 | ep. 1 em vídeo 2D, à espera da aprovação do dono; 2 a 5 com roteiro e narração |
 | 2. O barulho no teto do 101 | por definir | só o gancho, no fim da série 1 |
 
 ## A chave do 304: capas (sem revelar a resposta)

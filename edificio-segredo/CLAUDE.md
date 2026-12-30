@@ -13,3 +13,8 @@ Minisséries animadas: um prédio brasileiro em que cada apartamento esconde uma
 - Não copiar personagens, títulos nem capas de outros perfis. Marcar os vídeos como feitos com IA.
 
 Séries e estados: `temas.md`.
+
+## Vídeo (2D em teste, 30/12/2026; o dono ainda não aprovou)
+- Quadrinho 2D desenhado em código: `video/desenhos.js` (personagens e cenários), `video/ep1.js` (cenas e legendas), `video/som.py` (trilha), `video/render.js` (saída 1080x1920).
+- Azul e roxo; amarelo só onde está o segredo. A pulseira azul da Dona Célia aparece sempre que a mão dela aparece.
+- `python voz/gerar.py <modelos> ep1`, `python video/som.py mix.wav`, `node video/render.js video <temp> mix.wav video/ep1.mp4`. Transcrever o vídeo pronto: efeitos já esconderam uma fala.
