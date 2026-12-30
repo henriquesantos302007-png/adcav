@@ -8,7 +8,7 @@ def som16(n):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',n+'
 def alinha(n,F):
     from faster_whisper import WhisperModel
     F=limpa(F)
-    ws=' '.join(t for w,t in F if w==n).split();s,_=WhisperModel('small',compute_type='int8',cpu_threads=4).transcribe(som16(n),language='pt',word_timestamps=True)
+    ws=' '.join(t for w,t in F if w==n).split();s,_=WhisperModel('small',compute_type='int8',cpu_threads=int(os.environ.get("CT","4"))).transcribe(som16(n),language='pt',word_timestamps=True)
     q=[(w.start,w.end,w.word) for g in s for w in g.words];o=[None]*len(ws)
     for tag,a,b,c,d in difflib.SequenceMatcher(None,[nrm(x) for x in ws],[nrm(x[2]) for x in q],autojunk=False).get_opcodes():
         if tag=='equal':

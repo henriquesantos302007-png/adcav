@@ -25,6 +25,7 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Os títulos são os suge
 | Epidemia de dança de 1518 (Estrasburgo) | Os médicos de 1518 mandaram dançar mais. Foi um erro 💃 | vídeo pronto |
 | Guerra dos emus (Austrália, 1932), série "Uma de nós está mentindo" nº 1 | Uma de nós está mentindo sobre a guerra dos emus 🤥 | pronto (29/12/2026); mentira: soldados vestidos de emu (Lumi) |
 | Rauls, a série da Netflix (gíria, golpes reais) | Quem é o Raul da série Rauls? A resposta pode ser uma máquina 💳 | pronto (30/12/2026) |
+| Primeira Guerra Mundial, vídeo longo narrado pela Lumi (Sarajevo, trégua de Natal, Cher Ami, Henry Gunther) | Faltava 1 minuto para a guerra acabar, e ele correu para as metralhadoras | pronto (30/12/2026) |
 
 ## Ideias novas, à espera do dono
 Série "Uma de nós está mentindo": caso real, uma delas põe um detalhe falso e o público comenta quem mentiu. A mentira é desmentida nos últimos segundos do próprio vídeo, com aviso na tela. Não usar em tragédias. Testar 3 vídeos antes de mudar o canal. Factos por confirmar antes do guião.
