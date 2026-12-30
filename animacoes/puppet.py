@@ -1,5 +1,6 @@
 """Marionetas: recorta Kenia/Lumi da arte original, separa bracos e deforma corpo, cabeca, cabelo e boca."""
 import cv2,numpy as np,os
+from PIL import Image,ImageDraw,ImageFont
 from anim import CFG,blink,sm,poly,S
 H_=os.path.dirname(os.path.abspath(__file__))
 Q=4; y4,x4=np.mgrid[0:S//Q+1,0:S//Q+1].astype(np.float32)*Q
@@ -122,6 +123,27 @@ class Puppet:
             tx=cv2.remap(src[...,:3],xx,np.float32((yy-cy)*1.15+905),cv2.INTER_LINEAR).astype(np.float32)*(1.55-.6*np.clip((gy-cy)/ry,-.4,1))[...,None]
             n_=(np.clip((q-.90)/.05,0,1)*(q<1)*np.clip((gy-cy-ry*.1)/(ry*.3),0,1))[...,None]*.85;tx=tx*(1-n_)+np.array((235,105,60) if s.c['px'] else (225,60,150))*n_;p=out[y0:y0+2*R,x0:x0+2*R];o_=(w(g)*np.clip((gy-cy+ry*.45)/(ry*.3),0,1))[...,None];m=(w(q)*np.clip((gy-cy+ry*.75)/(ry*.3),0,1))[...,None]
             p[...,:3]=p[...,:3]*(1-o_)+np.array((14,6,10))*o_;p[...,:3]=p[...,:3]*(1-m)+tx*m;p[...,3]=np.maximum(p[...,3],np.maximum(o_,m)[...,0]*255)
+    def celular(s,out,hd,k,vira,txt):
+        """celular na mao direita da imagem: costas viradas para nos, ou ecra com texto quando vira passa de .5; k = presenca"""
+        if k<.05:return
+        cx,cy=hd[0],hd[1]-52;W,H=(74,124) if vira<.5 else (104,172);W=max(6,W*abs(np.cos(np.pi*vira)))*k;H=H*k;cy-=H*.25;n=4;R=130
+        L=Image.new('RGBA',(2*R*n,2*R*n));d=ImageDraw.Draw(L);cor=(47,125,255) if s.n=='kenia' else (170,70,255);bx=lambda w,h,dx=0,dy=0:[(R+dx-w/2)*n,(R+dy-h/2)*n,(R+dx+w/2)*n,(R+dy+h/2)*n]
+        d.rounded_rectangle(bx(W+12,H+12),14*n,fill=(10,6,14));d.rounded_rectangle(bx(W+4,H+4),11*n,fill=cor if vira<.5 else (30,26,40))
+        if vira<.5:
+            d.rounded_rectangle(bx(W*.36,H*.26,-W*.24,-H*.30),6*n,fill=(16,12,24));d.ellipse(bx(W*.17,W*.17,-W*.24,-H*.355),fill=(150,190,230));d.ellipse(bx(W*.17,W*.17,-W*.24,-H*.245),fill=(150,190,230))
+            f=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',int(34*n));d.text((R*n,(R+H*.16)*n),'X' if s.n=='kenia' else '★',font=f if s.n=='kenia' else ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',int(40*n)),fill=(255,255,255),anchor='mm')
+        else:
+            d.rounded_rectangle(bx(W-6,H-8),8*n,fill=txt[0]);l=txt[1].split('|')
+            for i,t in enumerate(l):
+                q=60*n;f=lambda q:ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',int(q))
+                while d.textlength(t,f(q))>(W-16)*n and q>8:q*=.93
+                d.text((R*n,(R+(i-(len(l)-1)/2)*H*.26)*n),t,font=f(q),fill='white',anchor='mm')
+        L=L.resize((2*R,2*R),1)
+        if s.c['px']:L=L.resize((R,R),1).resize((2*R,2*R),0)
+        p=np.asarray(L).astype(np.float32);x0,y0=int(cx)-R,int(cy)-R;X0,Y0,X1,Y1=max(0,x0),max(0,y0),min(S,x0+2*R),min(S,y0+2*R)
+        if X1<=X0 or Y1<=Y0:return
+        p=p[Y0-y0:Y1-y0,X0-x0:X1-x0];a=p[...,3:]/255;q=out[Y0:Y1,X0:X1];q[...,:3]=q[...,:3]*(1-a)+p[...,2::-1]*a;q[...,3]=np.maximum(q[...,3],a[...,0]*255)
+        y=int(hd[1])-40;x=int(hd[0]);cv2.ellipse(out,(x,y+34),(35,22),0,0,360,(8,4,6,255),-1,cv2.LINE_AA);cv2.ellipse(out,(x,y+34),(30,17),0,0,360,(*((205,205,234) if s.n=='kenia' else (140,132,196)),255),-1,cv2.LINE_AA)
     def arm(s,out,pts,side,L):
         t=s.tex if side<0 else s.tex[:,::-1];rs=s.c['rs'] if side>0 else 1.;W=s.c['W'];w=W/2*rs
         seg=np.diff(pts,axis=0);ln=np.hypot(*seg.T);cum=np.r_[0,np.cumsum(ln)];tot=cum[-1]
@@ -170,6 +192,7 @@ class Puppet:
         for sd,hd,sh in((-1,o['handL'],s.c['sh'][0]),(1,o['handR'],s.c['sh'][1])):
             iy,ix=int(sh[1]/Q),int(sh[0]/Q);p=(sh[0]+dx[iy,ix],sh[1]+dy[iy,ix]);L=s.c['L']-55
             s.arm(out,s.curve(p,hd,sd,L),sd,L)
+        if o.get('cel'):s.celular(out,o['handR'],*o['cel'])
         cv=cv2.remap(s.cov,mx,my,cv2.INTER_LINEAR)[...,None]
         out[...,:3]=out[...,:3]*(1-cv)+body[...,:3]*cv
         return np.clip(out,0,255)

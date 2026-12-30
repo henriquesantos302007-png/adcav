@@ -15,11 +15,13 @@ CAPAS=dict(varginha=(3,2.2,330,1.25,0,'ELAS VIRAM','UM ET?!',A,C),bermudas=(2,2.
  detetive=(11,0,400,1.5,0,'','',A,D),
  danca=(14,0,430,1.15,0,'','',((492,735),(735,330)),((262,815),(715,95))),
  emus=(11,0,520,1.0,0,'','',((492,735),(960,520)),((75,520),(688,815))),
+ rauls=(11,0,640,1.0,0,'','',((492,735),(960,60)),((330,352),(572,352))),
  **{'elisa-short':('fundo.jpg',0,0,0,0,'A PORTA','NÃO FECHAVA',A,C)})     # quadro real do elevador, vazio
 # cada capa de um tipo diferente (regra do dono). Tipos: 'susto' (as duas em baixo, apavoradas: freddy, roanoke) e os de MONTA: escala, x e y da cara, inclinacao, olhar; frente = cena recortada a frente delas
 MONTA=dict(detetive=dict(kenia=(1.22,262,985,4,1),lumi=(1.22,815,985,-4,-1),frente=(12,1010,1.75)),
  danca=dict(kenia=(1.12,235,930,-5,1),lumi=(1.12,745,850,8,-1),frente=(15,985,1.27),boca=.9),
- emus=dict(kenia=(.98,185,1330,-6,3),lumi=(.98,890,1330,6,-3),boca=.85))     # a acusarem-se, com o emu gigante atras
+ emus=dict(kenia=(.98,185,1330,-6,3),lumi=(.98,890,1330,6,-3),boca=.85),
+ rauls=dict(kenia=(1.0,310,1090,-5,3),lumi=(1.0,765,1230,6,-3),frente=(12,640,2.62),boca=.95,luz=0))     # a acusarem-se, com o emu gigante atras
 CARA=dict(kenia=(656,292),lumi=(450,297))
 def cena3d(ep,cena,u,cy,zoom,dx):
     tmp=f'{ep}/capa-fundo.png';subprocess.run(['node','capa.js',ep,*map(str,(cena,u,cy,zoom,dx)),tmp],check=True);im=cv2.imread(tmp).astype(np.float32);os.remove(tmp);return im
@@ -46,8 +48,8 @@ def capa(ep):
             q=q[...,None];im=im*(1-q)+np.array(c,np.float32)*q
         im=im*(1-a)+r[...,:3]
     if mt and 'frente' in mt:     # recorte exato: a mesma cena em preto e em branco da a transparencia
-        c,y,k=mt['frente'];p,b=(cena3d(ep,c,v,y,k,0) for v in(0,1));a=1-((b-p)/(b[0,0]-p[0,0])).mean(2,keepdims=True).clip(0,1);p=p-p[0,0]*(1-a)
-        im+=.8*cv2.GaussianBlur(a[...,0],(0,0),70)[...,None]*np.float32([40,130,215]);im=im*(1-a)+p
+        c,y,k=mt['frente'];p,b=(cena3d(ep,c,v,y,k,0) for v in(0,1));p0,b0=(p[0,0],b[0,0]) if (b[0,0]-p[0,0]).min()>9 else (np.zeros(3),np.full(3,255.));a=1-((b-p)/(b0-p0)).mean(2,keepdims=True).clip(0,1);p=p-p0*(1-a)     # se a moldura tapa o canto, o fundo e preto e branco puros
+        im+=mt.get('luz',.8)*cv2.GaussianBlur(a[...,0],(0,0),70)[...,None]*np.float32([40,130,215]);im=im*(1-a)+p
     P=Image.fromarray(np.clip(im,0,255).astype(np.uint8)[...,::-1]);d=ImageDraw.Draw(P)
     if medo:     # olhos arregalados, boca a tremer, lagrimas e suor (a Kenia em pixels de 4, como o desenho dela)
         for px,cor,olhos,(bx,by) in((4,'#2f7dff',((296,1368),(380,1376)),(337,1413)),(1,'#a040ff',((764,1382),(858,1362)),(824,1415))):
