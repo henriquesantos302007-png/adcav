@@ -9,7 +9,7 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Atualizado em 29/12/2026
 | 3 | Buscar a vó na Lua: carro, escada e catapulta | Sua vó tá presa na Lua e a culpa é SUA 🌙 | Postado (título a confirmar) |
 | 4 | O caramelo resgata todos da Lua com varal e salsicha | O caramelo tem um plano pra buscar vocês na Lua 🐶🌙 | Postado |
 | 5 | Herói, parte 1: cair no filme de super-herói, voar com toalha | Você caiu dentro do filme de super-herói 🦸 (Parte 1) | Postado |
-| 6 | Herói, parte 2: treino contra o Barão Boleto (som, raio) | O vilão levou o caramelo e SÓ VOCÊ pode salvar 😱 (Parte 2) | Pronto, postagem a confirmar |
+| 6 | Herói, parte 2: treino contra o Barão Boleto (som, raio) | O vilão levou o caramelo e SÓ VOCÊ pode salvar 😱 (Parte 2) | Postado |
 | 7 | Herói, parte 3: Barão gigante e o chinelo da vó | Sua vó entrou no filme e o vilão se arrependeu 🩴 (Parte 3) | Pronto, falta postar |
 | 8 | Paródia de terror: Cara de Retalho e a motosserra que trava no pano | Você entrou no filme de terror ERRADO 🪚😱 | Postado |
 | 9 | Ano Novo: pular sete ondas e a corrente de retorno | Você foi pular 7 ondas e o mar te levou 🌊😱 | Postado |
@@ -21,6 +21,6 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Atualizado em 29/12/2026
 | 15 | Série "O boneco que não reseta": Tonho passa a camisa sem tirar do corpo; a Vó Zefa remenda com a cortina da sala. Marca que fica: remendo florido no peito | Tonho passou a camisa sem tirar do corpo | Ideia nova, à espera do dono |
 | 16 | Série "O boneco que não reseta": Tonho entra na máquina de lavar com uma meia vermelha. Fato a confirmar: água quente solta mais tinta do tecido. Marca que fica: braço rosa | Tonho entrou na máquina com UMA meia vermelha | Ideia nova, à espera do dono |
 | 17 | Série "O boneco que não reseta": Tonho troca o algodão por milho de pipoca e dorme encostado no forno. Fato a confirmar: o milho estoura porque a água dentro dele vira vapor. Marca que fica: solta uma pipoca quando leva susto | Tonho trocou o algodão por milho de pipoca | Ideia nova, à espera do dono |
-| 18 | Totonho ataca às 3 da manhã: aspirador na costura do Tonho, e a dentadura da vó volta junto | O que o Totonho fez às 3 da manhã 🌙 | Pronto, postar depois do 10 |
+| 18 | Totonho ataca às 3 da manhã: aspirador na costura do Tonho, e a dentadura da vó volta junto | O que o Totonho fez às 3 da manhã 🌙 | Postado em 30/12 |
 
 **Série "O boneco que não reseta"** (proposta, ainda não aprovada): cada desastre deixa uma marca que fica no Tonho nos vídeos seguintes. O comentário mais curtido pode escolher a próxima ideia ruim. Testar 3 vídeos antes de mudar o canal.
