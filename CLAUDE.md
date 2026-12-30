@@ -2,6 +2,8 @@
 
 Aplica-se a qualquer vídeo, Short ou narração do canal Reino Narrado. O resto deste repositório não usa estas regras.
 
+Exceção escolhida pelo dono: a série do Pavio usa a voz "Ana Dias" (ver `reino-narrado/series/pavio.md`).
+
 A voz do canal está em `reino-narrado/voz/voz.json`. É uma voz da biblioteca da ElevenLabs, usada pelo `voice_id`. Não foi clonada, e nunca se diz que foi.
 
 Para cada roteiro novo, sem pedir gravação ao utilizador:

@@ -1,8 +1,8 @@
-# A Chama Não Mente (série) e o Pavio (personagem fixa): à espera de aprovação do dono
+# A Chama Não Mente (série) e o Pavio (personagem fixa): aprovada pelo dono em 30/12/2026
 
 ## Pavio
 - Pequeno espírito de vela: capuz roxo, cera a escorrer, cachecol mostarda, chave dourada ao peito. Sem boca: só olhos, por isso não precisa de mexer os lábios. Modelo 3D em `reino-narrado/pavio/pavio.cpp`; imagem em `pavio.jpg`.
-- Voz: a fixa do canal (Will). O Pavio passa a ser o narrador e fala na primeira pessoa.
+- Voz do Pavio: "Ana Dias" da biblioteca da ElevenLabs (eleven_v4), escolhida pelo dono em 30/12/2026. Tom medido no episódio 1: 222 Hz, por isso `conferir.py` diz "FORA" e não se aplica aqui. O Will continua a ser a voz dos outros vídeos, até o dono dizer o contrário. O Pavio fala na primeira pessoa.
 - Feitio: calmo, desconfiado, um pouco irónico. Nunca grita e nunca goza com vítimas.
 - Frase dele: "A minha chama não deixa ninguém mentir." Explica as cores só no episódio 1; depois bastam as cores.
 - Nunca mudam: capuz, cachecol, chave e as três cores.

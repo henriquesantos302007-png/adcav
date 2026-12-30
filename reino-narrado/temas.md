@@ -23,7 +23,7 @@ Ler antes de sugerir um tema. Atualizar a cada vídeo. Os títulos são os suger
 | O soldado do quadro (série "A história que muda na segunda vez", nº 1) | Que horas são? Ninguém responde ao soldado do rei | pronto, por postar (02/01) |
 | A Torre, parte 1 (ficção, 5 partes) | O bilhete na cesta tinha a letra dele | pronto, por postar (03/01) |
 | O Banguela do livro (Como Treinar o Seu Dragão) | O segredo do Banguela que o filme não contou | pronto, por postar (05/01) |
-| Flautista de Hamelin (série do Pavio, nº 1) | O Flautista de Hamelin nunca levou rato nenhum | texto pronto, à espera da aprovação do dono |
+| Flautista de Hamelin (série do Pavio, nº 1) | O Flautista de Hamelin nunca levou rato nenhum | em produção (06/01), voz Ana Dias |
 | Máscaras de Chumbo | por definir | não fazer: já tem vídeo na Kenia e Lumi |
 | O rei que nunca fala | por definir | parado |
 
@@ -39,4 +39,4 @@ Série "A história que muda na segunda vez" (ficção): o fim emenda no começo
 
 Série **"A Torre"** (5 partes, ficção): textos em `reino-narrado/series/a-torre.md`, aprovada pelo dono em 29/12/2026.
 
-Série **"A Chama Não Mente"** com o Pavio, personagem fixa (5 episódios): `reino-narrado/series/pavio.md`, à espera da aprovação do dono. Temas reservados: Tutancâmon, Drácula/Vlad, Curupira, Titanic.
+Série **"A Chama Não Mente"** com o Pavio, personagem fixa (5 episódios): `reino-narrado/series/pavio.md`, aprovada em 30/12/2026. Temas reservados: Tutancâmon, Drácula/Vlad, Curupira, Titanic.
