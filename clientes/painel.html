@@ -20,6 +20,7 @@ button,.b{width:auto;cursor:pointer;display:inline-flex;align-items:center;text-
 .p{background:var(--g);color:var(--on);border-color:var(--g)}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+#abas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}#abas button{justify-content:center}#abas [aria-pressed=true]{background:var(--g);color:var(--on);border-color:var(--g)}
 .r{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
 details{border:1px solid var(--line);border-radius:8px;padding:0 14px;margin-bottom:12px}summary{cursor:pointer;padding:12px 0;font-weight:600}
 .l{border-top:1px solid var(--line)}
@@ -29,11 +30,12 @@ details{border:1px solid var(--line);border-radius:8px;padding:0 14px;margin-bot
 .d{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;padding:4px 8px 20px}.d p{margin:0 0 10px;overflow-wrap:anywhere}
 .v{color:var(--g);font-weight:600}a{color:var(--g)}#av{font-weight:600;min-height:1.5em}footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 </style></head><body>
-<header><h1>Caça-clientes</h1><p>Negócios reais com telefone e sem site registado. Abre um, confirma no Google, envia a mensagem e marca o estado.</p><div id="nums"></div></header>
+<header><h1>Caça-clientes</h1><p>Negócios reais com telefone e sem site registado. Quando clicas num, ele fica marcado e passa para "Já marquei".</p><div id="nums"></div></header>
 <main>
 <details id="eu"><summary>Os teus dados para as mensagens</summary><div class="f"><label>O teu nome<input id="meunome" autocomplete="name"></label><label>Link do teu portefólio ou Instagram<input id="meulink"></label></div></details>
 <details id="add"><summary>Adicionar um negócio que encontraste</summary><form id="nf"><div class="f"><label>Nome<input id="nnome" required></label><label>Telefone<input id="ntel" inputmode="tel"></label><label>Localidade<input id="nlocal"></label><label>Sector<select id="nsector"></select></label></div><button class="p">Adicionar</button></form></details>
 <div class="f"><label>Procurar<input id="q" type="search" placeholder="Nome, rua ou telefone"></label><label>Zona<select id="zona"></select></label><label>Localidade<select id="local"></select></label><label>Sector<select id="sector"></select></label><label>Estado<select id="est"></select></label></div>
+<div id="abas" role="group" aria-label="Lista a mostrar"><button id="aver" aria-pressed="true">Por ver</button><button id="amar" aria-pressed="false">Já marquei</button></div>
 <p id="av" role="status">A carregar a lista…</p><div id="lista"></div><div class="r"><button id="mais" hidden>Mostrar mais 40</button></div>
 </main>
 <footer>Fonte: Overture Maps, edição de 16/12/2026 (dados do Facebook e da Foursquare). "Sem site registado" quer dizer que a fonte não tem site: confirma sempre antes de contactar. Contacta um a um, sem envios em massa, e marca "Não contactar" a quem o pedir.</footer>
@@ -55,16 +57,16 @@ const S={
 'Lojas':['carrossel','com os produtos, a morada e um botão de WhatsApp','as novidades da loja']};
 const SEC=Object.keys(S);
 const CONF={'Taska Santiago':'Confirmado noutras fontes: mesmo telefone, morada e cerca de 1850 avaliações online.','Estrela da Sé':'Confirmado noutras fontes: restaurante de 1857, mesma morada e email.','Alcaçaria do Bairro':'Confirmado noutras fontes: mesmo telefone e morada, com páginas em sites de reservas.','Clínica Médica e Dentária dos Fidalguinhos':'Confirmado num diretório de empresas. O telefone fixo aí indicado é outro: 210 806 652.'};
-let L=[],N=[],E={},db=null,ab=null,lim=40,rasc={},t;
-const st=l=>E[l.id]||{},es=l=>st(l).s||'Novo',hoje=()=>{const d=new Date;return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+let aba='ver',L=[],N=[],E={},db=null,ab=null,lim=40,rasc={},t;
+const st=l=>E[l.id]||{},es=l=>st(l).s||'Novo',marcado=l=>!!st(l).m||es(l)!=='Novo',hoje=()=>{const d=new Date;return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const tel=s=>{s=String(s||'').replace(/[^\d]/g,'');return s.length===9?'351'+s:s},ft=s=>tel(s).replace(/^351(\d{3})(\d{3})(\d{3})$/,'$1 $2 $3'),movel=s=>/^3519\d{8}$/.test(tel(s));
 const ops=(id,a,v)=>{$(id).innerHTML=a.map(x=>{x=[].concat(x);return`<option value="${esc(x[0])}">${esc(x[1]??x[0])}</option>`}).join('');if(v!=null)$(id).value=v};
-const aviso=m=>{$('av').textContent=m;clearTimeout(t);t=setTimeout(conta,3500)};
+const aviso=m=>{$('av').textContent=m;clearTimeout(t);t=setTimeout(()=>{t=0;conta()},3500)};
 const todos=()=>N.concat(L);
 function filtra(){const q=$('q').value.trim().toLowerCase(),dq=q.replace(/\s/g,''),z=$('zona').value,o=$('local').value,s=$('sector').value,e=$('est').value,h=hoje();
-return todos().filter(l=>l.id===ab||(!z||l.zona===z)&&(!o||l.local===o)&&(!s||l.sector===s)&&(e==='*'||(e==='hoje'?st(l).d&&st(l).d<=h&&!['Cliente','Sem interesse','Não contactar'].includes(es(l)):es(l)===e))&&(!q||(l.nome+' '+l.morada+' '+l.local).toLowerCase().includes(q)||(/^\+?\d+$/.test(dq)&&l.tel.includes(dq))))}
-function conta(){const n=filtra().length;$('av').textContent=(n===1?'1 negócio':n+' negócios')+(db?'':'. Sem ligação à base de dados: o que marcares não fica guardado.')}
-function nums(){const c={};let v=0;todos().forEach(l=>{c[es(l)]=(c[es(l)]||0)+1;if(es(l)==='Cliente')v+=+st(l).v||0});
+return todos().filter(l=>l.id===ab||marcado(l)===(aba==='mar')&&(!z||l.zona===z)&&(!o||l.local===o)&&(!s||l.sector===s)&&(e==='*'||(e==='hoje'?st(l).d&&st(l).d<=h&&!['Cliente','Sem interesse','Não contactar'].includes(es(l)):es(l)===e))&&(!q||(l.nome+' '+l.morada+' '+l.local).toLowerCase().includes(q)||(/^\+?\d+$/.test(dq)&&l.tel.includes(dq))))}
+function conta(){if(t)return;const n=filtra().length;$('av').textContent=(n===1?'1 negócio':n+' negócios')+(db?'':'. Sem ligação à base de dados: o que marcares não fica guardado.')}
+function nums(){const mk=todos().filter(marcado).length;$('aver').textContent='Por ver ('+(todos().length-mk)+')';$('amar').textContent='Já marquei ('+mk+')';$('aver').setAttribute('aria-pressed',aba==='ver');$('amar').setAttribute('aria-pressed',aba==='mar');const c={};let v=0;todos().forEach(l=>{c[es(l)]=(c[es(l)]||0)+1;if(es(l)==='Cliente')v+=+st(l).v||0});
 $('nums').innerHTML=[['Por contactar',c.Novo],['Contactados',c.Contactado],['Responderam',c.Respondeu],['Propostas',c['Proposta enviada']],['Clientes',c.Cliente],['Vendido',v.toLocaleString('pt-PT')+' €']].map(([a,b])=>`<div><b>${b||0}</b>${a}</div>`).join('')}
 const cab=l=>`<span><b>${esc(l.nome)}</b><small>${esc(l.sector)}, ${esc(l.local)}${st(l).d?' · falar a '+esc(st(l).d.split('-').reverse().join('/')):''}</small></span><span class="e ${es(l)==='Cliente'?'x':''}">${esc(es(l))}</span>`;
 function msg(l,k){const [,site,foto]=S[l.sector]||S.Lojas,n=$('meunome').value.trim(),u=$('meulink').value.trim();
@@ -73,7 +75,7 @@ return`Olá! ${n?'Sou '+n+' e encontrei':'Encontrei'} o vosso negócio, ${l.nome
 function corpo(l){const s=st(l),r=rasc[l.id]||{},k=r.k||(S[l.sector]||S.Lojas)[0],g='https://www.google.com/search?q='+encodeURIComponent(l.nome+' '+l.local),m='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.nome+' '+l.morada+' '+l.local);
 return`<section>${CONF[l.nome]?`<p class="v">${CONF[l.nome]}</p>`:''}<p>${esc(l.morada)}${l.morada?', ':''}${esc(l.local)}<br>Telefone: <a href="tel:+${tel(l.tel)}">${esc(ft(l.tel))}</a>${l.email?'<br>Email: '+esc(l.email):''}${l.visto?'<br>Dados atualizados em '+esc(l.visto.split('-').reverse().join('/')):''}</p>
 <div class="r"><a class="b" target="_blank" rel="noopener" href="${esc(g)}">Ver se tem site</a><a class="b" target="_blank" rel="noopener" href="${esc(m)}">Mapa</a>${/^https:\/\//.test(l.fb)?`<a class="b" target="_blank" rel="noopener" href="${esc(l.fb)}">Facebook</a>`:''}${/^https:\/\//.test(l.ig)?`<a class="b" target="_blank" rel="noopener" href="${esc(l.ig)}">Instagram</a>`:''}</div>
-<div class="f"><label>Estado<select id="ds">${EST.map(e=>`<option${e===es(l)?' selected':''}>${e}</option>`).join('')}</select></label><label>Voltar a falar em<input id="dd" type="date" value="${esc(s.d)}"></label><label>Valor em €<input id="dv" type="number" min="0" inputmode="decimal" value="${esc(s.v)}"></label></div><label>Notas<textarea id="dn" style="min-height:90px">${esc(s.n)}</textarea></label></section>
+<div class="f"><label>Estado<select id="ds">${EST.map(e=>`<option${e===es(l)?' selected':''}>${e}</option>`).join('')}</select></label><label>Voltar a falar em<input id="dd" type="date" value="${esc(s.d)}"></label><label>Valor em €<input id="dv" type="number" min="0" inputmode="decimal" value="${esc(s.v)}"></label></div><label>Notas<textarea id="dn" style="min-height:90px">${esc(s.n)}</textarea></label>${es(l)==='Novo'?'<div class="r"><button id="des">Desmarcar e voltar a "Por ver"</button></div>':''}</section>
 <section>${es(l)==='Não contactar'?'<p><b>Pediu para não ser contactado.</b></p>':`<label>O que vais vender<select id="dk">${Object.entries(SERV).map(([a,b])=>`<option value="${a}"${a===k?' selected':''}>${b}</option>`).join('')}</select></label><label style="margin-top:12px">Mensagem, podes editar<textarea id="dm">${esc(r.m??msg(l,k))}</textarea></label><div class="r"><button id="cp" class="p">Copiar mensagem</button>${movel(l.tel)?'<a class="b" id="wa" target="_blank" rel="noopener">Abrir no WhatsApp</a>':'<span>Número fixo: liga ou passa por lá.</span>'}</div>`}</section>`}
 function wa(l){if($('wa'))$('wa').href='https://wa.me/'+tel(l.tel)+'?text='+encodeURIComponent($('dm').value)}
 function desenha(){const f=filtra();$('lista').innerHTML=f.slice(0,lim).map(l=>`<div class="l${ab===l.id?' o':''}" data-i="${esc(l.id)}"><button class="h" aria-expanded="${ab===l.id}">${cab(l)}</button>${ab===l.id?`<div class="d">${corpo(l)}</div>`:''}</div>`).join('')||'<p>Nenhum negócio com estes filtros.</p>';
@@ -84,12 +86,17 @@ function remenda(id){const l=acha(id),e=linha(id);if(l&&e)e.firstElementChild.in
 const fila={},pend={},tm={};
 function grava(p,d){if(!db){aviso('Não ficou guardado: sem ligação à base de dados.');return Promise.resolve(false)}
 return fila[p]=(fila[p]||Promise.resolve()).then(()=>db.doc(p).set(d)).then(()=>true).catch(()=>{aviso('Não consegui guardar. Tenta outra vez.');return false})}
-function muda(id,c,espera){E[id]={...E[id],...c};pend[id]=1;remenda(id);clearTimeout(tm[id]);tm[id]=setTimeout(async()=>{const ok=await grava('estado/'+id,{...E[id]});delete pend[id];if(ok)aviso('Guardado.')},espera||0)}
+// só grava depois de ler o que já existe, para não apagar notas antigas
+let lido;const leu=new Promise(f=>lido=f);
+function muda(id,c,espera){E[id]={...E[id],...c};pend[id]={...pend[id],...c};remenda(id);clearTimeout(tm[id]);tm[id]=setTimeout(async()=>{await leu;const p=pend[id],ok=await grava('estado/'+id,{...E[id]});if(pend[id]===p)delete pend[id];if(ok)aviso(p?.m&&!p.s?'Marcado. Está em "Já marquei".':'Guardado.')},espera||0)}
+function vai(a){clearTimeout(t);t=0;aba=a;ab=null;lim=40;desenha();foto()}
+$('aver').onclick=()=>vai('ver');$('amar').onclick=()=>vai('mar');
 const filtros=['q','zona','local','sector','est'];
 function locais(){const v=$('local').value,z=$('zona').value;ops('local',[['','Todas'],...[...new Set(todos().filter(l=>!z||l.zona===z).map(l=>l.local))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'pt'))]);$('local').value=v;if($('local').selectedIndex<0)$('local').value=''}
-filtros.forEach(i=>$(i).addEventListener('input',()=>{if(i==='zona')locais();lim=40;ab=null;desenha();foto()}));
+filtros.forEach(i=>$(i).addEventListener('input',()=>{if(i==='zona')locais();if(i==='est'&&!['*','Novo'].includes($('est').value))aba='mar';lim=40;ab=null;clearTimeout(t);t=0;desenha();foto()}));
 $('mais').onclick=()=>{lim+=40;desenha()};
-$('lista').addEventListener('click',async e=>{const h=e.target.closest('.h');if(h){const i=h.parentElement.dataset.i;ab=ab===i?null:i;desenha();linha(i)?.querySelector('.h').focus();foto();return}
+$('lista').addEventListener('click',async e=>{const h=e.target.closest('.h');if(h){const i=h.parentElement.dataset.i;ab=ab===i?null:i;if(ab&&!marcado(acha(i)))muda(i,{m:1});desenha();linha(i)?.querySelector('.h').focus();foto();return}
+if(e.target.id==='des'){const i=ab;ab=null;muda(i,{m:0});desenha();return}
 if(e.target.id==='wa'&&es(acha(ab))==='Novo'){marca(ab)}
 if(e.target.id==='cp'){try{await navigator.clipboard.writeText($('dm').value);aviso('Mensagem copiada.')}catch{$('dm').select();aviso('Seleciona e copia a mensagem.')}}});
 function marca(id){const d=new Date;d.setDate(d.getDate()+3);const x=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);$('ds').value='Contactado';$('dd').value=x;muda(id,{s:'Contactado',d:x})}
@@ -98,18 +105,18 @@ if(i==='ds'){muda(ab,{s:v});if(v==='Não contactar')desenha()}if(i==='dd')muda(a
 if(i==='dk'){rasc[ab]={k:v};$('dm').value=msg(l,v);wa(l)}if(i==='dm'){rasc[ab]={k:$('dk').value,m:v};wa(l)}foto()});
 ['meunome','meulink'].forEach(i=>$(i).addEventListener('input',()=>{const l=acha(ab);if(l&&$('dm')&&rasc[ab]?.m==null){$('dm').value=msg(l,$('dk').value);wa(l)}clearTimeout(tm.eu);tm.eu=setTimeout(()=>grava('config/eu',{nome:$('meunome').value,link:$('meulink').value}),700)}));
 $('nf').onsubmit=async e=>{e.preventDefault();const id='m'+Date.now().toString(36),l={nome:$('nnome').value.trim(),tel:$('ntel').value.trim()?'+'+tel($('ntel').value):'',local:$('nlocal').value.trim(),sector:$('nsector').value,zona:'Adicionados por mim',morada:'',email:'',fb:'',ig:''};
-if(l.nome&&await grava('novos/'+id,l)){if(!acha(id))N.unshift({id,...l});$('nf').reset();filtros.forEach(i=>$(i).value='');locais();$('est').value='*';ab=id;desenha();aviso('Negócio adicionado.')}};
-const hot=window.claude?.hot,foto=()=>hot?.snapshot?.(()=>({f:filtros.map(i=>$(i).value),ab,lim,rasc,n:['nnome','ntel','nlocal','nsector'].map(i=>$(i).value)}));
-async function liga(){const d=await window.claude?.use?.('db');if(!d){conta();return}db=d;
+if(l.nome&&await grava('novos/'+id,l)){if(!acha(id))N.unshift({id,...l});$('nf').reset();filtros.forEach(i=>$(i).value='');locais();$('est').value='*';aba='ver';ab=id;desenha();aviso('Negócio adicionado.')}};
+const hot=window.claude?.hot,foto=()=>hot?.snapshot?.(()=>({aba,f:filtros.map(i=>$(i).value),ab,lim,rasc,n:['nnome','ntel','nlocal','nsector'].map(i=>$(i).value)}));
+async function liga(){const d=await window.claude?.use?.('db');if(!d){lido();conta();return}db=d;
 const er=()=>aviso('Não consegui ler o que tinhas guardado. Recarrega a página.');
-db.collection('estado').onSnapshot(s=>{const X={};s.docs.forEach(x=>X[x.id]=x.data());Object.keys(pend).forEach(i=>X[i]=E[i]);E=X;const a=document.activeElement;
+db.collection('estado').onSnapshot(s=>{const X={};s.docs.forEach(x=>X[x.id]=x.data());Object.keys(pend).forEach(i=>X[i]={...X[i],...pend[i]});E=X;if(!s.metadata?.fromCache)lido();const a=document.activeElement;
 if($('lista').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))document.querySelectorAll('.l').forEach(e=>remenda(e.dataset.i));else desenha()},er);
 db.collection('novos').onSnapshot(s=>{N=s.docs.map(x=>({id:x.id,...x.data()}));locais();if(!$('lista').contains(document.activeElement))desenha()},er);
 db.doc('config/eu').get().then(s=>{const v=s.exists?s.data():{};if(!$('meunome').value)$('meunome').value=v.nome||'';if(!$('meulink').value)$('meulink').value=v.link||'';$('eu').open=!v.nome;if(!rasc[ab])desenha()}).catch(()=>{});conta()}
-async function arranca(d){ops('zona',[['','Todas'],'Margem Sul','Lisboa','Arredores','Adicionados por mim']);ops('sector',[['','Todos'],...SEC]);ops('nsector',SEC);ops('est',[['Novo','Por contactar'],['hoje','Voltar a falar hoje'],...EST.slice(1),['*','Todos']]);
+async function arranca(d){ops('zona',[['','Todas'],'Margem Sul','Lisboa','Arredores','Adicionados por mim']);ops('sector',[['','Todos'],...SEC]);ops('nsector',SEC);ops('est',[['*','Todos'],['Novo','Por contactar'],['hoje','Voltar a falar hoje'],...EST.slice(1)]);
 try{const r=await fetch('leads.json');if(!r.ok)throw 0;L=await r.json()}catch{$('av').textContent='Não consegui carregar a lista. Recarrega a página.';return}
 L.sort((a,b)=>!!CONF[b.nome]-!!CONF[a.nome]);
-if(d?.f){$('zona').value=d.f[1];locais();filtros.forEach((i,n)=>$(i).value=d.f[n]);ab=d.ab;lim=d.lim||40;rasc=d.rasc||{};['nnome','ntel','nlocal','nsector'].forEach((i,n)=>$(i).value=d.n[n])}else{locais();ab=L[0]?.id}
+if(d?.f){aba=d.aba||'ver';$('zona').value=d.f[1];locais();filtros.forEach((i,n)=>$(i).value=d.f[n]);ab=d.ab;lim=d.lim||40;rasc=d.rasc||{};['nnome','ntel','nlocal','nsector'].forEach((i,n)=>$(i).value=d.n[n])}else locais()
 desenha();liga()}
 $('nf').addEventListener('input',foto);
 hot?.ready?hot.ready(arranca):arranca(hot?.data);
