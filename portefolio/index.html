@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sites e conteúdos locais</title>
+<meta name="claude:search" content="Portefólio de sites, carrosséis, vídeos curtos e fotografia para pequenos negócios. Mostra três sites de demonstração que funcionam dentro de um telemóvel, um carrossel para deslizar e um vídeo vertical, todos de negócios inventados. Azul forte, branco e laranja.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1530);--ink:light-dark(#0c1a3a,#eef3ff);--dim:light-dark(#46536f,#b4c1de);--line:light-dark(#ccd6ec,#2b3c66);--or:#ff7a2f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+section,footer{padding:clamp(40px,6vw,80px) max(16px,calc(50vw - 580px))}
+h1,h2{font-weight:700;line-height:1.05;margin:0 0 16px;letter-spacing:-.02em;text-wrap:balance}h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(28px,4vw,42px)}
+h3{font-size:20px;margin:0 0 4px}p{margin:0 0 16px;max-width:58ch}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:clamp(28px,5vw,72px);align-items:center}
+#sites{background:#1648c4;color:#fff}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:8px 14px}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.t{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 12px}.t button{background:#0f379b;color:#fff;font-weight:700}.t [aria-pressed=true]{background:#fff;color:#1648c4}
+.tel{width:min(100%,340px);margin:auto;background:#0b0f1c;border-radius:44px;padding:12px;box-shadow:0 30px 0 -14px #0f379b}
+#mini{height:600px;overflow-y:auto;border-radius:33px;background:var(--b);color:var(--c);font-size:15px;scrollbar-width:none}
+#mini svg{display:block;width:100%}#mini .p{padding:18px}#mini h3{font:400 38px/1 var(--f);margin:0 0 8px}#mini p{margin:0 0 14px}
+#mini ul{list-style:none;padding:0;margin:0 0 14px}#mini li button{display:flex;justify-content:space-between;gap:10px;width:100%;background:none;color:inherit;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--c) 25%,transparent);text-align:start;padding:10px 4px}
+#mini li [aria-pressed=true]{background:var(--a);color:var(--ac)}.hs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.hs button{background:none;color:inherit;border:1px solid currentColor}.hs [aria-pressed=true]{background:var(--c);color:var(--b)}
+#mini .go{width:100%;background:var(--a);color:var(--ac);font-weight:700}#mini output{display:block;padding-top:12px;font-weight:700;min-height:58px}
+#car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;margin-top:24px}
+#car div{flex:0 0 min(78vw,320px);aspect-ratio:4/5;scroll-snap-align:start;border-radius:6px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;background:#efe3cf;color:#22170e;overflow:hidden}
+#car b{font:400 42px/1.05 Anton,Impact,sans-serif}#car svg{width:100%;height:42%}#car span{font-size:17px}#car div:nth-child(even){background:#22170e;color:#efe3cf}#car div:last-child{background:#c8371d;color:#fff}
+.s{display:flex;gap:8px}.s button{background:var(--ink);color:var(--bg);font-weight:700}
+#video{background:var(--or);color:#22110a}video{display:block;width:min(100%,300px);aspect-ratio:9/16;margin:auto;border-radius:20px;background:#14213d}
+.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;margin-top:24px}.q>div{border-top:3px solid var(--or);padding-top:12px}.q p{color:var(--dim)}
+.q svg{display:block;width:100%;aspect-ratio:3/2;margin-bottom:12px;color:var(--ink)}
+#falar{background:#1648c4;color:#fff}footer{font-size:15px;color:var(--dim);padding-block:24px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<section id="sites"><div class="g"><div><h1>Sites, carrosséis, vídeos e fotos para negócios da zona</h1>
+<p>Para negócios de Lisboa e da Margem Sul. Experimenta estes três sites aqui mesmo, no telemóvel desenhado: escolhe um serviço, vê a ementa, calcula uma estadia.</p>
+<div class="t" id="tabs" role="group" aria-label="Escolher site de demonstração"></div><p>São demonstrações, com negócios inventados.</p></div>
+<div class="tel"><div id="mini" tabindex="0" aria-label="Site de demonstração"></div></div></div></section>
+<section id="carrosseis"><h2>Um carrossel feito para guardar</h2><p>Responde a uma dúvida real dos clientes e termina com um pedido claro. Este é para uma barbearia inventada, no formato do Instagram.</p>
+<div id="car" tabindex="0" aria-label="Carrossel de demonstração"></div><div class="s"><button id="ant">Anterior</button><button id="seg">Seguinte</button></div></section>
+<section id="video"><div class="g"><div><h2>Um vídeo de 8 segundos para dar fome</h2><p>O prato aparece logo no início, o texto lê-se sem som e o fim diz como reservar. Serve para Reels, TikTok e Stories.</p><p>Este exemplo é animado. Com o teu negócio, também posso gravar no local.</p></div>
+<video controls playsinline muted loop preload="metadata" poster="capa.jpg" src="video.mp4" aria-label="Vídeo de demonstração: um prato de choco frito a ser servido"></video></div></section>
+<section id="fotos"><h2>As quatro fotos que quase todos os negócios precisam</h2><p>É por aqui que começa uma sessão. As imagens são esquemas do enquadramento, não fotografias.</p><div class="q" id="qf"></div></section>
+<section id="falar"><h2>Queres ver uma ideia para o teu negócio?</h2><p>Responde à mensagem que te enviei e diz-me o que mais precisas. Mostro-te uma ideia antes de decidires, sem compromisso.</p></section>
+<footer>Barbearia do Cais, Tasca da Maré e Casa do Estuário são nomes inventados para esta página. Preços, horários e ementas também são exemplos.</footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const M=[
+{n:'Barbearia do Cais',b:'#efe3cf',c:'#22170e',a:'#c8371d',ac:'#fff',f:'Anton,Impact,sans-serif',t:'Corte marcado, sem esperas.',
+s:'<svg viewBox="0 0 320 190"><path fill="#22170e" d="M0 0h320v190H0z"/><path fill="#c8371d" d="M0 150h320v40H0z"/><rect x="40" y="26" width="30" height="110" rx="6" fill="#fff"/><path d="M40 50l30-18v22L40 72zM40 92l30-18v22l-30 18z" fill="#c8371d"/><path d="M40 71l30-18v10L40 81zM40 113l30-18v10l-30 18z" fill="#1648c4"/><rect x="34" y="18" width="42" height="12" rx="5" fill="#d8b26a"/><rect x="34" y="132" width="42" height="12" rx="5" fill="#d8b26a"/><path d="M170 60q0-22 22-22h36q22 0 22 22v44h-80z" fill="#c8371d"/><rect x="184" y="22" width="52" height="20" rx="8" fill="#d8b26a"/><rect x="156" y="98" width="108" height="24" rx="10" fill="#efe3cf"/><path d="M202 122h16v34h-16zM174 156h72v10h-72z" fill="#d8b26a"/></svg>',
+o:[['Corte',14],['Barba',10],['Corte e barba',21]],h:['10:00','11:30','15:00','17:30'],g:'Marcar',m:(o,h)=>`${o[0]} às ${h}, ${o[1]} €. No site a sério, o pedido seguia para a barbearia.`},
+{n:'Tasca da Maré',b:'#14213d',c:'#fff',a:'#ff7a2f',ac:'#22110a',f:'Anton,Impact,sans-serif',t:'Peixe do dia e petiscos à beira-rio.',
+s:'<svg viewBox="0 0 320 190"><path fill="#ff7a2f" d="M0 0h320v190H0z"/><circle cx="250" cy="52" r="28" fill="#ffe04a"/><path d="M0 120q40-20 80 0t80 0 80 0 80 0v70H0z" fill="#1648c4"/><path d="M60 96h150l-22 34H84z" fill="#fff"/><path d="M124 40v56M128 44l48 46h-48z" fill="#fff" stroke="#fff" stroke-width="4"/><path d="M0 146q40-20 80 0t80 0 80 0 80 0v44H0z" fill="#14213d"/></svg>',
+o:[['Choco frito',13],['Sardinha assada',11],['Arroz de marisco',16]],h:['2 pessoas','4 pessoas','6 pessoas'],g:'Reservar mesa',m:(o,h)=>`Mesa para ${h}, com ${o[0].toLowerCase()} guardado. No site a sério, abria o WhatsApp.`},
+{n:'Casa do Estuário',b:'#f4f8fb',c:'#123a4a',a:'#f2c230',ac:'#123a4a',f:'"Familjen Grotesk",sans-serif',t:'Três quartos com vista para o rio.',
+s:'<svg viewBox="0 0 320 190"><path fill="#9fd3e6" d="M0 0h320v190H0z"/><path d="M0 110q80-50 160-14t160-20v114H0z" fill="#4f9d7a"/><path d="M0 146h320v44H0z" fill="#2c7f9e"/><path d="M92 82h130v74H92z" fill="#fff"/><path d="M80 84l77-46 77 46z" fill="#d9602f"/><path d="M146 116h24v40h-24z" fill="#1648c4"/><path d="M106 100h26v24h-26zM184 100h26v24h-26z" fill="#9fd3e6" stroke="#1648c4" stroke-width="4"/><path d="M92 148h130v8H92z" fill="#1648c4"/></svg>',
+o:[['Quarto Garça',62],['Quarto Flamingo',74],['Quarto Golfinho',88]],h:['1 noite','2 noites','3 noites'],g:'Pedir reserva',m:(o,h)=>`${o[0]}, ${h}: ${o[1]*parseInt(h)} €. No site a sério, o pedido ia direto para a casa.`}];
+let k=0,i=0,j=0;
+function mini(){const m=M[k],e=$('mini');for(const x of['b','c','a','f'])e.style.setProperty('--'+x,m[x]);e.style.setProperty('--ac',m.ac);
+e.innerHTML=m.s+`<div class="p"><h3>${m.n}</h3><p>${m.t}</p><ul>${m.o.map((o,n)=>`<li><button data-o="${n}" aria-pressed="${n===i}"><span>${o[0]}</span><b>${o[1]} €</b></button></li>`).join('')}</ul><div class="hs">${m.h.map((h,n)=>`<button data-h="${n}" aria-pressed="${n===j}">${h}</button>`).join('')}</div><button class="go">${m.g}</button><output></output></div>`}
+$('tabs').innerHTML=M.map((m,n)=>`<button data-n="${n}" aria-pressed="${!n}">${m.n}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;k=+b.dataset.n;i=j=0;[...$('tabs').children].forEach((x,n)=>x.setAttribute('aria-pressed',n===k));mini();$('mini').scrollTop=0};
+$('mini').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.className==='go'){const m=M[k],o=$('mini').querySelector('output');o.textContent=m.m(m.o[i],m.h[j]);o.scrollIntoView({block:'nearest'});return}
+const a=b.dataset.o!=null?'o':'h';if(a==='o')i=+b.dataset.o;else j=+b.dataset.h;$('mini').querySelectorAll(`[data-${a}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));$('mini').querySelector('output').textContent=''};
+const cara=(r,b)=>`<svg viewBox="0 0 200 150" aria-hidden="true"><g stroke="currentColor" stroke-width="6" fill="none" stroke-linejoin="round">${r}</g><path d="${b}" fill="#c8371d"/></svg>`;
+$('car').innerHTML=[['Que corte combina com a tua cara?','Desliza e descobre',cara('<circle cx="60" cy="38" r="20"/><circle cx="60" cy="112" r="20"/><path d="M78 48l100 60M78 102l100-60"/>','M0 0')],
+['Cara redonda','Volume em cima e lados curtos. Alonga o rosto.',cara('<circle cx="100" cy="86" r="52"/>','M52 66q4-58 48-58t48 58q-48-26-96 0z')],
+['Cara quadrada','Laterais em degradê. Mostra o maxilar.',cara('<path d="M54 40h92v66q0 32-26 32H80q-26 0-26-32z"/>','M52 56V34q0-14 14-14h68q14 0 14 14v22q-48-20-96 0z')],
+['Cara comprida','Franja e pouca altura. Equilibra as proporções.',cara('<ellipse cx="100" cy="82" rx="38" ry="62"/>','M60 66q0-46 40-46t40 46q-20 12-40 2t-40-2z')],
+['Ainda na dúvida?','Guarda este post e mostra-o na próxima marcação. Barbearia do Cais.',cara('<path d="M62 14h76v122l-38-30-38 30z"/>','M0 0')]].map(x=>`<div><b>${x[0]}</b>${x[2]}<span>${x[1]}</span></div>`).join('');
+const vai=d=>{const c=$('car');c.scrollBy({left:d*(c.firstElementChild.offsetWidth+14),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('ant').onclick=()=>vai(-1);$('seg').onclick=()=>vai(1);$('car').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();vai(d)}};
+const Q='<path d="M8 28V8h20M272 8h20v20M292 172v20h-20M28 192H8v-20" fill="none" stroke="#ff7a2f" stroke-width="5"/>';
+$('qf').innerHTML=[['A fachada','Para quem te procura no mapa reconhecer a porta.','<path d="M70 70h160v100H70z" fill="#1648c4"/><path d="M60 52h180l12 30H48z" fill="#ff7a2f"/><path d="M90 100h50v44H90zM164 100h40v70h-40z" fill="#fff"/>'],
+['O produto','De perto, com luz de janela e fundo limpo.','<circle cx="150" cy="106" r="62" fill="#1648c4"/><circle cx="150" cy="106" r="44" fill="#fff"/><path d="M122 110q28-40 56 0-28 34-56 0z" fill="#ff7a2f"/>'],
+['As mãos a trabalhar','Mostra o cuidado com que fazes as coisas.','<path d="M30 150q50-50 96-34l30 12q8 12-8 14l-30-4-40 32z" fill="#1648c4"/><path d="M270 60q-50 0-84 34l-20 26q0 14 14 8l26-18 64-4z" fill="#1648c4"/><path d="M150 62l20 60-14 8-18-62z" fill="#ff7a2f"/>'],
+['As pessoas','A equipa no espaço, com um ar natural.','<circle cx="104" cy="74" r="24" fill="#ff7a2f"/><circle cx="196" cy="74" r="24" fill="#ff7a2f"/><path d="M62 172q0-66 42-66t42 66zM154 172q0-66 42-66t42 66z" fill="#1648c4"/>']].map(x=>`<div><svg viewBox="0 0 300 200" role="img" aria-label="Esquema: ${x[0].toLowerCase()}"><path fill="currentColor" opacity=".1" d="M0 0h300v200H0z"/>${x[2]}${Q}</svg><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
+mini();
+}
+</script></body></html>
