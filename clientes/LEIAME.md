@@ -8,6 +8,7 @@ python3 extrair.py dados/lx.parquet                       # Grande Lisboa, Marge
 python3 selecionar.py dados/lx.parquet dados/leads.json dados/leads.csv 1200
 ```
 
+- `fila.py dados/leads.json dados/fila.json` cria a fila da tarefa diária das 9h, que escreve em `preparados/<id>` na base da página.
 - Outra zona: `python3 extrair.py dados/porto.parquet -8.75 41.05 -8.50 41.25` (oeste sul este norte). As zonas e localidades de `selecionar.py` são as de Lisboa.
 - `painel.html` é a página de trabalho. Publica-se com `dados/leads.json` ao lado e precisa da capacidade `db`.
 - `dados/` tem contactos e fica fora do git, porque o repositório é público. O CSV abre no Excel.
