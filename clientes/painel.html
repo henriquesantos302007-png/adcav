@@ -30,7 +30,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:0 14px;margin-bot
 .d{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;padding:4px 8px 20px}.d p{margin:0 0 10px;overflow-wrap:anywhere}
 .v{color:var(--g);font-weight:600}a{color:var(--g)}#av{font-weight:600;min-height:1.5em}footer{color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
 </style></head><body>
-<header><h1>Caça-clientes</h1><p>Negócios reais com telefone e sem site registado. Quando clicas num, ele fica marcado e passa para "Já marquei".</p><div id="nums"></div></header>
+<header><h1>Caça-clientes</h1><p>Negócios pequenos e reais, com telemóvel e sem site registado. Quando clicas num, ele fica marcado e passa para "Já marquei".</p><div id="nums"></div></header>
 <main>
 <details id="eu"><summary>Os teus dados para as mensagens</summary><div class="f"><label>O teu nome<input id="meunome" autocomplete="name"></label><label>Link do teu portefólio ou Instagram<input id="meulink"></label></div></details>
 <details id="add"><summary>Adicionar um negócio que encontraste</summary><form id="nf"><div class="f"><label>Nome<input id="nnome" required></label><label>Telefone<input id="ntel" inputmode="tel"></label><label>Localidade<input id="nlocal"></label><label>Sector<select id="nsector"></select></label></div><button class="p">Adicionar</button></form></details>
@@ -38,7 +38,7 @@ details{border:1px solid var(--line);border-radius:8px;padding:0 14px;margin-bot
 <div id="abas" role="group" aria-label="Lista a mostrar"><button id="apre" aria-pressed="false">Prontos para enviar</button><button id="aver" aria-pressed="true">Por ver</button><button id="amar" aria-pressed="false">Já marquei</button></div>
 <p id="av" role="status">A carregar a lista…</p><div id="lista"></div><div class="r"><button id="mais" hidden>Mostrar mais 40</button></div>
 </main>
-<footer>Fonte: Overture Maps, edição de 16/12/2026 (dados do Facebook e da Foursquare). "Sem site registado" quer dizer que a fonte não tem site: confirma sempre antes de contactar. Contacta um a um, sem envios em massa, e marca "Não contactar" a quem o pedir.</footer>
+<footer>Fonte: Overture Maps, edição de 16/12/2026 (dados do Facebook e da Foursquare). "Sem site registado" quer dizer que a fonte não tem site: confirma sempre antes de contactar. O tamanho é deduzido pelo tipo de negócio, nome, telefone e email, por isso pode escapar algum maior. Contacta um a um, sem envios em massa, e marca "Não contactar" a quem o pedir.</footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -50,7 +50,7 @@ const S={
 'Obras e casa':['site','com os trabalhos feitos e um pedido de orçamento','trabalhos antes e depois'],
 'Oficinas e stands':['site','com os serviços, a morada e um pedido de marcação','o trabalho na oficina'],
 'Saúde':['site','com os tratamentos, a equipa e um pedido de consulta','o espaço e a equipa'],
-'Ginásios':['videos','com as aulas, os horários e um pedido de aula experimental','os treinos e o ambiente'],
+'Estúdios e treino':['videos','com as aulas, os horários e um pedido de aula experimental','os treinos e o ambiente'],
 'Eventos e festas':['fotos','com o espaço, os pacotes e um pedido de orçamento','o espaço e as festas'],
 'Alojamento':['site','com os quartos e um contacto direto para reservas','os quartos e a zona'],
 'Animais':['carrossel','com os serviços, os preços e um botão de marcação','os animais que passam por aí'],
