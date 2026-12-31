@@ -1,5 +1,7 @@
 # Temas do Reino Narrado
 
+Pedido do dono em 31/12/2026: vídeo em 2D e sem dragões.
+
 Ler antes de sugerir um tema. Atualizar a cada vídeo. Os títulos são os sugeridos ao dono; ele pode ter mudado alguns ao postar.
 
 | Tema | Título | Estado |
@@ -24,6 +26,8 @@ Ler antes de sugerir um tema. Atualizar a cada vídeo. Os títulos são os suger
 | A Torre, parte 1 (ficção, 5 partes) | O bilhete na cesta tinha a letra dele | pronto, por postar (03/01) |
 | O Banguela do livro (Como Treinar o Seu Dragão) | O segredo do Banguela que o filme não contou (no canal começa por "O SEGREDO SOMBRIO DO BAN...") | postado (há 1 dia em 31/12: 2,9 mil visualizações, 55 gostos) |
 | Flautista de Hamelin (série do Pavio, nº 1) | O Flautista de Hamelin nunca levou rato nenhum | pronto, por postar (06/01), voz Ana Dias |
+| Pica-Pau, a voz de Grace Stafford (2D) | A voz do Pica-Pau mandou uma fita sem nome. Ele não reconheceu | texto pronto, à espera da voz (31/12) |
+| Caverna do Dragão, o final Requiem | por definir | parado: o dono não quer dragões; voz do Will já gerada (22 s) |
 | Máscaras de Chumbo | por definir | não fazer: já tem vídeo na Kenia e Lumi |
 | O rei que nunca fala | por definir | parado |
 
