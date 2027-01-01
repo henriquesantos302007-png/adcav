@@ -46,3 +46,5 @@ Série **"A Torre"** (5 partes, ficção): textos em `reino-narrado/series/a-tor
 Série **"A Chama Não Mente"** com o Pavio, personagem fixa (5 episódios): `reino-narrado/series/pavio.md`, aprovada em 30/12/2026. Temas reservados: Tutancâmon, Drácula/Vlad, Curupira, Titanic.
 
 Vídeo longo **"O Oitavo Pedestal"** (4:11, 16:9, 2D), feito em 01/01/2027, ainda não postado: quadrinho original, com heróis próprios (Farol, Maré, Bigorna, Pipa, Compasso, Raiz, Eco, Véspera), Iara e o Rei de Vidro. Ficção. O dono tinha pedido Guerras Secretas: não se usam personagens nem enredos da Marvel, faz-se história própria.
+
+Short de **"O Oitavo Pedestal"** (1:00, 9:16), feito em 01/01/2027, ainda não postado: termina em "ninguém abriu a porta" e não revela de quem é a terceira xícara, para levar ao vídeo longo.
