@@ -1,6 +1,6 @@
 // SITE: lê os dados e desenha o que aparece no ecrã.
 import {
-  CATEGORIAS, FAIXAS, ORDENS, SELOS, comPrecoPermitido, dominiosAutorizados, emailValido, filtrar, paisesDe, podeAparecer, precisaRever, problemas,
+  CATEGORIAS, FAIXAS, ORDENS, SELOS, comPrecoPermitido, dominiosAutorizados, emailValido, filtrar, paisesDe, podeAparecer, precisaRever, problemas, resumoDe,
   selosDe, sugerir, temSelo, traduzido,
 } from "/js/nucleo.js";
 import { alternar, apagar, guardados } from "/js/guardados.js";
@@ -184,9 +184,11 @@ function cartao(p) {
         foto(p.imagem, "", { loading: "lazy" }), selos(p, 1)),
       botaoGuardar(p, nome)),
     el("div", { class: "cartao-texto" },
-      el("p", { class: "cartao-marca" }, p.marca ?? p.vendedor),
+      el("p", { class: "cartao-marca" }, t.categorias[p.categoria]),
       el("h3", {}, el("a", { href: enderecoProduto(p) }, nome)),
+      el("p", { class: "cartao-resumo" }, resumoDe(p, idioma)),
       preco(p),
+      el("p", { class: "cartao-marca" }, p.marca ?? p.vendedor),
       paises(p),
       el("p", { class: "cartao-data" }, verificado(p)),
       botaoOferta(p, nome),

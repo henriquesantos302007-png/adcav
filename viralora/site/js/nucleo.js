@@ -1,7 +1,7 @@
 // NÚCLEO: as regras do catálogo. Não mexe no ecrã, só decide.
 // É usado pelo site, pelo painel privado e pelos testes.
 
-export const CATEGORIAS = ["tecnologia", "casa", "lifestyle", "fitness"];
+export const CATEGORIAS = ["tecnologia", "casa", "lifestyle", "fitness", "beleza"];
 export const ESTADOS = ["pendente", "aprovado", "rejeitado", "expirado"];
 export const MOEDAS = ["EUR", "GBP", "CHF", "PLN", "SEK", "DKK", "NOK", "CZK", "HUF", "RON"];
 export const DIAS_ATE_REVER = 30;
@@ -29,6 +29,13 @@ export const criarId = (nome) =>
 
 // Escolhe o texto no idioma pedido; se faltar, usa o português.
 export const traduzido = (campo, idioma = "pt") => campo?.[idioma] || campo?.pt || "";
+
+// Descrição curta do cartão. Se não houver uma escrita, usa a primeira frase da descrição.
+export function resumoDe(p, idioma = "pt") {
+  if (p.resumo?.[idioma]) return p.resumo[idioma];
+  const frase = traduzido(p.descricao, idioma).split(/(?<=[.!?])\s|\n/)[0];
+  return frase.length <= 90 ? frase : frase.slice(0, 88).replace(/\s+\S*$/, "") + "…";
+}
 
 // Europa: só estes códigos são aceites como mercado. "EU" é a União Europeia.
 export const MERCADOS = ("EU AD AL AT BA BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK " +
@@ -98,7 +105,7 @@ export function problemaDoLink(link, dominios = []) {
 // Campos permitidos. Qualquer outro é recusado, para nada entrar sem ser notado.
 const CAMPOS = ("id nome descricao categoria imagem imagemAutorizada imagemOrigem preco moeda mercados vendedor " +
   "linkAfiliado estadoLink ultimaVerificacao destaque exemplo " +
-  "marca modelo imagemAlt galeria adicionadoEm popular recomendado selosExemplo").split(" ");
+  "resumo marca modelo imagemAlt galeria adicionadoEm popular recomendado selosExemplo").split(" ");
 
 // Caracteres invisíveis podem inverter ou esconder texto. São recusados (mudar de linha é permitido).
 const INVISIVEIS = /[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/;
@@ -153,7 +160,8 @@ export function problemas(p, agora = new Date(), dominios = []) {
   if (!texto(p.descricao?.pt)) e.push("Falta a descrição.");
   if (p.nome && !traducoesLimpas(p.nome, 90) && texto(p.nome.pt)) e.push("O nome é demasiado comprido (máximo 90) ou tem caracteres invisíveis.");
   if (p.descricao && !traducoesLimpas(p.descricao, 2000) && texto(p.descricao.pt)) e.push("A descrição é demasiado comprida (máximo 2000) ou tem caracteres invisíveis.");
-  if (!CATEGORIAS.includes(p.categoria)) e.push("Escolhe uma das quatro categorias.");
+  if (p.resumo !== undefined && !(traducoesLimpas(p.resumo, 90) && p.resumo.pt)) e.push("A descrição curta é inválida (máximo 90 letras).");
+  if (!CATEGORIAS.includes(p.categoria)) e.push("Escolhe uma categoria.");
   // SVG pode trazer código lá dentro: só os exemplos, feitos por nós, o podem usar.
   const pasta = p.exemplo ? /^\/imagens\/exemplos\/[a-z0-9-]+\.(svg|webp)$/ : /^\/imagens\/produtos\/[a-z0-9_-]+\.(jpe?g|png|webp|avif)$/i;
   if (typeof p.imagem !== "string" || !pasta.test(p.imagem))
@@ -212,7 +220,7 @@ export function filtrar(produtos, { q = "", categoria = "", faixa = "", pais = "
     // Não convertemos moedas: as faixas são em euros e só comparam euros.
     if (f && !(p.preco !== null && p.moeda === "EUR" && p.preco >= f.min && p.preco < f.max)) return false;
     const tudo = normalizar([
-      traduzido(p.nome, idioma), traduzido(p.descricao, idioma), p.vendedor, p.marca ?? "", nomes[p.categoria] ?? p.categoria,
+      traduzido(p.nome, idioma), traduzido(p.resumo, idioma), traduzido(p.descricao, idioma), p.vendedor, p.marca ?? "", nomes[p.categoria] ?? p.categoria,
     ].join(" "));
     return palavras.every((w) => tudo.includes(w));
   });

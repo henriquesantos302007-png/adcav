@@ -97,7 +97,8 @@ h1 + .entrada { margin-top: 14px; }
 .cartao-texto { flex: 1; display: flex; flex-direction: column; padding: 13px 2px 0; }
 .cartao-texto > .botao { width: 100%; margin-top: auto; min-height: 46px; }
 .cartao-marca { color: var(--cinza); font-size: .84rem; line-height: 1.3; overflow-wrap: anywhere; }
-.cartao h3 { margin: 3px 0 7px; }
+.cartao h3 { margin: 3px 0 4px; }
+.cartao-resumo { margin-bottom: 9px; color: var(--cinza); font-size: .9rem; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 h3 a { text-decoration: none; }
 .preco { font-size: 1.1875rem; line-height: 1.15; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .preco small { display: inline-block; margin-left: .15em; font-size: .78rem; font-weight: 400; letter-spacing: 0; word-spacing: 0; color: var(--cinza); }
@@ -158,6 +159,7 @@ h3 a { text-decoration: none; }
 .categorias { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px; }
 .categorias a { display: block; text-decoration: none; }
 .categorias img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--foto); transition: border-radius .45s var(--suave); }
+.categorias li:last-child:nth-child(odd) { grid-column: 1 / -1; } .categorias li:last-child:nth-child(odd) img { aspect-ratio: 2 / 1; }
 .categorias span { display: block; padding: 11px 2px 0; font-size: 1.1875rem; font-weight: 600; letter-spacing: -.03em; }
 .manifesto { position: relative; overflow: hidden; border-radius: 28px; background: var(--azul); color: var(--branco); }
 .manifesto-texto { padding: 34px 24px 0; }
@@ -293,7 +295,7 @@ main > .seccao:first-child { padding-top: 26px; }
   .pesquisa { width: min(100%, 520px); }
   .abertura-foto { position: absolute; inset: 0 0 0 auto; width: 52%; height: auto; margin: 0; }
   .abertura-foto img { width: 112%; max-width: 860px; margin: 40px auto 0; }
-  .categorias { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .categorias { grid-template-columns: repeat(5, 1fr); gap: 20px; } .categorias li:last-child:nth-child(odd) { grid-column: auto; } .categorias li:last-child:nth-child(odd) img { aspect-ratio: 4 / 5; }
   .categorias span { padding-top: 15px; font-size: 1.375rem; }
   .prateleira { column-gap: 20px; row-gap: 52px; }
   .prateleira:not(.prateleira-corrida) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
