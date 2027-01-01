@@ -13,6 +13,7 @@ Como escrever:
 - Idade, sexo e sotaque não vão em `estilo`: são da voz.
 
 Regras:
+- O plano grátis faz cerca de 10 gerações por dia em cada modelo. Juntar a narração inteira numa só fala. Acabou a cota do modelo principal, o script passa sozinho para o `flash-lite`.
 - A chave fica em Network secrets do ambiente `adcav` (host `generativelanguage.googleapis.com`, header `x-goog-api-key`, sem prefixo). O proxy junta a chave sozinho. Erro 403 = chave não salva: pedir ao dono que a salve no claude.ai pelo navegador. Nunca pedir a chave no chat nem gravá-la em arquivo.
 - As vozes criadas ficam no projeto do Google da chave e apagam-se após 1 ano sem uso. Uma chave de outro projeto não as vê.
 - Não clonar a voz de pessoa real, nem a de um locutor da ElevenLabs.

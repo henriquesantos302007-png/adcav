@@ -1,0 +1,12 @@
+{
+  "voz": "pt-br-storyteller-2",
+  "estilo": "playful, mischievous storyteller",
+  "cenas": [
+    {"id": "tranca", "manchete": ["DESPERTADOR NA", "GELADEIRA?!"], "fala": "O Tonho trancou o despertador na geladeira.", "sons": [["pop", "despertador"]]},
+    {"id": "dorme", "manchete": ["PLANO", "PERFEITO"], "fala": "Agora ninguém acorda ele.", "sons": [["plim", "ninguém"]]},
+    {"id": "treme", "manchete": ["TÁ TOCANDO", "LÁ DENTRO!"], "fala": "Só que o despertador toca lá dentro, e a geladeira inteira começa a tremer.", "sons": [["alarme", "toca"], ["alarme", "começa"]]},
+    {"id": "corre", "manchete": ["FOGE,", "FAROFA!"], "fala": "O caramelo sai correndo.", "sons": [["boing", "correndo"]]},
+    {"id": "quem", "manchete": ["ADIVINHA", "QUEM ACORDOU"], "fala": "E adivinha quem acordou primeiro?"},
+    {"id": "bronca", "legenda": false, "fala": "<long pause> QUEM mandou, <short pause> Tonho?", "sons": [["pancada", "Quem"]]}
+  ]
+}

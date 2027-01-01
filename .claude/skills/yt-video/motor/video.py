@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Monta o Short 2D. Uso: video.py voz|tempo|provas|capa|render|revisar <pasta>
+
+A pasta tem roteiro.json e cenas.js (formato em ../formato.md). Ordem: voz, tempo, provas, capa, render, revisar.
+"""
+import difflib, hashlib, json, os, re, shutil, subprocess, sys, unicodedata, wave
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+NODE_ENV = dict(os.environ)
+SR = 48000
+
+
+def sh(*a, **k):
+    return subprocess.run([str(x) for x in a], check=True, **k)
+
+
+def limpo(s):
+    s = unicodedata.normalize("NFD", s.lower())
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def palavras(fala):
+    """Palavras que aparecem na legenda: sem <short pause> e afins."""
+    return [p for p in re.sub(r"<[^>]*>", " ", fala).split() if limpo(p)]
+
+
+def voz(d, r):
+    """Roteiro inteiro em UMA chamada: o plano grátis do Google só faz 10 por dia."""
+    texto = " <short pause> ".join(c["fala"] for c in r["cenas"])
+    marca = hashlib.sha1(json.dumps([texto, r["voz"], r.get("estilo")]).encode()).hexdigest()
+    if (d / "voz.wav").exists() and (d / ".voz").exists() and (d / ".voz").read_text() == marca:
+        return print("voz.wav já corresponde ao roteiro: nada foi gasto")
+    sys.path.insert(0, str(AQUI.parents[2] / "voz-google"))
+    import gerar
+    p, dados = gerar.falar({"voz": r["voz"], "texto": texto, "estilo": r.get("estilo", "")})
+    with wave.open(str(d / "voz.wav"), "wb") as w:
+        w.setparams(p); w.writeframes(dados)
+    (d / ".voz").write_text(marca)
+    print(f"voz.wav: {len(dados) / p.framerate / p.sampwidth / p.nchannels:.1f} s")
+
+
+def pcm(arq, sr):
+    import numpy as np
+    b = sh("ffmpeg", "-v", "error", "-i", arq, "-f", "f32le", "-ac", "1", "-ar", sr, "-", capture_output=True).stdout
+    return np.frombuffer(b, np.float32)
+
+
+def blocos(ps, maximo=24):
+    """Legendas de até 24 letras, sem deixar palavra sozinha no fim da frase."""
+    def parte(f, lim):
+        out = [[f[0]]]
+        for p in f[1:]:
+            if len(" ".join(x["w"] for x in out[-1] + [p])) > lim:
+                out.append([])
+            out[-1].append(p)
+        return out
+    frases = [[]]
+    for p in ps:
+        frases[-1].append(p)
+        if re.search(r"[.!?:]$", p["w"]):
+            frases.append([])
+    out = []
+    for f in filter(None, frases):
+        n = len(parte(f, maximo))
+        out += next(x for x in (parte(f, k) for k in range(1, maximo + 1)) if len(x) <= n)
+    return out
+
+
+def tempo(d, r):
+    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # o outro modo de baixar trava neste ambiente
+    from faster_whisper import WhisperModel
+    a = pcm(d / "voz.wav", 16000)
+    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, language="pt", word_timestamps=True)
+    ouv = [w for s in segs for w in s.words if limpo(w.word)]
+    rot = [(i, p) for i, c in enumerate(r["cenas"]) for p in palavras(c["fala"])]
+    A, B = [limpo(p) for _, p in rot], [limpo(w.word) for w in ouv]
+    sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
+    ini, fim = [None] * len(A), [None] * len(A)
+    for op, a0, a1, b0, b1 in sm.get_opcodes():
+        if op != "equal":
+            print("DIFERENTE  roteiro:", " ".join(p for _, p in rot[a0:a1]) or "-", "| ouvido:", " ".join(w.word.strip() for w in ouv[b0:b1]) or "-")
+        if b1 > b0 and a1 > a0:  # reparte o trecho ouvido pelas palavras do roteiro
+            t0, t1, n = ouv[b0].start, ouv[b1 - 1].end, a1 - a0
+            for j in range(n):
+                if op == "equal":
+                    ini[a0 + j], fim[a0 + j] = ouv[b0 + j].start, ouv[b0 + j].end
+                else:
+                    ini[a0 + j], fim[a0 + j] = t0 + (t1 - t0) * j / n, t0 + (t1 - t0) * (j + 1) / n
+    ult = 0.0
+    for j in range(len(A)):  # palavra que não foi ouvida: logo depois da anterior
+        if ini[j] is None:
+            ini[j], fim[j] = ult, ult + .15
+        ini[j] = float(max(ini[j], ult if j else 0)); fim[j] = float(max(fim[j], ini[j] + .05)); ult = ini[j]
+    dur = len(a) / 16000 + r.get("sobra", .8)
+    cenas, leg = [], []
+    for i, c in enumerate(r["cenas"]):
+        ps = [{"w": rot[j][1], "ini": round(ini[j], 3), "fim": round(fim[j], 3)} for j in range(len(rot)) if rot[j][0] == i]
+        cenas.append({"id": c["id"], "manchete": c.get("manchete"), "legenda": c.get("legenda", True), "palavras": ps,
+                      "ini": 0 if i == 0 else round(max(0, ps[0]["ini"] - .1), 3)})
+        leg += blocos(ps)
+    for i, c in enumerate(cenas):
+        c["fim"] = cenas[i + 1]["ini"] if i + 1 < len(cenas) else dur
+    json.dump({"duracao": dur, "cenas": cenas, "legendas": [{"ini": b[0]["ini"], "fim": b[-1]["fim"], "palavras": b} for b in leg]},
+              open(d / "tempo.json", "w"), ensure_ascii=False, indent=1)
+    print(f"{dur:.1f} s, {len(A)} palavras, {100 * sm.ratio():.0f}% iguais ao roteiro")
+    for c in cenas:
+        print(f"  {c['ini']:5.1f}-{c['fim']:5.1f}  {c['id']}")
+
+
+def efeito(nome):
+    import numpy as np
+    rng = np.random.default_rng(7)
+    T = lambda s: np.arange(int(s * SR)) / SR
+    if nome == "pop":
+        t = T(.12); return .5 * np.sin(2 * np.pi * (420 * t + 2600 * t * t)) * np.exp(-t * 28)
+    if nome == "whoosh":
+        t = T(.32); n = np.cumsum(rng.normal(size=t.size)); n -= np.convolve(n, np.ones(400) / 400, "same")
+        return .22 * n / abs(n).max() * np.sin(np.pi * t / .32) ** 2
+    if nome == "boing":
+        t = T(.55); return .35 * np.sin(2 * np.pi * (170 * t + 9 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 4))) * np.exp(-t * 6)
+    if nome == "pancada":
+        t = T(.35); return (.9 * np.sin(2 * np.pi * (60 * t + 7 * (1 - np.exp(-t * 30)))) + .25 * rng.normal(size=t.size) * np.exp(-t * 60)) * np.exp(-t * 12)
+    if nome == "alarme":
+        t = T(.9); return .22 * np.sign(np.sin(2 * np.pi * 1900 * t)) * (np.sin(2 * np.pi * 14 * t) > 0) * (t % .45 < .3)
+    if nome == "plim":
+        t = T(.7); return .25 * (np.sin(2 * np.pi * 1318 * t) + .6 * np.sin(2 * np.pi * 1976 * t)) * np.exp(-t * 7)
+    sys.exit(f"Som desconhecido: {nome} (há pop, whoosh, boing, pancada, alarme, plim)")
+
+
+def trilha(dur):
+    """Base leve de cordas dedilhadas, feita aqui: sem direitos autorais."""
+    import numpy as np
+    x = np.zeros(int((dur + 2) * SR)); passo = 60 / 112 / 2
+    notas = [[48, 55, 60, 64, 67, 64, 60, 55], [45, 52, 57, 60, 64, 60, 57, 52], [41, 48, 53, 57, 60, 57, 53, 48], [43, 50, 55, 59, 62, 59, 55, 50]]
+    for i in range(int(dur / passo)):
+        m = notas[i // 8 % 4][i % 8]; t = np.arange(int(.5 * SR)) / SR; f = 440 * 2 ** ((m + 12 - 69) / 12)
+        s = sum(np.sin(2 * np.pi * f * h * t) / h ** 1.6 * np.exp(-t * (6 + 3 * h)) for h in (1, 2, 3, 4)); p = int(i * passo * SR)
+        x[p:p + t.size] += s * (.9 if i % 4 == 0 else .6)
+    return x / abs(x).max()
+
+
+def audio(d, r, tp):
+    import numpy as np
+    n = int(tp["duracao"] * SR); v = pcm(d / "voz.wav", SR); v = v / max(abs(v).max(), 1e-6) * .8
+    x = np.zeros(n); x[:min(n, v.size)] += v[:n]
+    x += trilha(tp["duracao"])[:n] * r.get("volume_trilha", .07)
+    def toca(nome, s):
+        e = efeito(nome); p = max(0, int(s * SR)); e = e[:max(0, n - p)]; x[p:p + e.size] += e * .6
+    for c, rc in zip(tp["cenas"], r["cenas"]):
+        if c["ini"]:
+            toca("whoosh", c["ini"] - .12)
+        for nome, pal in rc.get("sons", []):
+            a = next((p for p in c["palavras"] if limpo(p["w"]) == limpo(pal)), None)
+            if not a:
+                sys.exit(f"cena {c['id']}: som '{nome}' pede a palavra '{pal}', que não está na fala")
+            toca(nome, a["ini"])
+    x = (np.clip(x, -1, 1) * 32767).astype("<i2")
+    with wave.open(str(d / ".mix.wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(x.tobytes())
+
+
+def node(d, modo):
+    sh("node", AQUI / "render.js", d, modo)
+
+
+def provas(d, r):
+    node(d, "provas")
+    n = len(list((d / ".provas").glob("*.jpg")))
+    sh("ffmpeg", "-v", "error", "-y", "-i", d / ".provas/%05d.jpg", "-vf", f"scale=360:-1,tile=6x{-(-n // 6)}", "-frames:v", "1", d / "provas.jpg")
+    shutil.rmtree(d / ".provas"); print(d / "provas.jpg")
+
+
+def render(d, r):
+    tp = json.load(open(d / "tempo.json")); audio(d, r, tp); node(d, "video")
+    sh("ffmpeg", "-v", "error", "-y", "-framerate", "30", "-i", d / ".quadros/%05d.jpg", "-i", d / ".mix.wav",
+       "-af", "loudnorm=I=-14:TP=-1.5:LRA=7", "-ar", "48000", "-c:v", "libx264", "-preset", "fast", "-crf", "18",
+       "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", d / "video.mp4")
+    shutil.rmtree(d / ".quadros"); print(d / "video.mp4")
+
+
+def revisar(d, r):
+    v = d / "video.mp4"; ok = True
+    j = json.loads(sh("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", v, capture_output=True).stdout)
+    s = next(x for x in j["streams"] if x["codec_type"] == "video"); dur = float(j["format"]["duration"])
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(v), "-af", "ebur128=peak=true", "-vf", "blackdetect=d=0.1,freezedetect=n=-60dB:d=1.5", "-f", "null", "-"], capture_output=True, text=True).stderr
+    lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1])
+    for nome, passou, valor in [("1080x1920", (s["width"], s["height"]) == (1080, 1920), f"{s['width']}x{s['height']}"),
+                                ("tem áudio", any(x["codec_type"] == "audio" for x in j["streams"]), ""),
+                                ("até 60 s", dur <= 60, f"{dur:.1f} s"), ("volume perto de -14", -16 <= lufs <= -12, f"{lufs} LUFS"),
+                                ("sem tela preta", "black_start" not in e, ""), ("sem imagem parada", "freeze_start" not in e, "")]:
+        ok &= passou; print("OK   " if passou else "FALHA", nome, valor)
+    n = max(1, round(dur / 18 * 10) / 10)
+    sh("ffmpeg", "-v", "error", "-y", "-i", v, "-vf", f"fps=1/{n},scale=300:-1,tile=6x3", "-frames:v", "1", d / "revisao.jpg")
+    print(d / "revisao.jpg"); sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    F = {"voz": voz, "tempo": tempo, "provas": provas, "render": render, "revisar": revisar, "capa": lambda d, r: node(d, "capa")}
+    if len(sys.argv) != 3 or sys.argv[1] not in F:
+        sys.exit(__doc__)
+    pasta = Path(sys.argv[2]).resolve()
+    F[sys.argv[1]](pasta, json.load(open(pasta / "roteiro.json", encoding="utf-8")))

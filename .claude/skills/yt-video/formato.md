@@ -1,0 +1,38 @@
+# Formato de um vídeo
+
+## roteiro.json
+- `voz`, `estilo`: a voz do `CLAUDE.md` e o jeito de falar, curto e em inglês.
+- `volume_trilha` (0.07) e `sobra` em segundos no fim (0.8) são opcionais.
+- `cenas`: em ordem. Cada uma tem:
+  - `id`: o mesmo nome usado em `cenas.js`.
+  - `fala`: lida ao pé da letra. `<short pause>` entre cenas já entra sozinho.
+  - `manchete`: `[linha branca, linha amarela]`, 1 a 3 palavras por linha. Opcional.
+  - `legenda`: `false` quando um balão já mostra a fala.
+  - `sons`: `[["pop", "palavra"]]`, tocados quando a palavra é dita. Há `pop`, `whoosh`, `boing`, `pancada`, `alarme`, `plim`. O `whoosh` do corte é automático.
+
+## cenas.js
+Uma função por cena, que devolve SVG, e uma `CAPA`:
+
+```js
+CENAS.porta = ({t, d, k, desde}) => fundo.quarto(t) + tonho({x:300, y:1700, t}) + etiqueta('NHEC!', 800, 800, desde('range'));
+CAPA = () => fundo.raios(0) + tonho({x:400, y:1800, s:1.5, olho:'susto', bocaT:'aberta'});
+```
+
+`t` = segundos na cena, `d` = duração, `k` = de 0 a 1, `desde('palavra')` = segundos desde que a palavra foi dita (negativo antes). A palavra tem de estar na fala da cena.
+
+Nada de `Math.random` nem relógio: o mesmo `t` dá sempre o mesmo desenho.
+
+## Palco: 1080x1920
+- y 130 a 400: manchete. y 430 a 510: legenda. Não pôr nada ali.
+- y 560 a 1750: desenho. Chão em y 1560; pés entre 1640 e 1780.
+- Abaixo de 1750 e à direita de x 960 na metade de baixo ficam os botões do YouTube: nada importante.
+
+## Peças (`motor/desenho.js`)
+- Personagens: `tonho`, `caramelo` (o Farofa), `vo` (a Vó Zefa). Opções: `x y s t olho`; Tonho e vó também `bocaT bE bD` (braços: 0 caído, 90 aberto, 150 para cima). Tonho: `anda pulo olhar gira roupa mao`. Caramelo: `corre pulo vira:-1`. Vó: `temChinelo`.
+- `olho`: normal, feliz, bravo, susto, triste, fechado. `bocaT`: sorriso, riso, aberta, reta, triste, brava, costurada.
+- Fundos: `fundo.raios(t,cor,cor)` para espanto, `quarto`, `campo`, `cozinha`, `planta` para fato curioso, `noite`.
+- Texto: `etiqueta(txt,x,y,segundos,{cor,letra,tam,gira})`, `balao([linhas],x,y,segundos,{ponta:[dx,dy]})`.
+- Efeitos: `camera(k,zoom0,zoom1,cx,cy,desenho)`, `g(treme(t),...)`, `lagrimas`, `gotaSuor`, `pop`, `onda(t,hz,amp)`, `entre(a,b,k)`.
+- Básicas: `ret`, `bola`, `forma`, `risco`, `membro`, `chinelo`, `olhos`, `boca`, `COR`.
+
+Objeto ou personagem novo: desenhar no `cenas.js` do vídeo com as básicas, sempre com o contorno escuro padrão e cor chapada. Se for voltar em outros vídeos, passar para `desenho.js`.

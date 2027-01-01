@@ -1,22 +1,30 @@
 #!/usr/bin/env python3
 """Gera voz com o Gemini TTS. Uso em .claude/rules/voz-google.md. A chave é posta pelo proxy."""
-import base64, io, json, sys, urllib.error, urllib.request, wave
+import base64, io, json, os, sys, urllib.error, urllib.request, wave
 
 API = "https://generativelanguage.googleapis.com/v1beta/"
-MODELO = "gemini-3.8-flash-tts"
+# Plano grátis: cerca de 10 chamadas por dia em cada modelo. Acabou uma cota, passa para o seguinte.
+MODELOS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
 PAUSA = 0.4
 
 
 def pedir(caminho, corpo=None):
     dados = json.dumps(corpo).encode() if corpo is not None else None
-    req = urllib.request.Request(API + caminho, dados, {"Content-Type": "application/json"})
+    cab = {"Content-Type": "application/json"}
+    if os.environ.get("GEMINI_API_KEY"):
+        cab["x-goog-api-key"] = os.environ["GEMINI_API_KEY"]
+    req = urllib.request.Request(API + caminho, dados, cab)
     try:
         with urllib.request.urlopen(req, timeout=180) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         if e.code == 403:
             sys.exit("403: a chave do Google não está salva em Network secrets, ou foi recusada.")
-        sys.exit(f"Erro {e.code}: {e.read().decode()[:500]}")
+        erro = f"Erro {e.code}: {e.read().decode()[:500]}"
+        if e.code == 429 and corpo and corpo.get("model") in MODELOS[:-1]:
+            print(f"Cota do dia acabou em {MODELOS.pop(0)}: usando {MODELOS[0]}", file=sys.stderr)
+            return pedir(caminho, {**corpo, "model": MODELOS[0]})
+        sys.exit(erro)
 
 
 def falar(fala):
@@ -24,7 +32,7 @@ def falar(fala):
     if fala.get("estilo"):
         item["annotations"] = [{"type": "speech_metadata", "style": fala["estilo"]}]
     r = pedir("interactions", {
-        "model": MODELO,
+        "model": MODELOS[0],
         "input": [{"type": "user_input", "content": [item]}],
         "response_format": {"type": "audio"},
         "generation_config": {"speech_config": [{"voice": fala["voz"]}]},

@@ -1,0 +1,5 @@
+# Gerados pela skill yt-video: refazem-se a partir de roteiro.json e cenas.js
+videos/*/*
+!videos/*/roteiro.json
+!videos/*/cenas.js
+__pycache__/
