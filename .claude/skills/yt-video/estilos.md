@@ -30,7 +30,12 @@ Referências fixas no Canva do dono, para os personagens saírem sempre iguais:
 Passos:
 1. Uma foto por cena com `generate-image` do Canva: `PORTRAIT_9_16` e, em `imageReferences`, a referência de **cada** personagem da cena. Mandar todas no mesmo turno. Prompt em inglês com: "Photorealistic vertical photograph", "exactly the same ... from the reference image", o lugar, a ação já acontecendo, a emoção do rosto, "keep the top third of the frame as plain wall or sky", "no text, no logos, no people".
 2. Ver cada uma com `get-generate-image-job`. Refazer só se o personagem mudou, sobrou membro ou apareceu letra.
-3. Baixar: o Canva devolve só miniatura. Abrir a folha em branco `DAHfbCWNZY4` com `read-design` (`open_transaction`), criar uma página por foto (`add_page` com 1080x1920), pôr cada foto com `set_background({page_id, media_id})`, `commit`, e `export-design` em `jpg`, 1080x1920, `quality` 92. Baixar os endereços com `curl` para `fotos/` dentro da pasta do vídeo. O endereço é de `export-download.canva.com`: se o ambiente bloquear, pedir a liberação com `update_environment`.
+3. Baixar: o Canva devolve só miniatura, e a folha de fotos `DAHfbCWNZY4` ("Skill yt-video: folha de fotos") resolve. Ela tem 20 páginas de 1080x1920 que se reaproveitam a cada vídeo:
+   1. `read-design` com `open_transaction: true` e `fields: ["page_metadata"]`: dá o id de cada página;
+   2. um `edit-design-v2` só, com um `set_background({page_id, media_id})` por foto, da página 1 em diante;
+   3. `edit-design-v2` com `finalize: "commit"`;
+   4. `export-design` em `jpg`, 1080x1920, `quality` 92, com `pages` só das páginas usadas;
+   5. `curl` de cada endereço para `fotos/` na pasta do vídeo. Testado em 01/01/2027, com `export-download.canva.com` liberado no ambiente `adcav`.
 4. Movimento: `foto(...)` faz câmera lenta e serve para quase tudo. Para a primeira cena e a virada, dá para gerar um clipe de 5 s com `create-video` do Canva, `engine: h3max`, a foto como referência e `audio.mode: none`, e guardar em `clipes/`. Ainda não foi testado. Outro motor do Canva pede o aviso e o sim do dono.
 
 ```js
