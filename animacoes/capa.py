@@ -23,7 +23,25 @@ MONTA=dict(detetive=dict(kenia=(1.22,262,985,4,1),lumi=(1.22,815,985,-4,-1),fren
  danca=dict(kenia=(1.12,235,930,-5,1),lumi=(1.12,745,850,8,-1),frente=(15,985,1.27),boca=.9),
  emus=dict(kenia=(.98,185,1330,-6,3),lumi=(.98,890,1330,6,-3),boca=.85),
  rauls=dict(kenia=(1.0,310,1090,-5,3),lumi=(1.0,765,1230,6,-3),frente=(12,640,2.62),boca=.95,luz=0),
- mike=dict(kenia=(1.15,262,470,-7,2),lumi=(1.15,822,470,7,-2),frente=(17,890,1.7),boca=1,luz=.5,olhos=2.6))     # a acusarem-se, com o emu gigante atras
+ mike=dict(kenia=(1.15,262,470,-7,2),lumi=(1.15,822,470,7,-2),frente=(17,890,1.7),boca=1,luz=.5,olhos='novos'))     # a acusarem-se, com o emu gigante atras
+def olhos_novos(p):
+    """olhos bem abertos desenhados na propria arte (iguais dos dois lados), em vez de esticar os originais, que deforma as pupilas"""
+    K=8;ken=p.n=='kenia';E=((614,252,26,0),(701,252,22,0)) if ken else ((391,254,28,-6),(491,243,26,-6));C=((0,18,110),(20,90,235),(90,180,255)) if ken else ((40,8,90),(125,35,215),(205,130,255))
+    for i,(cx,cy,w,ang) in enumerate(E):
+        R=56;L=Image.new('RGBA',(2*R*K,2*R*K));d=ImageDraw.Draw(L);b=lambda x,y,a,h:[(R+x-a)*K,(R+y-h)*K,(R+x+a)*K,(R+y+h)*K];h=25;f=1 if i else -1
+        pele=(205,205,234)[::-1] if ken else (196,132,140);d.rounded_rectangle(b(0,2,w+1,h-1),15*K,fill=(*pele,255))     # tapa o olho antigo
+        forma=[((R+x)*K,(R+y)*K) for x,y in [(w*np.cos(a)*(1.0 if np.sin(a)<0 else .93),(h-2)*np.sign(np.sin(a))*abs(np.sin(a))**.75+1) for a in np.linspace(0,2*np.pi,90)]]
+        d.polygon(forma,fill=(250,246,255,255));d.line(forma[4:42],fill=(70,30,60,255),width=int(1.6*K));som=Image.new('L',L.size);ImageDraw.Draw(som).polygon(forma,fill=255)
+        I=Image.new('RGBA',L.size);g=ImageDraw.Draw(I);iw,ih=17,22
+        for y in range(int((R+1-ih)*K),int((R+1+ih)*K)):
+            t=(y/K-(R+1-ih))/(2*ih);a,c,u=(C[0],C[1],t/.55) if t<.55 else (C[1],C[2],(t-.55)/.45);g.line([(0,y),(2*R*K,y)],fill=(*[int(a[j]+(c[j]-a[j])*u) for j in range(3)],255))
+        m=Image.new('L',L.size);ImageDraw.Draw(m).ellipse(b(0,1,iw,ih),fill=255);d.ellipse(b(0,1,iw+1.5,ih+1),fill=(14,6,26,255));L.paste(I,(0,0),m);d=ImageDraw.Draw(L)
+        d.ellipse(b(0,0,5,9.5),fill=(10,4,20,255));d.ellipse(b(-6,-9,5,5.5),fill=(255,255,255,255));d.ellipse(b(6,10,2.6,3),fill=(255,255,255,235))
+        T=[(x,-(h-1)*max(0,1-(x/(w+3))**2)**.38) for x in np.linspace(-w-3,w+3,40)];d.polygon([((R+x)*K,(R+y-6)*K) for x,y in T]+[((R+x)*K,(R+y+4)*K) for x,y in T[::-1]],fill=(14,6,16,255))
+        for k in(0,1):d.line([((R+f*(w-1))*K,(R-h+10+k*7)*K),((R+f*(w+9-k*2))*K,(R-h+3+k*8)*K)],fill=(14,6,16,255),width=int((6-k*2)*K))
+        L=L.rotate(-ang,Image.BICUBIC).resize((2*R,2*R),1)
+        if ken:L=L.resize((2*R//3,2*R//3),1).resize((2*R,2*R),0)
+        q=np.asarray(L).astype(np.float32);a=q[...,3:]/255;z=p.base[cy-R:cy+R,cx-R:cx+R].astype(np.float32);z[...,:3]=z[...,:3]*(1-a)+q[...,2::-1]*a;p.base[cy-R:cy+R,cx-R:cx+R]=z.astype(np.uint8)
 CARA=dict(kenia=(656,292),lumi=(450,297))
 def cena3d(ep,cena,u,cy,zoom,dx):
     tmp=f'{ep}/capa-fundo.png';subprocess.run(['node','capa.js',ep,*map(str,(cena,u,cy,zoom,dx)),tmp],check=True);im=cv2.imread(tmp).astype(np.float32);os.remove(tmp);return im
@@ -42,7 +60,7 @@ def capa(ep):
     if medo:z.update(mouth=1,mw=0,wide=2.2,glow=.5)
     for n,h,tx,tilt,cor in(('kenia',mk,-290,5 if medo else -5,(255,150,90)),('lumi',ml,400,-5 if medo else 5,(255,95,190))):
         r=Puppet(n).render(.5,{**z,'handL':h[0],'handR':h[1],'tilt':tilt}).astype(np.float32)
-        if mt:e,x,y,g,o=mt[n];r=Puppet(n).render(.5,{**z,'handL':h[0],'handR':h[1],'tilt':g,'look':o,'wide':mt.get('olhos',1.4),'mouth':mt.get('boca',.35),'glow':.4}).astype(np.float32)
+        if mt:e,x,y,g,o=mt[n];p=Puppet(n);novo=mt.get('olhos')=='novos';novo and olhos_novos(p);r=p.render(.5,{**z,'handL':h[0],'handR':h[1],'tilt':g,'look':0 if novo else o,'wide':0 if novo else 1.4,'mouth':mt.get('boca',.35),'glow':.4}).astype(np.float32)
         r[...,:3]=255*(r[...,:3]/255)**(.72 if n=='lumi' else .85)*r[...,3:]/255
         G=np.float32([[e,0,x-CARA[n][0]*e],[0,e,y-CARA[n][1]*e]]) if mt else np.float32([[s*Z,0,(tx if not medo else TX[n])],[0,s*Z,1080 if medo else 1130]])
         r=cv2.warpAffine(r,G,(1080,1920),flags=cv2.INTER_AREA);a=r[...,3:]/255
