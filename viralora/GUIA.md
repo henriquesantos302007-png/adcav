@@ -17,6 +17,8 @@ viralora/
     ├── css/           cores, tamanhos e animações
     ├── js/nucleo.js   as regras: quem aparece, pesquisa, filtros
     ├── js/site.js     desenha o ecrã
+    ├── js/modelos.js   a forma dos objetos 3D
+    ├── js/cena.js      a luz, as sombras e a rotação
     ├── js/adicionar.js  a gestão de produtos
     ├── js/fotografia.js prepara as fotografias
     ├── dados/produtos.json   os produtos reais

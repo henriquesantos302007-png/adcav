@@ -67,7 +67,7 @@ Não precisas de os escrever: pede ao Claude "faz a inspeção de segurança da 
 ## Resultado dos testes
 
 - 123 de 123 testes de regras e ataques, incluindo 17 cópias infetadas de propósito, todas detetadas.
-- 33 de 33 testes num navegador real, incluindo os de ataque e todos os que já existiam para a loja.
+- 37 de 37 testes num navegador real, incluindo os de ataque e todos os que já existiam para a loja.
 
 Números atualizados depois da melhoria do design. As etiquetas, galerias e filtros novos também foram atacados com código, e a ferramenta de fotografias foi testada com uma imagem com GPS: a localização desapareceu.
 

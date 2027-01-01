@@ -3,13 +3,13 @@
     "exemplo": true,
     "id": "exemplo-candeeiro",
     "nome": {
-      "pt": "Candeeiro de mesa articulado"
+      "pt": "Candeeiro de mesa"
     },
     "descricao": {
-      "pt": "Luz para secretária com braço que dobra em dois pontos. Este produto é inventado e serve só para mostrar o aspeto do site."
+      "pt": "Luz suave para a mesa de cabeceira ou para a sala. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "casa",
-    "imagem": "/imagens/exemplos/candeeiro.svg",
+    "imagem": "/imagens/exemplos/candeeiro.webp",
     "preco": 39.9,
     "moeda": "EUR",
     "mercados": [
@@ -32,7 +32,7 @@
       "pt": "Som sem cabos para ouvir música em viagem. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "tecnologia",
-    "imagem": "/imagens/exemplos/auscultadores.svg",
+    "imagem": "/imagens/exemplos/auscultadores.webp",
     "preco": 79,
     "moeda": "EUR",
     "mercados": [
@@ -45,8 +45,8 @@
       "recomendado"
     ],
     "galeria": [
-      "/imagens/exemplos/carregador.svg",
-      "/imagens/exemplos/candeeiro.svg"
+      "/imagens/exemplos/carregador.webp",
+      "/imagens/exemplos/candeeiro.webp"
     ]
   },
   {
@@ -59,7 +59,7 @@
       "pt": "Garrafa de parede dupla para levar na mochila. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "lifestyle",
-    "imagem": "/imagens/exemplos/garrafa.svg",
+    "imagem": "/imagens/exemplos/garrafa.webp",
     "preco": 24.5,
     "moeda": "EUR",
     "mercados": [
@@ -79,7 +79,7 @@
       "pt": "Dois pesos pequenos para treinar na sala. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "fitness",
-    "imagem": "/imagens/exemplos/halteres.svg",
+    "imagem": "/imagens/exemplos/halteres.webp",
     "preco": 45,
     "moeda": "EUR",
     "mercados": [
@@ -103,7 +103,7 @@
       "pt": "Carrega telemóvel, relógio e tablet na mesma tomada. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "tecnologia",
-    "imagem": "/imagens/exemplos/carregador.svg",
+    "imagem": "/imagens/exemplos/carregador.webp",
     "preco": 25,
     "moeda": "EUR",
     "mercados": [
@@ -126,7 +126,7 @@
       "pt": "Caneca de cerâmica que encaixa noutras iguais. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "casa",
-    "imagem": "/imagens/exemplos/caneca.svg",
+    "imagem": "/imagens/exemplos/caneca.webp",
     "preco": 12,
     "moeda": "EUR",
     "mercados": [
@@ -148,7 +148,7 @@
       "pt": "Mochila leve com bolso para o portátil. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "lifestyle",
-    "imagem": "/imagens/exemplos/mochila.svg",
+    "imagem": "/imagens/exemplos/mochila.webp",
     "preco": 110,
     "moeda": "GBP",
     "mercados": [
@@ -170,7 +170,7 @@
       "pt": "Tapete de enrolar para exercícios no chão. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "fitness",
-    "imagem": "/imagens/exemplos/tapete.svg",
+    "imagem": "/imagens/exemplos/tapete.webp",
     "preco": 32,
     "moeda": "EUR",
     "mercados": [

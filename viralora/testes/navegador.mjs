@@ -67,7 +67,7 @@ teste("pesquisa no início, filtros juntos, limpar e voltar", async (p) => {
   await p.locator("#faixa").selectOption("mais-100"); await p.getByText("0 produtos").waitFor(); assert.ok(await p.locator("#nota-moeda").isVisible());
 });
 teste("categoria na página inicial abre o filtro certo", async (p) => {
-  await abrir(p, "/?demo=1"); await p.locator(".corredores a").nth(3).click(); await p.getByText("2 produtos").waitFor();
+  await abrir(p, "/?demo=1"); await p.locator(".estante a").nth(3).click(); await p.getByText("2 produtos").waitFor();
   assert.equal(await p.getByRole("button", { name: "Fitness" }).getAttribute("aria-pressed"), "true");
 });
 teste("exemplos: assinalados e sem link de compra", async (p) => {
@@ -112,7 +112,7 @@ for (const width of [320, 360, 390, 768, 1024, 1440]) teste(`responsivo: nada sa
     for (const c of paginas) {
       await abrir(p, c + (c.includes("?") ? "&" : "?") + "demo=1");
       const r = await p.evaluate(() => ({ s: document.documentElement.scrollWidth, c: document.documentElement.clientWidth,
-        m: [...document.querySelectorAll("button, .botao, select, .menu a, summary, .barra-fundo a, .penduradas a")].filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 44).map((e) => e.textContent) }));
+        m: [...document.querySelectorAll("button, .botao, select, .menu a, summary, .barra-fundo a, .estante a")].filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 44).map((e) => e.textContent) }));
       assert.ok(r.s <= r.c, `${c} a ${width}px: ${r.s} > ${r.c}`); assert.deepEqual(r.m, [], `botões pequenos em ${c} a ${width}`);
     }
   }
@@ -168,6 +168,29 @@ teste("fotografia: fica quadrada, leve e sem localização", async (p) => {
   assert.equal(d.suggestedFilename(), "foto-de-casa.webp"); assert.equal(b.toString("latin1", 8, 12), "WEBP"); assert.ok(!b.includes("38.7223") && !b.includes("Exif") && !b.includes("EXIF")); assert.ok(b.length < 600e3);
   assert.equal(await p.locator("#amostra").evaluate((c) => c.width / c.height), 1); assert.equal(await p.locator("#imagem").inputValue(), "foto-de-casa.webp");
   await p.locator("#ficheiro").setInputFiles({ name: "x.svg", mimeType: "image/svg+xml", buffer: Buffer.from("<svg/>") }); await p.getByText("Escolhe uma fotografia").waitFor(); assert.ok(await p.locator("#guardar-foto").isDisabled());
+});
+
+/* ---------- 3D ---------- */
+const retrato = (p, i = 0) => p.locator(".objeto canvas").nth(i).evaluate((c) => { const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0, s = 0; for (let k = 0; k < d.length; k += 4) { if (d[k + 3] > 200) n++; s = (s * 31 + d[k] + d[k + 2]) % 1e9; } return { cheio: n / (d.length / 4), s }; });
+teste("3D: os quatro objetos aparecem, rodam ao arrastar e abrem ao tocar", async (p) => {
+  await abrir(p, "/?demo=1"); await p.locator(".objeto.viva").nth(3).waitFor(); await p.waitForTimeout(2300);
+  for (let i = 0; i < 4; i++) assert.ok((await retrato(p, i)).cheio > 0.08, "objeto vazio " + i);
+  const antes = (await retrato(p)).s, c = await p.locator(".objeto").first().boundingBox(), y = c.y + c.height / 2;
+  await p.mouse.move(c.x + 50, y); await p.mouse.down(); await p.mouse.move(c.x + 140, y, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(300);
+  assert.notEqual((await retrato(p)).s, antes, "não rodou"); assert.ok(!p.url().includes("catalogo"), "arrastar não pode abrir a página");
+  await p.mouse.click(c.x + 60, y); await p.waitForURL(/categoria=tecnologia/);
+}, /^$/);
+teste("3D: parado quando nada mexe, para poupar bateria", async (p) => {
+  await p.addInitScript(() => { window.quadros = 0; const r = requestAnimationFrame; window.requestAnimationFrame = (f) => { window.quadros++; return r(f); }; });
+  await abrir(p, "/"); await p.waitForTimeout(3000); const a = await p.evaluate(() => window.quadros); await p.waitForTimeout(600); assert.equal(await p.evaluate(() => window.quadros), a);
+});
+teste("3D: sem suporte no telemóvel, ficam as imagens", async (p) => {
+  await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return t === "webgl2" ? null : g.call(this, t, ...a); }; });
+  await abrir(p, "/?demo=1"); await p.waitForTimeout(400); assert.equal(await p.locator(".viva").count(), 0);
+  assert.ok(await p.locator(".objeto img").evaluateAll((l) => l.every((i) => i.naturalWidth > 0 && getComputedStyle(i).visibility === "visible"))); await p.locator(".estante a").nth(1).click(); await p.waitForURL(/categoria=casa/);
+});
+teste("3D: respeita quem prefere menos movimento", async (p) => {
+  await p.emulateMedia({ reducedMotion: "reduce" }); await abrir(p, "/"); await p.locator(".objeto.viva").first().waitFor(); const a = (await retrato(p)).s; await p.evaluate(() => scrollTo(0, 120)); await p.waitForTimeout(400); assert.equal((await retrato(p)).s, a);
 });
 
 /* ---------- Ataques ---------- */

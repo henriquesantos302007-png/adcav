@@ -10,7 +10,9 @@ Catálogo de afiliados em HTML, CSS e JavaScript simples, sem frameworks nem pas
 - Depois de cada alteração: `node --test testes/regras.test.mjs` e `node testes/navegador.mjs`. Antes de publicar: `node testes/verificar.mjs`.
 
 ## Design
-- Identidade: produtos numa prateleira (barra preta) com etiquetas penduradas, países em placas azuis, branco, preto e azul `#1346ff`, letra Archivo larga nos títulos. Símbolo: `site/imagens/marca.svg`.
+- Identidade: prateleira branca bem iluminada, preços e categorias em etiquetas presas à tábua, países em placas azuis. Branco, preto e azul `#1b3fd1`. Símbolo: `site/imagens/marca.svg`.
+- A profundidade vem da luz e da sombra. Evitar contornos pretos, blocos de cor, brilhos, gradientes coloridos e secções repetidas. Em caso de dúvida, tirar.
+- O 3D (`site/js/modelos.js` e `cena.js`) é feito de raiz, sem bibliotecas. Só ilustra as categorias: não representa produtos à venda. Se mudar um modelo, correr `node testes/imagens3d.mjs` para refazer as imagens de reserva.
 - "Popular" e "Recomendado" só com motivo, fonte e data dados pelo dono. Nunca os inventar nem prolongar o prazo para a etiqueta não sair.
 - Testar sempre primeiro a 320, 360 e 390 px.
 

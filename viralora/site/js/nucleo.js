@@ -141,7 +141,7 @@ export function problemas(p, agora = new Date(), dominios = []) {
   if (p.descricao && !traducoesLimpas(p.descricao, 2000) && texto(p.descricao.pt)) e.push("A descrição é demasiado comprida (máximo 2000) ou tem caracteres invisíveis.");
   if (!CATEGORIAS.includes(p.categoria)) e.push("Escolhe uma das quatro categorias.");
   // SVG pode trazer código lá dentro: só os exemplos, feitos por nós, o podem usar.
-  const pasta = p.exemplo ? /^\/imagens\/exemplos\/[a-z0-9-]+\.svg$/ : /^\/imagens\/produtos\/[a-z0-9_-]+\.(jpe?g|png|webp|avif)$/i;
+  const pasta = p.exemplo ? /^\/imagens\/exemplos\/[a-z0-9-]+\.(svg|webp)$/ : /^\/imagens\/produtos\/[a-z0-9_-]+\.(jpe?g|png|webp|avif)$/i;
   if (typeof p.imagem !== "string" || !pasta.test(p.imagem))
     e.push("A imagem tem de ser JPG, PNG, WEBP ou AVIF, guardada em imagens/produtos, com nome sem espaços nem acentos.");
   // Sem preço é permitido (alguns programas proíbem escrevê-lo), mas nunca um preço inválido.

@@ -129,9 +129,11 @@ function paises(p, max = 3) {
     p.mercados.slice(0, max).map(placa), resto > 0 && el("span", { class: "paises-mais", "aria-hidden": "true" }, t.produto.mais.replace("{n}", resto)));
 }
 
-const selos = (p) => {
-  const lista = selosDe(p);
-  return lista.length ? el("p", { class: "selos" }, lista.map((s) => el("span", { class: "selo-" + s.tipo }, t.selos[s.tipo]))) : null;
+// No cartão mostra só a etiqueta principal; na página do produto mostra todas.
+const selos = (p, max = 3) => {
+  const lista = selosDe(p).slice(0, max);
+  return lista.length || p.exemplo ? el("p", { class: "selos" }, p.exemplo && el("span", { class: "selo" }, t.demo.selo),
+    lista.map((s) => el("span", { class: "selo-" + s.tipo }, t.selos[s.tipo]))) : null;
 };
 
 // Se uma fotografia falhar, mostra um desenho em vez de um quadrado partido.
@@ -148,9 +150,8 @@ function cartao(p) {
   const nome = traduzido(p.nome, idioma);
   return el("li", { class: "cartao" },
     el("a", { class: "cartao-foto", href: enderecoProduto(p), tabindex: "-1", "aria-hidden": "true" },
-      foto(p.imagem, "", { loading: "lazy" }), selos(p)),
+      foto(p.imagem, "", { loading: "lazy" }), selos(p, 1)),
     el("div", { class: "etiqueta" },
-      p.exemplo && el("p", { class: "selo" }, t.demo.selo),
       preco(p),
       el("h3", {}, el("a", { href: enderecoProduto(p) }, nome)),
       paises(p),
@@ -165,6 +166,8 @@ const vazio = (titulo, corpo, accao) =>
 
 /* ---------- Páginas ---------- */
 function paginaInicio(produtos) {
+  // O 3D só é carregado aqui. Se falhar, ficam as imagens que já estão na página.
+  import("/js/cena.js").then((c) => c.animar([...document.querySelectorAll("[data-modelo]")])).catch((e) => console.warn(e));
   $("#pesquisa-inicio").addEventListener("submit", (e) => {
     e.preventDefault();
     location.href = ir("/catalogo.html", { q: $("#q").value.trim() });
@@ -297,7 +300,6 @@ function paginaProduto(produtos) {
     el("div", { class: "ficha" },
       galeria(p, nome),
       el("div", { class: "etiqueta ficha-etiqueta" },
-        p.exemplo && el("p", { class: "selo" }, t.demo.selo),
         selos(p),
         el("h1", {}, nome),
         preco(p),
