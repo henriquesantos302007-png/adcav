@@ -16,9 +16,9 @@ CENAS.treme = ({t,k,desde}) => fundo.cozinha(t) + camera(k,1,1.15,540,1300,
   etiqueta('TRIIIM!',300,800,desde('toca'),{cor:COR.vermelho,letra:COR.creme}) + etiqueta('BRRRR!',800,880,desde('tremer'),{gira:4});
 CENAS.corre = ({t,k}) => fundo.cozinha(t) + g(treme(t,12), geladeira(820,1640)) + caramelo({x:entre(760,120,k),y:1740,s:1.35,t,corre:true,vira:-1,olho:'susto'}) +
   [0,1,2].map(i=>risco(`M${entre(1000,420,k)+i*30} ${1500+i*70}h130`,12,COR.creme)).join('');
-CENAS.quem = ({t,k}) => fundo.noite(t) + ret(560,820,380,800,'#FBE0A0',10) + g('translate(750 1620)', `<g opacity=".95">${forma('M-110 0L-80 -360H80L110 0Z','#1a1028',0)}${bola(0,-430,90,'#1a1028',0)}${bola(0,-545,42,'#1a1028',0)}</g>`, bola(-32,-435,13,COR.amarelo,0), bola(32,-435,13,COR.amarelo,0)) +
-  tonho({x:300,y:1720,s:1.15,t,olho:'susto',bocaT:'aberta',olhar:1,bE:35,bD:35}) + gotaSuor(470,1050,t);
-CENAS.bronca = ({t,desde}) => fundo.quarto(t) + vo({x:400,y:1690,s:1.15,t}) + tonho({x:830,y:1780,s:.85,t,olho:'susto',bocaT:'costurada',olhar:-1}) +
+CENAS.quem = ({t,k,desde}) => fundo.noite(t) + ret(560,820,380,800,'#FBE0A0',10) + g('translate(750 1620)', `<g opacity=".95">${forma('M-110 0L-80 -360H80L110 0Z','#1a1028',0)}${bola(0,-430,90,'#1a1028',0)}${bola(0,-545,42,'#1a1028',0)}</g>`, bola(-32,-435,13,COR.amarelo,0), bola(32,-435,13,COR.amarelo,0)) +
+  saltar(desde('adivinha'),170,300,1720,tonho({x:300,y:1720,s:1.15,t,olho:'susto',bocaT:'aberta',olhar:1,bE:35,bD:35})) + gotaSuor(470,1050,t);
+CENAS.bronca = ({t,desde}) => fundo.quarto(t) + vo({x:400,y:1690,s:1.15,t,bocaT:'fala'}) + tonho({x:830,y:1780,s:.85,t,olho:'susto',bocaT:'costurada',olhar:-1}) +
   balao(['QUEM MANDOU,','TONHO?'],420,560,desde('Quem'),{ponta:[10,110]});
 
 CAPA = () => fundo.raios(0,'#A3262A','#F08A2E') + g('translate(640 1750) rotate(4)', geladeira(0,0,{aberta:true}), relogio(0,-230,1.15,.03)) + tonho({x:290,y:1800,s:1.35,t:1,olho:'susto',bocaT:'aberta',bE:150,bD:120}) + g('translate(540 330) rotate(-3)', texto('NÃO FAÇA',0,-30,150,COR.creme), texto('ISSO!',0,140,190,COR.amarelo));

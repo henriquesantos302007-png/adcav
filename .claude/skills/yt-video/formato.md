@@ -25,13 +25,14 @@ Nada de `Math.random` nem relógio: o mesmo `t` dá sempre o mesmo desenho.
 ## Palco: 1080x1920
 - y 130 a 400: manchete. y 430 a 510: legenda. Não pôr nada ali.
 - y 560 a 1750: desenho. Chão em y 1560; pés entre 1640 e 1780.
-- Abaixo de 1750 e à direita de x 960 na metade de baixo ficam os botões do YouTube: nada importante.
+- Abaixo de 1575 (pés e chão podem) e à direita de x 930 na metade de baixo ficam os botões do YouTube: nada importante. As provas pintam essa área de vermelho.
 
 ## Peças (`motor/desenho.js`)
-- Personagens: `tonho`, `caramelo` (o Farofa), `vo` (a Vó Zefa). Opções: `x y s t olho`; Tonho e vó também `bocaT bE bD` (braços: 0 caído, 90 aberto, 150 para cima). Tonho: `anda pulo olhar gira roupa mao`. Caramelo: `corre pulo vira:-1`. Vó: `temChinelo`.
-- `olho`: normal, feliz, bravo, susto, triste, fechado. `bocaT`: sorriso, riso, aberta, reta, triste, brava, costurada.
+- Personagens: `tonho`, `caramelo` (o Farofa), `vo` (a Vó Zefa). `saltar` e `entraDe` dão peso ao movimento. Opções: `x y s t olho`; Tonho e vó também `bocaT bE bD` (braços: 0 caído, 90 aberto, 150 para cima). Tonho: `anda pulo olhar gira roupa mao`. Caramelo: `corre pulo vira:-1`. Vó: `temChinelo`.
+- `olho`: normal, feliz, bravo, susto, triste, fechado. `bocaT`: fala (mexe com a voz; usar em quem está falando), sorriso, riso, aberta, reta, triste, brava, costurada.
 - Fundos: `fundo.raios(t,cor,cor)` para espanto, `quarto`, `campo`, `cozinha`, `planta` para fato curioso, `noite`.
 - Texto: `etiqueta(txt,x,y,segundos,{cor,letra,tam,gira})`, `balao([linhas],x,y,segundos,{ponta:[dx,dy]})`.
+- Movimento: `saltar(segundos, altura, x, chao, desenho)`, `entraDe(t, dx, desenho)`.
 - Efeitos: `camera(k,zoom0,zoom1,cx,cy,desenho)`, `g(treme(t),...)`, `lagrimas`, `gotaSuor`, `pop`, `onda(t,hz,amp)`, `entre(a,b,k)`.
 - Básicas: `ret`, `bola`, `forma`, `risco`, `membro`, `chinelo`, `olhos`, `boca`, `COR`.
 

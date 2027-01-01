@@ -10,6 +10,16 @@ const entre = (a, b, v) => a + (b-a)*suave(v);
 const pop = t => t <= 0 ? 0 : t >= .32 ? 1 : 1 + 2.7*Math.pow(t/.32-1,3) + 1.7*Math.pow(t/.32-1,2);
 const onda = (t, hz=1, amp=1) => Math.sin(t*hz*2*Math.PI)*amp;
 const treme = (t, amp=6) => `translate(${onda(t,13,amp)} ${onda(t,17,amp*.7)})`;
+// Entra de lado (dx px fora do lugar) e passa um pouco do ponto antes de parar.
+const entraDe = (t,dx,c) => `<g transform="translate(${dx*(1-pop(t*.7))} 0)">${c}</g>`;
+// Pulo com peso: agacha, sobe, cai, amassa e volta. (x,chao) = ponto dos pés. Antes de t=0 fica parado.
+function saltar(t,alt,x,chao,c) {
+  const ag=.14, ar=.5; let dy=0, a=0;
+  if (t>0 && t<ag) a = Math.sin(t/ag*Math.PI/2)*.14;
+  else if (t>=ag && t<ag+ar) { const k=(t-ag)/ar; dy = -alt*4*k*(1-k); a = -.08*Math.abs(1-2*k); }
+  else if (t>=ag+ar) { const u=t-ag-ar; a = .18*Math.exp(-u*9)*Math.cos(u*22); }
+  return `<g transform="translate(${x} ${chao+dy}) scale(${1+a} ${1-a}) translate(${-x} ${-chao})">${c}</g>`;
+}
 const g = (tr, ...c) => `<g transform="${tr}">${c.join('')}</g>`;
 const st = (w=12) => `stroke="${L}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 const ret = (x,y,w,h,f,r=14,sw=12) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${sw?st(sw):''}/>`;
@@ -46,7 +56,7 @@ function balao(linhas,x,y,t,{ponta=[0,150],tam=76}={}) {
 }
 
 // ---------- Rosto ----------
-// olhos: normal feliz bravo susto triste fechado | boca: sorriso riso aberta reta triste costurada brava
+// olhos: normal feliz bravo susto triste fechado | boca: fala (segue a voz) sorriso riso aberta reta triste costurada brava
 function olhos(tipo,d,r,t,olhar=0) {
   const um = s => {
     const x = s*d;
@@ -59,8 +69,10 @@ function olhos(tipo,d,r,t,olhar=0) {
   };
   return um(-1)+um(1);
 }
+let _vol = 0; // volume da voz neste quadro, de 0 a 1
 function boca(tipo,w) {
   switch (tipo) {
+    case 'fala': return _vol<.12 ? risco(`M${-w*.7} 6H${w*.7}`,9) : bola(0,w*.25,w*(.45+.25*_vol),'#8E1F2C',9,w*(.15+.6*_vol));
     case 'riso': return forma(`M${-w} -8H${w}Q${w*.8} ${w*1.1} 0 ${w*1.1}Q${-w*.8} ${w*1.1} ${-w} -8Z`,'#8E1F2C',9);
     case 'aberta': return bola(0,w*.3,w*.5,'#8E1F2C',9,w*.72);
     case 'reta': return risco(`M${-w*.7} 6H${w*.7}`,9);
@@ -162,10 +174,12 @@ function cena(i,T) {
   return def({t,d,k:clamp(t/d),T,desde}) + (c.manchete ? manchete(c.manchete,t) : '');
 }
 function quadro(T) {
-  _n = 0;
+  _n = 0; _vol = TEMPO.volume[Math.round(T*30)] || 0;
   let i = TEMPO.cenas.findLastIndex(c=>T>=c.ini); if (i<0) i = 0;
   const f = clamp((T-TEMPO.cenas[i].ini)/.16);
   const svg = (i && f<1 ? cena(i-1,T) : '') + `<g opacity="${i?f:1}">${cena(i,T)}</g>` + (TEMPO.cenas[i].legenda===false?'':legenda(T));
-  document.getElementById('p').innerHTML = svg;
+  // Nas provas, o vermelho marca onde ficam os botões e o texto do YouTube.
+  const guia = PROVAS ? '<g fill="#f00" opacity=".22"><path d="M0 1575H1080V1920H0ZM930 960H1080V1575H930Z"/></g>' : '';
+  document.getElementById('p').innerHTML = svg + guia;
 }
 function capa() { _n = 0; document.getElementById('p').innerHTML = CAPA(); }

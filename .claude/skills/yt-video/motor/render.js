@@ -4,7 +4,7 @@ const [pasta, modo] = process.argv.slice(2), FPS = 30, N = Math.min(4, require('
 (async () => {
   const tempo = modo === 'capa' ? {cenas:[],legendas:[]} : JSON.parse(fs.readFileSync(path.join(pasta,'tempo.json')));
   const html = `<style>@font-face{font-family:Lilita;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname,'lilita.woff2')).toString('base64')})}body{margin:0}</style>
-<svg id="p" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><script>const TEMPO=${JSON.stringify(tempo).replace(/</g,'\\u003c')};const CENAS={};let CAPA;</script>
+<svg id="p" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><script>const TEMPO=${JSON.stringify(tempo).replace(/</g,'\\u003c')};const PROVAS=${modo==='provas'};const CENAS={};let CAPA;</script>
 <script>${fs.readFileSync(path.join(__dirname,'desenho.js'))}</script><script>${fs.readFileSync(path.join(pasta,'cenas.js'))}</script>`;
   const abre = async b => { const p = await b.newPage({viewport:{width:1080,height:1920}}); const erros=[]; p.on('pageerror',e=>erros.push(e.message));
     await p.setContent(html); await p.evaluate(()=>document.fonts.load('20px Lilita')); if (erros.length) throw Error(erros.join('\n')); return p; };

@@ -19,19 +19,26 @@ Avisar o dono em uma linha ao terminar a pesquisa, com o tema decidido, e seguir
 
 Ver o que já funciona no YouTube, TikTok, Instagram, X e Reddit: que formato domina, que gancho se repete e o que ainda não fizeram.
 
-O vidIQ custa créditos (ver com `vidiq_balance`, que é grátis). Com 20 ou mais, usar estas quatro, uma vez cada (5 créditos cada):
-- `vidiq_outliers`: `contentType: short`, `language: pt`
-- `vidiq_instagram_tiktok_outlier_search`
-- `vidiq_keyword_research`: `mode: research`, `country: BR`
-- `vidiq_reddit_trending_post_search` ou `vidiq_x_trending_post_search` (só têm posts em inglês)
+Primeiro o que é grátis, sempre:
 
-Com menos créditos, usar só as primeiras que couberem e completar com `WebSearch` (`site:tiktok.com`, `site:instagram.com`, `site:youtube.com/shorts`, `site:x.com`, `site:reddit.com`), todas no mesmo turno. Dizer na entrega quais redes foram vistas e quais não. Nunca inventar número de views.
+```bash
+Q=.claude/skills/yt-video/motor/pesquisa.py
+python3 $Q canal @quemmandou_tonho     # o que o canal já fez e o que rendeu mais
+python3 $Q busca "tema em português"   # procura e concorrência; repetir com 2 ou 3 jeitos de dizer
+```
 
-Ver também os vídeos do próprio canal, para não repetir tema.
+E `WebSearch` no mesmo turno, uma por rede: `site:tiktok.com`, `site:instagram.com`, `site:x.com`, `site:reddit.com`.
+
+Depois o vidIQ, só se `vidiq_balance` (grátis) mostrar créditos. Cada uma custa 5:
+1. `vidiq_instagram_tiktok_outlier_search`: a única com números de TikTok e Instagram;
+2. `vidiq_outliers` com `contentType: short`, `language: pt`: o que está estourando agora;
+3. `vidiq_keyword_research` com `mode: research`, `country: BR`: só se o título depender de busca.
+
+Ler `videos/HISTORICO.md` e [ideias.md](ideias.md). Dizer na entrega quais redes foram vistas e quais não. Nunca inventar número de views.
 
 ## 2. Dar o veredito
 
-Nota de 0 a 2 em cada um: há procura ou vídeos recentes estourando; dá para entender em 2 segundos; tem consequência visual engraçada; tem virada; dá vontade de comentar.
+Nota de 0 a 2 em cada um: há procura ou vídeos recentes estourando; dá para entender em 2 segundos; tem consequência visual engraçada; tem virada; é diferente dos últimos vídeos do canal.
 
 - **7 a 10, forte:** fazer o tema dele.
 - **4 a 6, médio:** manter o tema e trocar o ângulo.
@@ -43,12 +50,14 @@ Não copiar roteiro, personagem ou arte de outro canal. Nada que uma criança po
 
 ## 3. Escrever
 
-Medidas do vídeo de referência do dono: 45 s, 15 falas, cerca de 130 palavras, corte a cada 3 s.
+Escolher um formato de [ideias.md](ideias.md) que não esteja nos 3 últimos vídeos, e a duração: **20 a 28 s** para uma piada, **52 a 59 s** para história com virada. O vídeo de referência do dono tem 45 s; fazer entre 35 e 50 s só se ele pedir.
+
+Cena de 2 a 4 s, sempre com algo mudando.
 
 1. **0 a 3 s:** a cena mais estranha, já acontecendo. Sem saudação nem apresentação.
-2. **Até 60%:** uma ação nova por cena. Frases de 4 a 12 palavras. Falar com "você" ou contar do Tonho, sem misturar.
+2. **Até 60%:** uma ação nova por cena, ligada à anterior por "mas", "só que" ou "por isso". Frases de 4 a 12 palavras. Falar com "você" ou contar do Tonho, sem misturar.
 3. **Perto de 60%:** a virada, que muda o sentido do que se viu.
-4. **Fim:** chega a vó, "Quem mandou, Tonho?", e uma pergunta de duas opções para os comentários.
+4. **Fim:** chega a vó, "Quem mandou, Tonho?", e uma pergunta de duas opções para os comentários. No vídeo curto, a pergunta vai só na descrição e num comentário fixado.
 
 Um fato verdadeiro curioso ajuda (no exemplo, o faro do lobo). Conferir em fonte antes de usar; sem fonte, tirar.
 
@@ -76,7 +85,7 @@ Abrir `provas.jpg` e `capa.png` **antes** do render, e `revisao.jpg` depois. Cor
 
 - a primeira imagem se entende sem som;
 - o desenho mostra o que a fala diz, no momento em que diz;
-- nada cortado, sobreposto ou tapado por etiqueta; rosto sempre visível;
+- nada cortado, sobreposto ou tapado por etiqueta; rosto sempre visível e fora do vermelho das provas (botões do YouTube);
 - cada cena tem movimento e é diferente da anterior;
 - manchete e legenda sem erro de português;
 - a capa se entende em tamanho de selo;
@@ -86,10 +95,11 @@ Claude não ouve o áudio: dizer isso e pedir ao dono que escute a voz.
 
 ## 6. Título, capa, descrição, tags e hora
 
-- **Título:** escrever dez, ficar com um e mais duas opções. Até 60 caracteres, com o assunto nos primeiros 40, e português com acento. Não contar a virada.
-- **Capa:** até três palavras, diferentes do título. Rosto grande com emoção e o objeto estranho. O aplicativo do YouTube pode só deixar escolher um quadro do vídeo no Short: dizer também em que segundo está o melhor quadro.
+- **Título:** escrever dez, ficar com um e mais duas opções. Até 45 caracteres de preferência, 60 no máximo, e português com acento. Pôr quem assiste na situação. Não contar a virada.
+- **Capa:** até três palavras, diferentes do título. Rosto grande com emoção e o objeto estranho. Se o Studio no computador não mostrar o envio de capa para Short, ele escolhe um quadro no celular: dizer em que segundo está o melhor.
 - **Descrição:** primeira linha com a palavra-chave, uma frase, a pergunta dos comentários e 3 hashtags com `#Shorts`.
-- **Tags:** 8 a 12, separadas por vírgula, no máximo 500 caracteres, das mais específicas para as gerais.
+- **Tags:** 5 a 8, separadas por vírgula. Ajudam pouco: não gastar pesquisa nelas.
+- **Comentário fixado:** a pergunta de duas opções.
 - **Hora:** `vidiq_best_time_to_post` com `language: pt` é grátis. A resposta vem em UTC: converter para Brasília (menos 3 h, pode mudar o dia). Dar um dia e uma hora, próximos da data de hoje, e o motivo. É referência de canais em português, não garantia.
 
 ## 7. Entregar
@@ -101,4 +111,4 @@ Enviar `video.mp4` e `capa.png` com `SendUserFile`, e no texto:
 3. **Quando postar:** dia e hora de Brasília, e por quê.
 4. O que não deu para conferir.
 
-Não publicar: quem posta é o dono. Gravar no git o `roteiro.json` e o `cenas.js`, para poder corrigir depois.
+Não publicar: quem posta é o dono. Gravar no git o `roteiro.json` e o `cenas.js`, e acrescentar uma linha a `videos/HISTORICO.md` (criar se não existir) com: data | título | formato | segundos | virada | views. Preencher as views dos anteriores com `pesquisa.py canal` e, a cada 5 vídeos, rever em `ideias.md` o que o canal já mostrou.

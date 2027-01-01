@@ -67,6 +67,14 @@ def blocos(ps, maximo=24):
     return out
 
 
+def volume(a):
+    """Força da voz em cada quadro (30 por segundo), para a boca acompanhar."""
+    import numpy as np
+    q = a[:len(a) // 533 * 533].reshape(-1, 533)  # 16000 / 30
+    v = np.sqrt((q ** 2).mean(1)); v = np.convolve(v, [.25, .5, .25], "same")
+    return [round(float(x), 2) for x in np.clip(v / max(np.percentile(v, 92), 1e-6), 0, 1)]
+
+
 def tempo(d, r):
     os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # o outro modo de baixar trava neste ambiente
     from faster_whisper import WhisperModel
@@ -101,8 +109,10 @@ def tempo(d, r):
         leg += blocos(ps)
     for i, c in enumerate(cenas):
         c["fim"] = cenas[i + 1]["ini"] if i + 1 < len(cenas) else dur
-    json.dump({"duracao": dur, "cenas": cenas, "legendas": [{"ini": b[0]["ini"], "fim": b[-1]["fim"], "palavras": b} for b in leg]},
+    json.dump({"duracao": dur, "volume": volume(a), "cenas": cenas, "legendas": [{"ini": b[0]["ini"], "fim": b[-1]["fim"], "palavras": b} for b in leg]},
               open(d / "tempo.json", "w"), ensure_ascii=False, indent=1)
+    if 35 <= dur <= 50:
+        print("AVISO: entre 35 e 50 s. Ver 'Duração' em SKILL.md.")
     print(f"{dur:.1f} s, {len(A)} palavras, {100 * sm.ratio():.0f}% iguais ao roteiro")
     for c in cenas:
         print(f"  {c['ini']:5.1f}-{c['fim']:5.1f}  {c['id']}")
@@ -161,7 +171,8 @@ def audio(d, r, tp):
 
 
 def node(d, modo):
-    sh("node", AQUI / "render.js", d, modo)
+    if subprocess.run(["node", str(AQUI / "render.js"), str(d), modo]).returncode:
+        sys.exit(f"Erro ao desenhar ({modo}): ver a mensagem acima")
 
 
 def provas(d, r):
@@ -172,6 +183,7 @@ def provas(d, r):
 
 
 def render(d, r):
+    (d / "video.mp4").unlink(missing_ok=True)  # se falhar, não sobra um vídeo antigo para aprovar
     tp = json.load(open(d / "tempo.json")); audio(d, r, tp); node(d, "video")
     sh("ffmpeg", "-v", "error", "-y", "-framerate", "30", "-i", d / ".quadros/%05d.jpg", "-i", d / ".mix.wav",
        "-af", "loudnorm=I=-14:TP=-1.5:LRA=7", "-ar", "48000", "-c:v", "libx264", "-preset", "fast", "-crf", "18",
@@ -180,15 +192,18 @@ def render(d, r):
 
 
 def revisar(d, r):
+    import numpy as np
     v = d / "video.mp4"; ok = True
     j = json.loads(sh("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", v, capture_output=True).stdout)
     s = next(x for x in j["streams"] if x["codec_type"] == "video"); dur = float(j["format"]["duration"])
     e = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(v), "-af", "ebur128=peak=true", "-vf", "blackdetect=d=0.1,freezedetect=n=-60dB:d=1.5", "-f", "null", "-"], capture_output=True, text=True).stderr
     lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1])
+    y = np.frombuffer(sh("ffmpeg", "-v", "error", "-i", v, "-vf", "fps=1,scale=54:96", "-f", "rawvideo", "-pix_fmt", "gray", "-", capture_output=True).stdout, np.uint8)
+    luz = y.mean() / 255
     for nome, passou, valor in [("1080x1920", (s["width"], s["height"]) == (1080, 1920), f"{s['width']}x{s['height']}"),
                                 ("tem áudio", any(x["codec_type"] == "audio" for x in j["streams"]), ""),
                                 ("até 60 s", dur <= 60, f"{dur:.1f} s"), ("volume perto de -14", -16 <= lufs <= -12, f"{lufs} LUFS"),
-                                ("sem tela preta", "black_start" not in e, ""), ("sem imagem parada", "freeze_start" not in e, "")]:
+                                ("claro o bastante", luz >= .4, f"{luz:.2f}"), ("sem tela preta", "black_start" not in e, ""), ("sem imagem parada", "freeze_start" not in e, "")]:
         ok &= passou; print("OK   " if passou else "FALHA", nome, valor)
     n = max(1, round(dur / 18 * 10) / 10)
     sh("ffmpeg", "-v", "error", "-y", "-i", v, "-vf", f"fps=1/{n},scale=300:-1,tile=6x3", "-frames:v", "1", d / "revisao.jpg")
