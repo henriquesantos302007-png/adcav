@@ -238,6 +238,21 @@ main > .seccao:first-child { padding-top: 26px; }
 .relacionados h2 { margin-bottom: 22px; }
 #produto > h1 + p { margin: 14px 0 20px; }
 
+/* Guias */
+.guias { display: grid; gap: 34px; }
+.guias a { display: block; text-decoration: none; }
+.guias img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--foto); }
+.guias h2, .guias h3 { margin: 14px 2px 4px; font-size: 1.3rem; line-height: 1.2; letter-spacing: -.03em; }
+.guias p { margin-inline: 2px; color: var(--cinza); }
+.guias-entrada { max-width: 46ch; margin: 16px 0 34px; font-size: 1.125rem; }
+.guia figure { margin: 30px 0 0; }
+.guia figure img { width: 100%; height: auto; border-radius: var(--foto); }
+.guia figcaption { margin-top: 8px; color: var(--cinza); font-size: .85rem; }
+.guia p + .dados { margin-top: 16px; }
+.guia .dados + p { margin-top: 16px; }
+.guia p .botao { margin-top: 20px; }
+.guia .nota { margin-top: 34px; }
+
 /* Perfil */
 .perfil-topo { margin-top: 34px; align-items: center; min-height: 44px; }
 .perfil-titulo { margin: 60px 0 10px; }
@@ -310,6 +325,7 @@ main > .seccao:first-child { padding-top: 26px; }
   .recomendacao .cartao-foto, .recomendacao .cartao-foto img { height: 100%; }
   .recomendacao-texto { padding: 28px; }
   .recomendacao:only-child .recomendacao-texto { padding: 56px; }
+  .guias { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .filtros { margin-top: 26px; gap: 14px; }
   .filtros .campo-largo { max-width: 620px; }
   .chips { margin-inline: 0; padding-inline: 0; }

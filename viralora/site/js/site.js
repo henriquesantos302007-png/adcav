@@ -71,7 +71,7 @@ function desenharMoldura() {
   const botao = el("button", { type: "button", class: "menu-botao", "aria-expanded": "false", "aria-controls": "menu", "aria-label": t.menu.abrir }, icone(ICONES.menu));
   const menu = el("nav", { id: "menu", class: "menu", "aria-label": t.menu.nome },
     link("catalogo", "/catalogo.html"), el("a", { href: ir("/catalogo.html", { selo: "novo" }) }, t.menu.novidades),
-    el("a", { href: ir("/catalogo.html", { selo: "popular" }) }, t.menu.populares), link("sobre", "/sobre.html"), link("contacto", "/contacto.html"));
+    el("a", { href: ir("/catalogo.html", { selo: "popular" }) }, t.menu.populares), link("guias", "/guias.html"), link("sobre", "/sobre.html"), link("contacto", "/contacto.html"));
   const alternar = (aberto) => {
     menu.classList.toggle("aberto", aberto);
     botao.setAttribute("aria-expanded", String(aberto));
@@ -98,7 +98,7 @@ function desenharMoldura() {
       CATEGORIAS.map((c) => el("a", { href: ir("/catalogo.html", { categoria: c }) }, t.categorias[c]))),
     el("nav", { "aria-label": t.menu.rodape }, el("h2", {}, "VIRALORA"),
       link("transparencia", "/transparencia.html"), link("privacidade", "/privacidade.html"),
-      link("sobre", "/sobre.html"), link("contacto", "/contacto.html"))));
+      link("guias", "/guias.html"), link("sobre", "/sobre.html"), link("contacto", "/contacto.html"))));
 
   // Barra fixa no fundo do telemóvel, ao alcance do polegar.
   const selo = pagina === "catalogo" ? params.get("selo") : null;

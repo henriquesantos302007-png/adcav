@@ -15,6 +15,9 @@ Ilustram categorias e exemplos. Não são fotografias de produtos à venda.
 | lifestyle | https://images.unsplash.com/photo-1581605405669-fcdf81165afa |
 | fitness | https://images.unsplash.com/photo-1571902943202-507ec2618e8f |
 | beleza | https://images.unsplash.com/photo-1596462502278-27bfdc403348 |
+| guia-projetor | https://images.unsplash.com/photo-1626379953822-baec19c3accd |
+| guia-auriculares | https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46 |
+| guia-treino | https://www.pexels.com/photo/black-skip-rope-45056/ (Pexels, uso gratuito, https://www.pexels.com/license/) |
 | foto-candeeiro | https://images.unsplash.com/photo-1507473885765-e6ed057f782c |
 | foto-auscultadores (três recortes) | https://images.unsplash.com/photo-1546435770-a3e426bf472b |
 | foto-relogio | https://images.unsplash.com/photo-1523275335684-37898b6baf30 |

@@ -39,7 +39,7 @@ const comProdutos = async (p, lista, dominios = ["loja.example"], regra = { prec
   await p.route("**/dados/vendedores.json", (r) => r.fulfill({ json: dominios.map((dominio) => ({ dominio, ...regra })) }));
   await p.route("**/dados/produtos.json", (r) => r.fulfill({ json: lista }));
 };
-const paginas = ["/", "/catalogo.html", "/produto.html?p=exemplo-garrafa", "/sobre.html", "/contacto.html", "/privacidade.html", "/transparencia.html", "/perfil.html", "/nao-existe"];
+const paginas = ["/", "/catalogo.html", "/produto.html?p=exemplo-garrafa", "/sobre.html", "/contacto.html", "/privacidade.html", "/transparencia.html", "/perfil.html", "/guias.html", "/guia-mini-projetor.html", "/guia-auriculares-sem-fios.html", "/guia-treinar-em-casa.html", "/nao-existe"];
 
 teste("sem produtos reais, o público não vê exemplos", async (p) => {
   for (const c of ["/", "/catalogo.html"]) { await comProdutos(p, []); await abrir(p, c); assert.equal(await p.locator(".cartao").count(), 0); await p.getByText("Ainda não há produtos publicados").waitFor(); }
@@ -47,7 +47,7 @@ teste("sem produtos reais, o público não vê exemplos", async (p) => {
 });
 teste("menu do telemóvel leva a todas as páginas", async (p) => {
   await abrir(p, "/?demo=1");
-  for (const [n, t] of [["Explorar", "Explorar"], ["Sobre", "Sobre a VIRALORA"], ["Contacto", "Contacto"]]) {
+  for (const [n, t] of [["Explorar", "Explorar"], ["Guias", "Guias de compra"], ["Sobre", "Sobre a VIRALORA"], ["Contacto", "Contacto"]]) {
     await p.getByRole("button", { name: "Menu" }).click(); await p.locator("#menu").getByRole("link", { name: n, exact: true }).click();
     await p.getByRole("heading", { level: 1, name: t }).waitFor(); assert.match(p.url(), /demo=1/);
   }
