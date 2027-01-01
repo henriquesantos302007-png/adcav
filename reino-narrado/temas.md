@@ -44,3 +44,5 @@ Série "A história que muda na segunda vez" (ficção): o fim emenda no começo
 Série **"A Torre"** (5 partes, ficção): textos em `reino-narrado/series/a-torre.md`, aprovada pelo dono em 29/12/2026.
 
 Série **"A Chama Não Mente"** com o Pavio, personagem fixa (5 episódios): `reino-narrado/series/pavio.md`, aprovada em 30/12/2026. Temas reservados: Tutancâmon, Drácula/Vlad, Curupira, Titanic.
+
+Vídeo longo **"O Oitavo Pedestal"** (4:11, 16:9, 2D), feito em 01/01/2027, ainda não postado: quadrinho original, com heróis próprios (Farol, Maré, Bigorna, Pipa, Compasso, Raiz, Eco, Véspera), Iara e o Rei de Vidro. Ficção. O dono tinha pedido Guerras Secretas: não se usam personagens nem enredos da Marvel, faz-se história própria.
