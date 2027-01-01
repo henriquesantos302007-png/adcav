@@ -17,13 +17,15 @@ CAPAS=dict(varginha=(3,2.2,330,1.25,0,'ELAS VIRAM','UM ET?!',A,C),bermudas=(2,2.
  emus=(11,0,520,1.0,0,'','',((492,735),(960,520)),((75,520),(688,815))),
  rauls=(11,0,640,1.0,0,'','',((492,735),(960,60)),((330,352),(572,352))),
  mike=(16,0,640,1.0,0,'','',((548,350),(770,350)),((330,352),(572,352))),
+ larry=(18,0,640,1.0,0,'','',((492,735),(880,70)),((265,70),(688,815))),
  **{'elisa-short':('fundo.jpg',0,0,0,0,'A PORTA','NÃO FECHAVA',A,C)})     # quadro real do elevador, vazio
 # cada capa de um tipo diferente (regra do dono). Tipos: 'susto' (as duas em baixo, apavoradas: freddy, roanoke) e os de MONTA: escala, x e y da cara, inclinacao, olhar; frente = cena recortada a frente delas
 MONTA=dict(detetive=dict(kenia=(1.22,262,985,4,1),lumi=(1.22,815,985,-4,-1),frente=(12,1010,1.75)),
  danca=dict(kenia=(1.12,235,930,-5,1),lumi=(1.12,745,850,8,-1),frente=(15,985,1.27),boca=.9),
  emus=dict(kenia=(.98,185,1330,-6,3),lumi=(.98,890,1330,6,-3),boca=.85),
  rauls=dict(kenia=(1.0,310,1090,-5,3),lumi=(1.0,765,1230,6,-3),frente=(12,640,2.62),boca=.95,luz=0),
- mike=dict(kenia=(1.15,262,470,-7,2),lumi=(1.15,822,470,7,-2),frente=(17,890,1.7),boca=1,luz=.5,olhos='novos'))     # a acusarem-se, com o emu gigante atras
+ mike=dict(kenia=(1.15,262,470,-7,2),lumi=(1.15,822,470,7,-2),frente=(17,890,1.7),boca=1,luz=.5,olhos='novos'),
+ larry=dict(kenia=(.88,232,1040,5,2),lumi=(.88,830,1060,-5,-2),agarra=dict(kenia=(410,905,-3.5),lumi=(678,885,3.5)),frente=(19,133,1.66),boca=1,luz=.3,olhos='novos'))     # a acusarem-se, com o emu gigante atras
 def olhos_novos(p):
     """olhos bem abertos desenhados na propria arte (iguais dos dois lados), em vez de esticar os originais, que deforma as pupilas"""
     K=8;ken=p.n=='kenia';E=((614,252,26,0),(701,252,22,0)) if ken else ((391,254,28,-6),(491,243,26,-6));C=((0,18,110),(20,90,235),(90,180,255)) if ken else ((40,8,90),(125,35,215),(205,130,255))
@@ -58,18 +60,23 @@ def capa(ep):
         im=im+.55*cv2.GaussianBlur(np.clip(im-120,0,None),(0,0),38);g=im.mean(2,keepdims=True);im=np.clip(g+(im-g)*1.2,0,255);im=255*(im/255)**.85;y,x=np.mgrid[:1920,:1080];im*=np.clip(1.18-.62*(((x-540)/760)**2+((y-820)/1150)**2),.25,1)[...,None]
     z=dict(mw=.6,mouth=.2 if foto else .8,wide=1.4,blink=0,look=0,lean=0,hip=0,bounce=0,nod=0,hair=1,drag=0,glow=.9);s=.95;Z=1.2 if medo else 1;TX=dict(kenia=-462,lumi=300)     # sem letreiro as duas ficam maiores
     if medo:z.update(mouth=1,mw=0,wide=2.2,glow=.5)
+    maos=[]
     for n,h,tx,tilt,cor in(('kenia',mk,-290,5 if medo else -5,(255,150,90)),('lumi',ml,400,-5 if medo else 5,(255,95,190))):
         r=Puppet(n).render(.5,{**z,'handL':h[0],'handR':h[1],'tilt':tilt}).astype(np.float32)
         if mt:e,x,y,g,o=mt[n];p=Puppet(n);novo=mt.get('olhos')=='novos';novo and olhos_novos(p);r=p.render(.5,{**z,'handL':h[0],'handR':h[1],'tilt':g,'look':0 if novo else o,'wide':0 if novo else 1.4,'mouth':mt.get('boca',.35),'glow':.4}).astype(np.float32)
         r[...,:3]=255*(r[...,:3]/255)**(.72 if n=='lumi' else .85)*r[...,3:]/255
         G=np.float32([[e,0,x-CARA[n][0]*e],[0,e,y-CARA[n][1]*e]]) if mt else np.float32([[s*Z,0,(tx if not medo else TX[n])],[0,s*Z,1080 if medo else 1130]])
+        if mt and 'agarra' in mt:     # roda o corpo em volta da mao que agarra, como quem baloica
+            hx,hy,an=mt['agarra'][n];G=(np.vstack([cv2.getRotationMatrix2D((hx,hy),an,1),[0,0,1]])@np.vstack([G,[0,0,1]]))[:2].astype(np.float32)
         r=cv2.warpAffine(r,G,(1080,1920),flags=cv2.INTER_AREA);a=r[...,3:]/255
         for q,c in((cv2.GaussianBlur(a[...,0],(0,0),26)*.9,cor),(cv2.dilate(a[...,0],np.ones((13,13))),(255,255,255))):
             q=q[...,None];im=im*(1-q)+np.array(c,np.float32)*q
         im=im*(1-a)+r[...,:3]
+        if mt and 'agarra' in mt:maos.append((hx,hy,a,r))
     if mt and 'frente' in mt:     # recorte exato: a mesma cena em preto e em branco da a transparencia
         c,y,k=mt['frente'];p,b=(cena3d(ep,c,v,y,k,0) for v in(0,1));p0,b0=(p[0,0],b[0,0]) if (b[0,0]-p[0,0]).min()>9 else (np.zeros(3),np.full(3,255.));a=1-((b-p)/(b0-p0)).mean(2,keepdims=True).clip(0,1);p=p-p0*(1-a)     # se a moldura tapa o canto, o fundo e preto e branco puros
         im+=mt.get('luz',.8)*cv2.GaussianBlur(a[...,0],(0,0),70)[...,None]*np.float32([40,130,215]);im=im*(1-a)+p
+        for hx,hy,a,r in maos:b=np.s_[hy-48:hy+52,hx-52:hx+52];im[b]=im[b]*(1-a[b])+r[b][...,:3]     # os dedos ficam a frente do que agarram
     P=Image.fromarray(np.clip(im,0,255).astype(np.uint8)[...,::-1]);d=ImageDraw.Draw(P)
     if medo:     # olhos arregalados, boca a tremer, lagrimas e suor (a Kenia em pixels de 4, como o desenho dela)
         for px,cor,olhos,(bx,by) in((4,'#2f7dff',((296,1368),(380,1376)),(337,1413)),(1,'#a040ff',((764,1382),(858,1362)),(824,1415))):

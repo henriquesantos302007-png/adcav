@@ -4,7 +4,7 @@ import cv2,numpy as np,json,subprocess,sys,os,wave
 from PIL import Image,ImageDraw,ImageFont
 sys.path.append(os.getcwd())
 from ep import LN,TXT,PO,CLOSE,som,cenas
-import ep;SENTA=getattr(ep,'SENTA',None);CEL=getattr(ep,'CEL',None);MOV=getattr(ep,'MOV',None);CALMO=getattr(ep,'CALMO',())     # falas em que ninguem pula
+import ep;SENTA=getattr(ep,'SENTA',None);CEL=getattr(ep,'CEL',None);MOV=getattr(ep,'MOV',None);BALAO=getattr(ep,'BALAO',None);CALMO=getattr(ep,'CALMO',())     # falas em que ninguem pula
 from puppet import Puppet,REST,SENTA as ANCA
 FPS,SR=30,44100;GAP=.14
 T0=[];t=.05
@@ -114,7 +114,10 @@ class Act:
         am=None;asa=cab=0
         if MOV:     # MOV(nome,T0,t) -> (presenca, alvo das maos, asas 0-1, segurar a cabeca 0-1)
             k,al,asa,cab=MOV(s.n,T0,t);h=h*(1-k)+(np.float32(al)+np.float32([[0,10*asa*np.sin(t*17)]]))*k;am=(asa,.25+.95*np.sin(t*17));a+=cab*5*np.sin(t*13)
-        return dict(asa=am,cel=ce,sit=si,px=px,hop=hop,sq=sq,rot=rot,handL=h[0],handR=h[1],mouth=E,mw=float(s.C[f]),blink=bl,wide=.9*max(0,E-.75)*3+(.5 if abs(a)>=4 else 0),look=side*(1.5+3.5*np.sin(t*.9)*.4) if me else side*5,
+        ba=None
+        if BALAO:     # BALAO(nome,T0,t) -> (mao no balao 0-1, altura 0-1, segundos desde o estouro)
+            k,v,ex=BALAO(s.n,T0,t);al=(905,255) if s.n=='kenia' else (700,245);h[1]=h[1]*(1-k)+np.float32(al)*k;hop=hop*(1-v)+v*(105+14*np.sin(t*3.1+w));rot=rot*(1-v)+v*6*np.sin(t*2.3+w);px+=v*8*np.sin(t*1.7+w);ba=(k,ex,h[1])
+        return dict(balao=ba,asa=am,cel=ce,sit=si,px=px,hop=hop,sq=sq,rot=rot,handL=h[0],handR=h[1],mouth=E,mw=float(s.C[f]),blink=bl,wide=.9*max(0,E-.75)*3+(.5 if abs(a)>=4 else 0),look=side*(1.5+3.5*np.sin(t*.9)*.4) if me else side*5,
           tilt=a+1.8*np.sin(t*1.1+w)+tk*2*np.sin(t*4.1*w),lean=b+5*np.sin(t*.8+w)+tk*6*np.sin(t*2.6*w),hip=8*np.sin(t*1.25*w)+tk*8*np.sin(t*2.6*w+1),
           bounce=tk*7*abs(np.sin(t*3.6*w)),nod=asa*13*max(0,np.sin(t*8.5))+E*7+(0 if me else 4*np.sin(t*2.2)**8*2),hair=1+.5*tk+.5*hr,drag=hr*6*np.sin(t*2.7),glow=.3+E if me else .15,me=me)
 CX={'kenia':655,'lumi':452};PX={'kenia':268,'lumi':800};SZ=.80
@@ -131,6 +134,15 @@ SCN,CUE=cenas(T0)    # [(instante, cena 3D, segundo inicial dentro da cena)]
 def cena(t):return max(0,sum(x[0]<=t for x in SCN)-1)
 def scene(t):
     i=cena(t);return Image.open(f'{BG}/bg/{int(round(t*FPS)):05d}.jpg'),(max(0,1-(t-SCN[i][0])/.16) if i else 0)
+def balao(im,x,y,k,ex,cor,t,z):
+    """balao com fio, da mao (x,y) para cima; rebenta quando ex>0"""
+    L=Image.new('RGBA',(1080*2,1920*2));d=ImageDraw.Draw(L);e=lambda X,Y,a,b,c:d.ellipse([2*(X-a),2*(Y-b),2*(X+a),2*(Y+b)],fill=c);R=62*k*z;cx,cy=x+14*np.sin(t*2.6),y-(70+62*k)*z
+    if ex<0:
+        d.line([2*x,2*(y+10),2*(x+6),2*(y-35),2*cx,2*(cy+R)],fill=(255,255,255,255),width=7);e(cx,cy,R+7,R*1.14+7,(14,6,22,255));d.polygon([(2*(cx-14),2*(cy+R*1.14+16)),(2*(cx+14),2*(cy+R*1.14+16)),(2*cx,2*(cy+R))],fill=(*cor,255));e(cx,cy,R,R*1.14,(*cor,255));e(cx-R*.36,cy-R*.45,R*.2,R*.3,(255,255,255,210))
+    elif ex<.35:
+        for i in range(12):
+            a=i*np.pi/6;q=30+ex*420;X,Y=cx+np.cos(a)*q,cy+np.sin(a)*q+ex*ex*300;w=15*(1-ex/.35);d.line([2*(X-np.cos(a)*w),2*(Y-np.sin(a)*w),2*(X+np.cos(a)*w),2*(Y+np.sin(a)*w)],fill=(255,255,255,255) if i%2 else (*cor,255),width=18)
+    x0,y0,x1,y1=(max(0,int(cx-240)),max(0,int(cy-240)),min(1080,int(cx+240)),min(1920,int(y+60)));p=np.asarray(L.crop((2*x0,2*y0,2*x1,2*y1)).resize((x1-x0,y1-y0),1)).astype(np.float32);a=p[...,3:]/255;im[y0:y1,x0:x1]=im[y0:y1,x0:x1]*(1-a)+p[...,2::-1]*a;return im
 def frame(f,A,caps):
     t=f/FPS;bg,fl=scene(t);cx,cy,z=cam(t);bz=1+(z-1)*.25;im=np.asarray(bg)[...,::-1]
     im=cv2.resize(im,(1080,1920),interpolation=cv2.INTER_NEAREST)
@@ -142,11 +154,15 @@ def frame(f,A,caps):
     for n in sorted(A,key=lambda n:st[n]['me']):
         o=st[n];r=P[n].render(t,o);s=SZ*z;tx=540+(PX[n]-cx)*z-CX[n]*s;ty=1290+(1822-cy)*z-1225*s+((ANCA[1]-ANCA[0])*ANCA[2]-105)*o['sit']*s
         r[...,:3]=255*(r[...,:3]/255)**(.80 if n=='lumi' else .92);r[...,:3]*=r[...,3:]/255
-        c,q=np.cos(np.radians(o['rot'])),np.sin(np.radians(o['rot']));sx,sy=s*(1-o['sq']*.7),s*(1+o['sq']);fx=tx+CX[n]*s+o['px']*z;fy=ty+1225*s;tx=fx-CX[n]*s;gy=fy-o['hop']*z
+        c,q=np.cos(np.radians(o['rot'])),np.sin(np.radians(o['rot']));q_=q;sx,sy=s*(1-o['sq']*.7),s*(1+o['sq']);fx=tx+CX[n]*s+o['px']*z;fy=ty+1225*s;tx=fx-CX[n]*s;gy=fy-o['hop']*z
         r=cv2.warpAffine(r,np.float32([[sx*c,-sy*q,fx-sx*c*CX[n]+sy*q*1225],[sx*q,sy*c,gy-sx*q*CX[n]-sy*c*1225]]),(1080,1920),flags=cv2.INTER_AREA);a=r[...,3:]/255
         sh=np.zeros((480,270),np.float32);cv2.ellipse(sh,(int((tx+CX[n]*s)/4),int((ty+1226*s)/4)),(int(76*s*(1-o['hop']/220)),int(9*s)),0,0,360,.6*(1-o['sit']),-1);im*=1-cv2.resize(cv2.GaussianBlur(sh,(0,0),3),(1080,1920))[...,None]
         if o['me']:   # halo de quem fala
             q=cv2.resize(cv2.GaussianBlur(cv2.resize(a[...,0],(270,480),interpolation=3),(0,0),8),(1080,1920))[...,None];im+=q*np.array(COL[n][::-1],np.float32)*(.16+.22*o['mouth'])
+        if o['balao'] and o['balao'][0]>.02:
+            k,ex,hd=o['balao'];vx,vy=(hd[0]-CX[n])*sx,(hd[1]-1225)*sy;X=fx+vx*c-vy*q_;Y=gy+vx*q_+vy*c;im=im*(1-a)+r[...,:3]*(1 if o['me'] else .80);a=0;r=np.zeros((1,1,3))
+            im=balao(im,X,Y,k,ex,(70,150,255) if n=='kenia' else (185,80,255),t,z)
+            continue
         im=im*(1-a)+r[...,:3]*(1 if o['me'] else .80)
     im=im*(1-fl*.7)+255*fl*.35
     pil=Image.fromarray(np.clip(im,0,255).astype(np.uint8)[...,::-1]);caption(pil,t,caps)
