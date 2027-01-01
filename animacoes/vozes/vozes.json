@@ -1,4 +1,4 @@
 {
- "kenia": {"voz": "Yasmin Alves", "voice_id": "lWq4KDY8znfkV0DrK8Vb", "modelo": "eleven_v4", "referencia": "kenia.mp3"},
- "lumi": {"voz": "Bea", "voice_id": "cabLxBh81HurPAAJfEHo", "modelo": "eleven_v4", "referencia": "lumi.mp3"}
+ "kenia": {"voz": "Keren", "voice_id": "33B4UnXyTNbgLmdEDh5P", "modelo": "vidiq_voiceover_generate (dialogue)", "referencia": "kenia.mp3", "antes": "Yasmin Alves, kenia-antiga.mp3"},
+ "lumi": {"voz": "Roberta", "voice_id": "RGymW84CSmfVugnA5tvA", "modelo": "vidiq_voiceover_generate (dialogue)", "referencia": "lumi.mp3", "antes": "Bea, lumi-antiga.mp3"}
 }

@@ -105,10 +105,11 @@ class Puppet:
         if k>1:q[...,3]=(q[...,3]>120)*255;q=cv2.resize(q,(2*R,2*R),interpolation=cv2.INTER_NEAREST)
         a=q[...,3:]/255;p=p*(1-a)+(q[...,:3]*(1 if k>1 else 255/np.maximum(q[...,3:],1)))*a
         im=im.copy();im[y-R:y+R,x-R:x+R]=np.clip(p,0,255);return im
-    def curve(s,sh,hd,side,L):
+    def curve(s,sh,hd,side,L,asa=None):
         """IK de dois ossos; cotovelo para fora, curva arredondada"""
         S0=np.float32(sh);v=np.float32(hd)-S0;d=np.hypot(*v);a=L/2;d2=np.clip(d,L*.22,L*.995);v=v/max(d,1);H=S0+v*d2
         h=np.sqrt(max(a*a-d2*d2/4,0));n=np.float32([side*.88,.47])   # cotovelo sempre para fora e para baixo
+        if asa:n[1]=.47*(1-asa[0])-asa[1]*asa[0];n/=np.hypot(*n)     # asas: o cotovelo sobe e desce
         E=S0+v*d2/2+n*h
         t=np.linspace(0,1,9)[:,None];A=S0+(E-S0)*.45;B=E+(H-E)*.55
         bz=(1-t)**2*A+2*t*(1-t)*E+t*t*B
@@ -191,7 +192,7 @@ class Puppet:
         out=body.copy();out[...,:3]*=1+ne*o['glow']*.5
         for sd,hd,sh in((-1,o['handL'],s.c['sh'][0]),(1,o['handR'],s.c['sh'][1])):
             iy,ix=int(sh[1]/Q),int(sh[0]/Q);p=(sh[0]+dx[iy,ix],sh[1]+dy[iy,ix]);L=s.c['L']-55
-            s.arm(out,s.curve(p,hd,sd,L),sd,L)
+            s.arm(out,s.curve(p,hd,sd,L,o.get('asa')),sd,L)
         if o.get('cel'):s.celular(out,o['handR'],*o['cel'])
         cv=cv2.remap(s.cov,mx,my,cv2.INTER_LINEAR)[...,None]
         out[...,:3]=out[...,:3]*(1-cv)+body[...,:3]*cv

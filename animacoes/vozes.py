@@ -1,5 +1,5 @@
-"""Voz fixa do canal (vozes/vozes.json + gravacoes de referencia). Nao e clone: sao as proprias vozes do ElevenLabs, sempre pelo mesmo voice_id.
-python vozes.py texto episodio    pedidos prontos para o conector do ElevenLabs, um por voz (emocao: marcas em ingles no texto, ex. [sad])
+"""Vozes do canal (vozes/vozes.json + gravacoes de referencia), sempre pelo mesmo voice_id. Nao e clone: sao vozes prontas do catalogo.
+python vozes.py texto episodio    o "dialogue" pronto para vidiq_voiceover_generate (emocao: marcas em ingles no texto, ex. [sad])
 python vozes.py confere episodio  compara kenia.mp3 e lumi.mp3 com as referencias; falha se a voz nao for a mesma
 Precisa de onnxruntime e kaldi-native-fbank; o modelo de comparacao (26 MB) e descarregado uma vez."""
 import json,os,sys,subprocess,urllib.request
@@ -9,7 +9,7 @@ M=os.path.expanduser('~/.cache/voz-resnet34.onnx');URL='https://huggingface.co/c
 MIN=.80   # medido: mesma voz 0,89 a 0,97; vozes diferentes ate 0,75
 def falas(ep):
     s=open(f'{D}/{ep}/ep.py').read();ns={};exec(s[s.index('FALAS='):s.index('LN,TXT')],ns);return ns['FALAS']
-def pedidos(F):return [dict(quem=n,voice_id=v['voice_id'],model_id=v['modelo'],generations_count=1,prompt='\n\n'.join(t for w,t in F if w==n)) for n,v in V.items() if any(w==n for w,_ in F)]
+def pedidos(F):return dict(speakers=[dict(name=n,voiceId=v['voice_id']) for n,v in V.items()],turns=[dict(speakerName=w,text=t) for w,t in F])
 def marca(mp3):
     import onnxruntime as ort,kaldi_native_fbank as k
     if not os.path.exists(M):os.makedirs(os.path.dirname(M),exist_ok=True);urllib.request.urlretrieve(URL,M+'.tmp');os.replace(M+'.tmp',M)

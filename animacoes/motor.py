@@ -4,7 +4,7 @@ import cv2,numpy as np,json,subprocess,sys,os,wave
 from PIL import Image,ImageDraw,ImageFont
 sys.path.append(os.getcwd())
 from ep import LN,TXT,PO,CLOSE,som,cenas
-import ep;SENTA=getattr(ep,'SENTA',None);CEL=getattr(ep,'CEL',None);CALMO=getattr(ep,'CALMO',())     # falas em que ninguem pula
+import ep;SENTA=getattr(ep,'SENTA',None);CEL=getattr(ep,'CEL',None);MOV=getattr(ep,'MOV',None);CALMO=getattr(ep,'CALMO',())     # falas em que ninguem pula
 from puppet import Puppet,REST,SENTA as ANCA
 FPS,SR=30,44100;GAP=.14
 T0=[];t=.05
@@ -111,9 +111,12 @@ class Act:
         ce=None
         if CEL:     # celular na mao: CEL(nome,T0,t) -> (presenca, vira 0-1, (cor,texto), alvo da mao)
             k,v,tx,al=CEL(s.n,T0,t);h[1]=h[1]*(1-k)+(np.float32(al)+np.float32([4*np.sin(t*2.1),5*np.sin(t*2.9)]))*k;ce=(k,v,tx)
-        return dict(cel=ce,sit=si,px=px,hop=hop,sq=sq,rot=rot,handL=h[0],handR=h[1],mouth=E,mw=float(s.C[f]),blink=bl,wide=.9*max(0,E-.75)*3+(.5 if abs(a)>=4 else 0),look=side*(1.5+3.5*np.sin(t*.9)*.4) if me else side*5,
+        am=None;asa=cab=0
+        if MOV:     # MOV(nome,T0,t) -> (presenca, alvo das maos, asas 0-1, segurar a cabeca 0-1)
+            k,al,asa,cab=MOV(s.n,T0,t);h=h*(1-k)+(np.float32(al)+np.float32([[0,10*asa*np.sin(t*17)]]))*k;am=(asa,.25+.95*np.sin(t*17));a+=cab*5*np.sin(t*13)
+        return dict(asa=am,cel=ce,sit=si,px=px,hop=hop,sq=sq,rot=rot,handL=h[0],handR=h[1],mouth=E,mw=float(s.C[f]),blink=bl,wide=.9*max(0,E-.75)*3+(.5 if abs(a)>=4 else 0),look=side*(1.5+3.5*np.sin(t*.9)*.4) if me else side*5,
           tilt=a+1.8*np.sin(t*1.1+w)+tk*2*np.sin(t*4.1*w),lean=b+5*np.sin(t*.8+w)+tk*6*np.sin(t*2.6*w),hip=8*np.sin(t*1.25*w)+tk*8*np.sin(t*2.6*w+1),
-          bounce=tk*7*abs(np.sin(t*3.6*w)),nod=E*7+(0 if me else 4*np.sin(t*2.2)**8*2),hair=1+.5*tk+.5*hr,drag=hr*6*np.sin(t*2.7),glow=.3+E if me else .15,me=me)
+          bounce=tk*7*abs(np.sin(t*3.6*w)),nod=asa*13*max(0,np.sin(t*8.5))+E*7+(0 if me else 4*np.sin(t*2.2)**8*2),hair=1+.5*tk+.5*hr,drag=hr*6*np.sin(t*2.7),glow=.3+E if me else .15,me=me)
 CX={'kenia':655,'lumi':452};PX={'kenia':268,'lumi':800};SZ=.80
 def cam(t):
     def g(i):

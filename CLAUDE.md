@@ -1,23 +1,24 @@
 # Canal @keniaelumi (animacoes/)
 
-## Voz fixa (regra permanente do dono do canal)
-- As vozes estão em `animacoes/vozes/vozes.json`; as gravações originais em `animacoes/vozes/kenia.mp3` e `lumi.mp3`. Nunca pedir nova gravação nem trocar de voz.
-- Em cada vídeo novo: escrever `FALAS` em `<episodio>/ep.py` → `python vozes.py texto <episodio>` → enviar cada pedido, sem alterar, ao conector do ElevenLabs (`creative_generate_speech`, 1 geração) → guardar em `<episodio>/kenia.mp3` e `lumi.mp3` → `python vozes.py confere <episodio>`. O `render.sh` repete a conferência e para se a voz for outra.
-- Só muda o texto. A emoção acompanha a história com marcas no início da fala (`[serious]`, `[softly]`, `[sad]`, `[curious]`, `[excited]`...). Não usar marcas que mudem o timbre ou o sotaque (`[deep voice]`, `[strong X accent]`).
-- Não é clonagem: são as próprias vozes do ElevenLabs (Yasmin Alves e Bea) pelo mesmo `voice_id`. Nunca dizer que a voz foi clonada. Se uma ferramenta exigir referência, usar as gravações guardadas.
-- Ver os créditos antes (`account_get_usage`, 10.000 por mês). Sem créditos: avisar; não trocar de voz em silêncio.
+## Vozes (regra do dono, 01/01/2027: o Claude faz todas as vozes)
+- O dono trocou as vozes: agora são vozes novas, com jeito parecido ao das antigas, e é o Claude que as gera. Não pedir ao dono que grave.
+- Kenia = Keren (`33B4UnXyTNbgLmdEDh5P`), Lumi = Roberta (`RGymW84CSmfVugnA5tvA`), no conector vidIQ. Dados em `animacoes/vozes/vozes.json`; referências em `kenia.mp3` e `lumi.mp3`. As antigas (Yasmin Alves e Bea) estão em `*-antiga.mp3` e só servem aos vídeos antigos. Não trocar outra vez sem o dono pedir.
+- Em cada vídeo novo: escrever `FALAS` em `<episodio>/ep.py` → `vidiq_voiceover_generate` com `dialogue` (uma fala por turno, primeiro com `quoteOnly`) → descarregar de `assets.vidiq.com` → `python ../separa.py` com os `startSeconds` → `python vozes.py confere <episodio>` → `python ../falas.py`, e comparar a transcrição com o texto. O `render.sh` para se a voz for outra.
+- Custo: 1 crédito por 100 caracteres (um Short gasta cerca de 8). O plano grátis renova 150 por mês. Ver `vidiq_balance` antes. Sem créditos: avisar; não trocar de voz em silêncio.
+- A emoção vai em marcas no início da fala (`[serious]`, `[softly]`, `[sad]`, `[curious]`, `[excited]`...). Não usar marcas que mudem o timbre ou o sotaque.
+- Não é clonagem: são vozes prontas do catálogo. Nunca dizer que a voz foi clonada.
 
 ## Vídeos
 - Kenia e Lumi sempre em 2D, as duas no vídeo; cenários da história em 3D.
 - Entregar vídeo, capa, título, descrição, tags e comentário para fixar.
 - Só factos confirmados. Material real e ilustração sempre identificados na tela.
-- Movimento novo em cada vídeo (regra do dono, 29/12/2026): a cada vídeo novo, Kenia e Lumi fazem um movimento ou pose que ainda não fizeram. Nunca só repetir os gestos de sempre. Conferir que se percebe à primeira vista e acrescentar aqui. Já usados: de pé com gestos, pulinhos, mão no cabelo, braços a dançar (danca), sentadas num fardo a balançar os pés e pulo para ficar de pé na revelação (emus, `SENTA` em `ep.py`), celular na mão e virar a tela para o público (rauls, `CEL` em `ep.py`), Kenia a tapar os olhos, os ouvidos e a boca e Lumi com a mão na testa (guerra, `REAC` em `ep.py`).
+- Movimento novo em cada vídeo (regra do dono, 29/12/2026): a cada vídeo novo, Kenia e Lumi fazem um movimento ou pose que ainda não fizeram. Nunca só repetir os gestos de sempre. Conferir que se percebe à primeira vista e acrescentar aqui. Já usados: de pé com gestos, pulinhos, mão no cabelo, braços a dançar (danca), sentadas num fardo a balançar os pés e pulo para ficar de pé na revelação (emus, `SENTA` em `ep.py`), celular na mão e virar a tela para o público (rauls, `CEL` em `ep.py`), Kenia a tapar os olhos, os ouvidos e a boca e Lumi com a mão na testa (guerra, `REAC` em `ep.py`), asas de galinha com os cotovelos a bater e segurar a cabeça para não a perder (mike, `MOV` em `ep.py`).
 
 ## Capas (regra permanente do dono do canal)
 - Sem palavras: em `capa.py`, os dois textos ficam `''`. Kenia e Lumi grandes, assustadas ou com a emoção da história.
 - Cenário feito só para a capa (última cena do `world.js`, ver `roanoke`), nunca um quadro qualquer do vídeo.
 - Antes de entregar, analisar como especialista: um foco só, fundo e meninas bem separados, cores em contraste, nada importante tapado, e ainda se entende com 180 px de largura. Se falhar, refazer.
-- Mudar sempre o tipo da capa: nunca repetir a composição da anterior (posição das meninas, expressão, cores, o que fica à frente). Ver `MONTA` em `capa.py`. Já usadas: roanoke (as duas em baixo, apavoradas, azul), detetive (objeto gigante à frente, as duas no meio a pensar, vermelho), danca (sapatos vermelhos à frente, Lumi de braço no ar e Kenia ao lado, vultos a dançar, verde e laranja), emus (emu gigante atrás a encarar, as duas a apontar uma para a outra, turquesa), rauls (as duas dentro da tela de um celular, anzol com moeda à frente, amarelo e azul-escuro), guerra (16:9, relógio gigante às 10h59 com soldado em silhueta no meio, uma de cada lado, laranja; `guerra/capa169.py`).
+- Mudar sempre o tipo da capa: nunca repetir a composição da anterior (posição das meninas, expressão, cores, o que fica à frente). Ver `MONTA` em `capa.py`. Já usadas: roanoke (as duas em baixo, apavoradas, azul), detetive (objeto gigante à frente, as duas no meio a pensar, vermelho), danca (sapatos vermelhos à frente, Lumi de braço no ar e Kenia ao lado, vultos a dançar, verde e laranja), emus (emu gigante atrás a encarar, as duas a apontar uma para a outra, turquesa), rauls (as duas dentro da tela de um celular, anzol com moeda à frente, amarelo e azul-escuro), guerra (16:9, relógio gigante às 10h59 com soldado em silhueta no meio, uma de cada lado, laranja; `guerra/capa169.py`), mike (galo sem cabeça vivo num prato à frente, com garfo e faca, as duas atrás assustadas, raios laranja e amarelo).
 
 ## Ficha do canal (aprovada pelo dono em 29/12/2026)
 - Kenia e Lumi são irmãs. Kenia tem 16 anos (a mais velha), Lumi tem 15. São menores: visual, poses e falas sempre adequados à idade.
