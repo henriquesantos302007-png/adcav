@@ -1,0 +1,9 @@
+const camada=(f,c,w)=>{const m=mk(W,H,()=>{f();X.setTransform(1,0,0,1,0,0);const d=X.getImageData(0,0,W,H);for(let i=3;i<d.data.length;i+=4)if(d.data[i]<236)d.data[i]=0;X.putImageData(d,0,0)});G(()=>{const o=mk(W,H,()=>{for(let i=0;i<28;i++){const a=i/28*T;X.drawImage(m,cos(a)*w,sin(a)*w)}X.globalCompositeOperation='source-in';X.fillStyle=c;X.fillRect(0,0,W,H)});X.shadowColor=c;X.shadowBlur=45;X.drawImage(o,0,0);X.shadowBlur=0;X.drawImage(m,0,0)})};
+draw=()=>{const im=mk(W,H,()=>{ceu('#5a00c8','#ff0a78','#ff7a00','#ffe600');rays(960,440,'rgba(255,245,80,.55)',1,22);
+for(const[x,c,d]of[[90,'#00d0ff','#0038c8'],[1830,'#ff5a00','#c80028']]){glow(x,200,480,'rgba(255,255,200,.9)');G(()=>{X.beginPath();X.arc(x,200,270,0,T);X.clip();X.fillStyle=rg(x+(x<900?90:-90),140,20,340,'#fffbd0',c,d);X.fillRect(x-280,-80,560,560);for(let i=0;i<7;i++)el(x-220+R(i+x)*440,R(i+3)*430,40+R(i)*60,18+R(i+2)*24,x<900?'rgba(0,255,150,.5)':'rgba(255,230,0,.45)',0)});X.beginPath();X.arc(x,200,270,0,T);X.lineWidth=15;X.strokeStyle=INK;X.stroke()}
+racha(960,330,900,1,21,1.35);cacos(960,360,.5,40);glow(960,420,640,'rgba(255,255,160,.75)');
+for(let i=0;i<7;i++)fogo(130+i*277,1120,2.5+.7*R(i),i);
+camada(()=>{X.translate(960,1610);X.scale(2.85,2.85);fig('rei',0,0,1,{air:1,L:[-215,-395],R:[215,-395],h:{m:'a',b:1}},1)},'#ffffff',11);
+for(const q of[-1,1]){const e=[[q*102,-32],[q*26,-8],[q*40,32],[q*96,22]].map(([x,y])=>[960+x,385+y]);poly(e,'#ff0030',9);glow(960+q*66,388,70,'rgba(255,200,60,.8)')}
+[['farol',610,1.2,{R:[90,-430],L:[-100,-230]}],['vespera',1310,1.2,{L:[-90,-430],R:[100,-240]}],['mare',230,1.45,{R:[120,-420],L:[-110,-250]}],['bigorna',1690,1.45,{L:[-130,-420],R:[110,-250]}]].forEach(([n,x,s,o],i)=>camada(()=>fig(n,x,1190,s,{...o,h:{m:'a',b:1}},i),'#fff23a',10))});
+X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.filter='saturate(1.35) contrast(1.08) brightness(1.04)';X.drawImage(im,0,0);X.filter='none'};
