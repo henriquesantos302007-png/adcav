@@ -54,3 +54,8 @@ Antes de mostrar ao dono, reprovar e refazer o que falhar:
 - **História**: problema na primeira frase, algo em jogo, cada cena piora a anterior, virada que não se adivinha e final que paga o que o título prometeu. Se der para cortar uma cena sem fazer falta, cortar.
 - Curiosidade sem enganar: título e capa só prometem o que o vídeo mostra.
 - Entregar com uma linha dizendo qual é a pergunta que deixa o público curioso. Se não houver, a ideia é fraca: trocar.
+
+## Vozes do Tonho e da vó (Google, provisórias)
+Criadas em 01/01/2027 só para as falas dos personagens. O narrador continua a ser o Will. O dono ainda não aprovou: perguntar antes de usar num vídeo final. Como gerar: `.claude/rules/voz-google.md`.
+- Tonho: `voice_34hu3dm3cp6c`
+- Vó: `voice_tl6t0f3uupr1` (pode soar jovem demais, cerca de 40 anos em vez de 70)
