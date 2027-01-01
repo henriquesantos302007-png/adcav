@@ -1,16 +1,23 @@
 // Inspeção antes de publicar. Correr: node testes/verificar.mjs
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { podeAparecer, problemas } from "../site/js/nucleo.js";
+import { dominioValido, dominiosAutorizados, emailValido, podeAparecer, problemas } from "../site/js/nucleo.js";
 const site = new URL("../site", import.meta.url).pathname;
 const ler = (c) => JSON.parse(readFileSync(site + c, "utf8"));
 const erros = [], avisos = [];
 const produtos = ler("/dados/produtos.json"), config = ler("/dados/config.json");
+const soLoja = process.argv.includes("--so-loja"); // ignora o nome e o email, para pré-visualizações
+const vendedores = ler("/dados/vendedores.json"), dominios = dominiosAutorizados(vendedores), agora = new Date();
+for (const v of vendedores) {
+  if (!dominioValido(v.dominio)) erros.push(`vendedores.json: domínio inválido "${v.dominio}"`);
+  if (!v.nome || !v.autorizadoEm) erros.push(`vendedores.json: ${v.dominio} precisa de "nome" e "autorizadoEm"`);
+}
+if (new Set(dominios).size !== dominios.length) erros.push("vendedores.json: domínio repetido");
 const ids = new Set();
 for (const p of produtos) {
   if (ids.has(p.id)) erros.push(`${p.id}: identificador repetido`);
   ids.add(p.id);
   if (p.exemplo) erros.push(`${p.id}: exemplo dentro da lista real`);
-  for (const e of problemas(p)) erros.push(`${p.id}: ${e}`);
+  for (const e of problemas(p, agora, dominios)) erros.push(`${p.id}: ${e}`);
   if (p.imagem && !existsSync(site + p.imagem)) erros.push(`${p.id}: o ficheiro ${p.imagem} não existe`);
 }
 for (const p of ler("/dados/exemplos.json")) {
@@ -23,10 +30,10 @@ for (const f of readdirSync(site + "/idiomas")) {
   const faltam = pt.filter((k) => !chaves(ler("/idiomas/" + f)).includes(k));
   if (faltam.length) erros.push(`idiomas/${f}: faltam ${faltam.join(", ")}`);
 }
-if (!config.responsavel) erros.push("dados/config.json: falta o nome do responsável (política de privacidade)");
-if (!/^\S+@\S+\.\S+$/.test(config.emailContacto)) erros.push("dados/config.json: falta o email de contacto");
-if (!produtos.some((p) => podeAparecer(p))) avisos.push("ainda não há nenhum produto visível");
+if (!soLoja && !config.responsavel) erros.push("dados/config.json: falta o nome do responsável (política de privacidade)");
+if (!soLoja && !emailValido(config.emailContacto)) erros.push("dados/config.json: falta o email de contacto");
+if (!produtos.some((p) => podeAparecer(p, agora, dominios))) avisos.push("ainda não há nenhum produto visível");
 for (const a of avisos) console.log("AVISO  " + a);
 for (const e of erros) console.log("FALTA  " + e);
-console.log(erros.length ? "\nAinda NÃO está pronto para publicar." : "\nPronto para publicar, depois de autorizares.");
+console.log(erros.length ? "\nAinda NÃO está pronto para publicar." : soLoja ? "\nLoja verificada." : "\nPronto para publicar, depois de autorizares.");
 process.exitCode = erros.length ? 1 : 0;

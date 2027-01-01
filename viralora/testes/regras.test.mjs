@@ -2,13 +2,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { criarId, filtrar, podeAparecer, precisaRever, problemas } from "../site/js/nucleo.js";
+const dominios = ["loja.example"];
 const agora = new Date("2027-01-10T12:00:00Z");
 export const bom = {
   id: "maquina-teste", nome: { pt: "Máquina de teste" }, descricao: { pt: "Só existe nos testes." }, categoria: "casa",
   imagem: "/imagens/produtos/teste.webp", imagemAutorizada: true, imagemOrigem: "Teste", preco: 25, moeda: "EUR",
   mercados: ["PT"], vendedor: "Loja Teste", linkAfiliado: "https://loja.example/p", estadoLink: "aprovado", ultimaVerificacao: "2027-01-05", destaque: true,
 };
-test("produto completo aparece", () => { assert.deepEqual(problemas(bom, agora), []); assert.ok(podeAparecer(bom, agora)); });
+test("produto completo aparece", () => { assert.deepEqual(problemas(bom, agora, dominios), []); assert.ok(podeAparecer(bom, agora, dominios)); });
 const maus = {
   "link pendente": { estadoLink: "pendente" }, "link rejeitado": { estadoLink: "rejeitado" }, "link expirado": { estadoLink: "expirado" },
   "sem link": { linkAfiliado: "" }, "link http": { linkAfiliado: "http://loja.example" }, "link javascript": { linkAfiliado: "javascript:alert(1)" },
@@ -18,8 +19,8 @@ const maus = {
   "data futura": { ultimaVerificacao: "2027-02-01" }, "data impossível": { ultimaVerificacao: "2026-02-31" }, "sem data": { ultimaVerificacao: "" },
   "exemplo": { exemplo: true },
 };
-for (const [nome, m] of Object.entries(maus)) test("fica escondido: " + nome, () => assert.ok(!podeAparecer({ ...bom, ...m }, agora)));
-test("sem preço é permitido", () => assert.ok(podeAparecer({ ...bom, preco: null, moeda: null }, agora)));
+for (const [nome, m] of Object.entries(maus)) test("fica escondido: " + nome, () => assert.ok(!podeAparecer({ ...bom, ...m }, agora, dominios)));
+test("sem preço é permitido", () => assert.ok(podeAparecer({ ...bom, preco: null, moeda: null }, agora, dominios)));
 test("aviso só depois de 30 dias", () => {
   assert.ok(!precisaRever({ ...bom, ultimaVerificacao: "2026-12-11" }, agora));
   assert.ok(precisaRever({ ...bom, ultimaVerificacao: "2026-12-10" }, agora));

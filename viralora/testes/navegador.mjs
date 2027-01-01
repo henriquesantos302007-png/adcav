@@ -8,17 +8,19 @@ const { url, parar } = await iniciar();
 const b = await chromium.launch();
 let falhas = 0, total = 0;
 const fila = [];
-const teste = (nome, f, errosEsperados) => fila.push(() => correr(nome, f, errosEsperados));
-async function correr(nome, f, errosEsperados = /^$/) {
+const teste = (...a) => fila.push(() => correr(...a));
+async function correr(nome, f, errosEsperados = /^$/, podeTentarSair = false) {
   total++;
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: "pt-PT" });
   const p = await ctx.newPage(); const erros = [], fora = [];
+  const ponto = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
+  await p.route("**/imagens/produtos/teste.png", (r) => r.fulfill({ body: ponto, contentType: "image/png" }));
   p.on("pageerror", (e) => erros.push(e.message));
   p.on("console", (m) => m.type() === "error" && !/status of 404/.test(m.text()) && erros.push(m.text()));
   p.on("request", (r) => !r.url().startsWith(url) && !r.url().startsWith("blob:") && fora.push(r.url()));
   try {
     await f(p, ctx);
-    assert.deepEqual(erros.filter((e) => !errosEsperados.test(e)), [], "erros na página"); assert.deepEqual(fora, [], "pedidos a outros sites");
+    assert.deepEqual(erros.filter((e) => !errosEsperados.test(e)), [], "erros na página"); if (!podeTentarSair) assert.deepEqual(fora, [], "pedidos a outros sites");
     assert.equal((await ctx.cookies()).length, 0, "cookies");
     console.log("ok     " + nome);
   } catch (e) { falhas++; console.log("FALHOU " + nome + "\n       " + e.message.split("\n").slice(0, 6).join("\n       ")); }
@@ -26,8 +28,11 @@ async function correr(nome, f, errosEsperados = /^$/) {
 }
 const abrir = (p, c) => p.goto(url + c, { waitUntil: "networkidle" });
 const hoje = new Date().toISOString().slice(0, 10);
-const bom = { id: "produto-teste", nome: { pt: "Produto <b>teste</b>" }, descricao: { pt: "Só existe nos testes." }, categoria: "casa", imagem: "/imagens/exemplos/caneca.svg", imagemAutorizada: true, imagemOrigem: "Teste", preco: 19.9, moeda: "EUR", mercados: ["PT", "ES"], vendedor: "Loja Teste", linkAfiliado: "https://loja.example/p?ref=1", estadoLink: "aprovado", ultimaVerificacao: hoje, destaque: true };
-const comProdutos = (p, lista) => p.route("**/dados/produtos.json", (r) => r.fulfill({ json: lista }));
+const bom = { id: "produto-teste", nome: { pt: "Produto <b>teste</b>" }, descricao: { pt: "Só existe nos testes." }, categoria: "casa", imagem: "/imagens/produtos/teste.png", imagemAutorizada: true, imagemOrigem: "Teste", preco: 19.9, moeda: "EUR", mercados: ["PT", "ES"], vendedor: "Loja Teste", linkAfiliado: "https://loja.example/p?ref=1", estadoLink: "aprovado", ultimaVerificacao: hoje, destaque: true };
+const comProdutos = async (p, lista, dominios = ["loja.example"]) => {
+  await p.route("**/dados/vendedores.json", (r) => r.fulfill({ json: dominios.map((dominio) => ({ dominio })) }));
+  await p.route("**/dados/produtos.json", (r) => r.fulfill({ json: lista }));
+};
 const paginas = ["/", "/catalogo.html", "/produto.html?p=exemplo-garrafa", "/sobre.html", "/contacto.html", "/privacidade.html", "/transparencia.html", "/adicionar.html", "/nao-existe"];
 
 teste("sem produtos reais, o público não vê exemplos", async (p) => {
@@ -110,6 +115,68 @@ for (const width of [320, 360, 390, 768, 1024, 1440]) teste(`responsivo: nada sa
     }
   }
 });
+/* ---------- Ataques ---------- */
+teste("ataque: código escrito nos campos do produto não corre", async (p) => {
+  const mau = '<img src=x onerror="window.atacado=1"><script>window.atacado=1</script>';
+  await comProdutos(p, [{ ...bom, nome: { pt: mau.slice(0, 48) }, descricao: { pt: mau }, vendedor: mau.slice(0, 48), imagemOrigem: mau }]);
+  for (const c of ["/", "/catalogo.html", "/produto.html?p=produto-teste"]) {
+    await abrir(p, c); assert.equal(await p.evaluate(() => window.atacado), undefined); assert.equal(await p.locator('main img[src="x"], main script').count(), 0);
+  }
+  assert.match(await p.locator("#produto").innerText(), /onerror/);
+});
+teste("ataque: código no endereço da página não corre", async (p) => {
+  const mau = encodeURIComponent('"><img src=x onerror=window.atacado=1>');
+  for (const c of [`/catalogo.html?demo=1&q=${mau}&categoria=${mau}&preco=${mau}`, `/produto.html?p=${mau}`, "/catalogo.html?demo=1&preco=__proto__", "/produto.html?p=__proto__"]) {
+    await abrir(p, c); assert.equal(await p.evaluate(() => window.atacado), undefined); assert.equal(await p.locator('img[src="x"]').count(), 0);
+  }
+});
+teste("ataque: endereço manipulado não desvia o visitante", async (p) => {
+  for (const c of ["//burla.example/?demo=1", "//burla.example//?demo=1", "/%5C/burla.example/?demo=1"]) {
+    await abrir(p, c); const fora = await p.locator("a").evaluateAll((l) => l.map((a) => a.origin).filter((o) => o !== location.origin)); assert.deepEqual(fora, [], c);
+  }
+});
+teste("ataque: o navegador bloqueia scripts não autorizados", async (p) => {
+  await abrir(p, "/");
+  const r = await p.evaluate(async () => {
+    const regras = []; document.addEventListener("securitypolicyviolation", (e) => regras.push(e.effectiveDirective));
+    const junta = (tag, o) => { const n = document.createElement(tag); Object.assign(n, o); document.body.append(n); };
+    const tenta = (f) => { try { f(); return "passou"; } catch { return "bloqueado"; } };
+    const html = tenta(() => { document.body.innerHTML = "<b>x</b>"; }), script = tenta(() => { const s = document.createElement("script"); s.textContent = "window.atacado=1"; document.body.append(s); if (!window.atacado) throw 0; });
+    const atributo = tenta(() => { const n = document.createElement("a"); n.setAttribute("onclick", "window.atacado=1"); document.body.append(n); n.click(); if (!window.atacado) throw 0; });
+    junta("img", { src: "https://burla.example/rastreador.gif" }); junta("iframe", { src: "https://burla.example/" }); junta("link", { rel: "stylesheet", href: "https://burla.example/x.css" });
+    const envio = await fetch("https://burla.example/roubo").then(() => "passou", () => "bloqueado");
+    await new Promise((ok) => setTimeout(ok, 300));
+    return { html, script, atributo, envio, atacado: window.atacado ?? 0, regras: [...new Set(regras)] };
+  });
+  assert.deepEqual([r.html, r.script, r.atributo, r.envio, r.atacado], ["bloqueado", "bloqueado", "bloqueado", "bloqueado", 0]);
+  for (const d of ["img-src", "frame-src", "style-src-elem", "connect-src"]) assert.ok(r.regras.includes(d), "não bloqueou " + d + ": " + r.regras);
+}, /Content Security Policy|Trusted|trusted|Failed to fetch|violates/, true);
+teste("ataque: o site não pode ser metido dentro de outro", async (p) => {
+  await p.route("https://burla.example/", (r) => r.fulfill({ contentType: "text/html", body: `<iframe src="${url}/"></iframe>` }));
+  await p.goto("https://burla.example/"); await p.waitForTimeout(500);
+  for (const f of p.frames().slice(1)) assert.equal(await f.locator(".marca").count().catch(() => 0), 0);
+}, /frame|X-Frame-Options|ancestors/i, true);
+teste("ataque: domínio não autorizado, encurtador e destino escondido ficam fora", async (p) => {
+  const l = ["https://burla.example/", "https://bit.ly/x", "https://loja.example/r?u=https%3A%2F%2Fburla.example", "javascript:alert(1)"].map((linkAfiliado, i) => ({ ...bom, id: "mau-" + i, linkAfiliado }));
+  await comProdutos(p, [...l, bom], ["loja.example", "bit.ly"]); await abrir(p, "/catalogo.html"); assert.equal(await p.locator(".cartao").count(), 1);
+  assert.deepEqual(await p.locator('a[target="_blank"]').evaluateAll((a) => a.map((x) => x.hostname)), ["loja.example"]);
+  await comProdutos(p, [bom], []); await abrir(p, "/catalogo.html"); assert.equal(await p.locator(".cartao").count(), 0);
+});
+teste("ataque: o formulário recusa um vendedor fora da lista", async (p) => {
+  await comProdutos(p, [bom]); await abrir(p, "/adicionar.html"); await p.locator("#existente").selectOption("produto-teste"); await p.locator("#link").fill("https://burla.example/");
+  await p.getByRole("button", { name: "Criar ficha" }).click(); await p.getByText("burla.example não está na lista").waitFor(); assert.ok(!await p.locator("#saida").isVisible());
+});
+teste("ao abrir o vendedor, ele não controla a nossa página nem vê o endereço completo", async (p, ctx) => {
+  let origem; await ctx.route("https://loja.example/**", (r) => { origem = r.request().headers().referer; return r.fulfill({ contentType: "text/html", body: "loja" }); });
+  await comProdutos(p, [bom]); await abrir(p, "/catalogo.html?q=produto");
+  const [nova] = await Promise.all([ctx.waitForEvent("page"), p.locator("a.botao").click()]); await nova.waitForLoadState();
+  assert.equal(await nova.evaluate(() => window.opener), null); assert.ok(!origem?.includes("catalogo"), origem);
+});
+teste("cabeçalhos de segurança em todas as páginas, incluindo erros", async (p) => {
+  for (const c of [...paginas, "/js/site.js", "/dados/produtos.json"]) { const h = (await p.request.get(url + c)).headers();
+    for (const n of ["content-security-policy", "strict-transport-security", "x-frame-options", "x-content-type-options", "referrer-policy", "permissions-policy", "cross-origin-opener-policy", "cross-origin-resource-policy"]) assert.ok(h[n], `${c}: falta ${n}`); }
+});
+
 // Corre 4 testes de cada vez, para ser mais rápido.
 await Promise.all(Array.from({ length: 4 }, async () => { while (fila.length) await fila.shift()(); }));
 if (capturas) for (const [w, h] of [[390, 844], [1280, 800]]) {

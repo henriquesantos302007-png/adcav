@@ -22,7 +22,7 @@
       <form id="form" class="formulario" novalidate>
         <div class="campo"><label for="existente">Produto novo ou já existente?</label><select id="existente"><option value="">Produto novo</option></select></div>
         <div class="campo"><label for="nome">Nome</label><input id="nome" maxlength="90"></div>
-        <div class="campo"><label for="descricao">Descrição</label><textarea id="descricao" rows="5"></textarea><p class="nota">Escreve por palavras tuas. Não copies o texto do vendedor.</p></div>
+        <div class="campo"><label for="descricao">Descrição</label><textarea id="descricao" rows="5" maxlength="2000"></textarea><p class="nota">Escreve por palavras tuas. Não copies o texto do vendedor.</p></div>
         <div class="campo"><label for="categoria">Categoria</label><select id="categoria"><option value="">Escolher</option></select></div>
         <div class="campo"><label for="imagem">Nome do ficheiro da imagem</label><input id="imagem" placeholder="garrafa-termica.webp" autocapitalize="off"><p class="nota">Sem espaços nem acentos. O ficheiro fica na pasta imagens/produtos.</p></div>
         <div class="campo"><label for="origem">Quem autorizou a imagem?</label><input id="origem" placeholder="Programa de afiliados da marca"><p class="nota">Aparece junto do produto, como crédito.</p></div>
@@ -34,7 +34,7 @@
         <p class="nota">Deixa o preço vazio se o programa de afiliados não permitir mostrá-lo. O site escreve “Preço no vendedor”.</p>
         <div class="campo"><label for="mercados">Países, em códigos de 2 letras</label><input id="mercados" placeholder="PT, ES" autocapitalize="characters"><p class="nota">PT Portugal, ES Espanha, FR França, DE Alemanha, IT Itália, IE Irlanda, GB Reino Unido, EU União Europeia</p></div>
         <div class="campo"><label for="vendedor">Nome do vendedor</label><input id="vendedor"></div>
-        <div class="campo"><label for="link">Link de afiliado</label><input id="link" type="url" inputmode="url" placeholder="https://" autocapitalize="off"><p class="nota">Cola o link que o programa te deu. Nunca o escrevas à mão.</p></div>
+        <div class="campo"><label for="link">Link de afiliado</label><input id="link" type="url" inputmode="url" placeholder="https://" autocapitalize="off"><p class="nota">Cola o link que o programa te deu. Nunca o escrevas à mão. Domínios autorizados: <span id="dominios">a carregar</span>.</p></div>
         <div class="campo"><label for="estado">Estado do link</label><select id="estado"></select><p class="nota">Só os aprovados aparecem no site.</p></div>
         <div class="campo"><label for="data">Data da última verificação</label><input id="data" type="date"></div>
         <label class="certo"><input id="destaque" type="checkbox"> Mostrar em destaque na página inicial</label>

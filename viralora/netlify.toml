@@ -1,16 +1,30 @@
 # Instruções para o Netlify. No painel, a "Base directory" tem de ser: viralora
 [build]
   publish = "site"
+  # Antes de publicar, o inspetor verifica tudo. Se encontrar um problema, a publicação é cancelada.
+  command = "node seguranca/inspecionar.mjs && node testes/verificar.mjs --so-loja && node --test testes/regras.test.mjs testes/seguranca.test.mjs"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# No site público exige também o nome e o email do responsável.
+[context.production]
+  command = "node seguranca/inspecionar.mjs && node testes/verificar.mjs && node --test testes/regras.test.mjs testes/seguranca.test.mjs"
 
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'"
+    Strict-Transport-Security = "max-age=31536000"
+    X-Frame-Options = "DENY"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), browsing-topics=()"
 
 [[headers]]
   for = "/adicionar*"
   [headers.values]
     X-Robots-Tag = "noindex"
+    Cache-Control = "no-store"

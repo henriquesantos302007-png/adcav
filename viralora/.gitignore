@@ -1,0 +1,13 @@
+# Nunca enviar para o GitHub: segredos, cópias e programas instalados
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*
+.npmrc
+.netrc
+.netlify/
+node_modules/
+copias/

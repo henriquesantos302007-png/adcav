@@ -9,7 +9,9 @@ viralora/
 ├── GUIA.md            este guia
 ├── CLAUDE.md          regras que o Claude segue neste projeto
 ├── netlify.toml       instruções para o Netlify
-├── testes/            o inspetor (não vai para a internet)
+├── SEGURANCA.md       relatório e regras de segurança
+├── seguranca/         inspetor, vigia, verificador de links e cópias
+├── testes/            testes automáticos (não vão para a internet)
 └── site/              tudo o que vai para a internet
     ├── *.html         uma página por ficheiro
     ├── css/           cores, tamanhos e animações
@@ -17,6 +19,7 @@ viralora/
     ├── js/site.js     desenha o ecrã
     ├── js/adicionar.js  o formulário de produtos
     ├── dados/produtos.json   os produtos reais
+    ├── dados/vendedores.json os domínios autorizados
     ├── dados/exemplos.json   os produtos inventados da demonstração
     ├── dados/config.json     o teu nome e o email de contacto
     ├── idiomas/pt.json       textos dos botões e avisos
@@ -32,6 +35,7 @@ Só quando tem **tudo** isto:
 - nome, descrição, categoria, vendedor e pelo menos um país;
 - imagem guardada no site, autorizada, com indicação de quem autorizou;
 - link completo (`https://`) com estado **Aprovado**;
+- link de um domínio da lista `dados/vendedores.json`;
 - data da última verificação.
 
 O preço pode ficar vazio. Alguns programas de afiliados limitam a forma de mostrar preços e imagens, por isso lê as regras do teu. Sem preço, o site escreve "Preço no vendedor".
@@ -41,6 +45,14 @@ Passados 30 dias da verificação, a página do produto avisa o visitante para c
 O repositório é público: qualquer pessoa pode ler `produtos.json`, incluindo os produtos escondidos. Não escrevas lá nada privado.
 
 ## Adicionar um produto
+
+Na primeira vez que usas um vendedor ou rede de afiliados, diz ao Claude qual é o domínio do link e em que programa estás inscrito. Ele junta-o a `vendedores.json`, assim:
+
+```
+[
+  { "dominio": "endereco-do-link", "nome": "Nome do vendedor", "programa": "Nome do programa", "autorizadoEm": "AAAA-MM-DD" }
+]
+```
 
 1. Inscreve-te num programa de afiliados e espera pela aprovação.
 2. Copia o link que o programa te deu.

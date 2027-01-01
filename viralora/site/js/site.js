@@ -1,5 +1,5 @@
 // SITE: lê os dados e desenha o que aparece no ecrã.
-import { CATEGORIAS, FAIXAS, filtrar, podeAparecer, precisaRever, problemas, traduzido } from "/js/nucleo.js";
+import { CATEGORIAS, FAIXAS, dominiosAutorizados, emailValido, filtrar, podeAparecer, precisaRever, problemas, traduzido } from "/js/nucleo.js";
 
 const idioma = document.documentElement.lang.slice(0, 2);
 const raiz = idioma === "pt" ? "" : "/" + idioma; // o inglês viverá em /en/, o espanhol em /es/
@@ -69,11 +69,12 @@ function desenharMoldura() {
 
   if (demo) {
     $("#cabecalho").before(el("p", { class: "faixa-demo", role: "note" }, t.demo.aviso + " ",
-      el("a", { href: location.pathname }, t.demo.sair)));
+      el("a", { href: raiz + "/" }, t.demo.sair)));
   }
   // Os links escritos no HTML também mantêm o modo de demonstração.
   if (demo) document.querySelectorAll('main a[href^="/"]').forEach((a) => {
-    const u = new URL(a.href); u.searchParams.set("demo", "1"); a.href = u.pathname + u.search;
+    const u = new URL(a.href);
+    if (u.origin !== location.origin) return; u.searchParams.set("demo", "1"); a.href = u.pathname + u.search;
   });
 }
 
@@ -129,7 +130,7 @@ function paginaInicio(produtos) {
 
 function paginaCatalogo(produtos) {
   const estado = {
-    q: params.get("q") ?? "",
+    q: (params.get("q") ?? "").slice(0, 100),
     categoria: CATEGORIAS.includes(params.get("categoria")) ? params.get("categoria") : "",
     faixa: Object.hasOwn(FAIXAS, params.get("preco") ?? "") ? params.get("preco") : "",
   };
@@ -210,7 +211,7 @@ function paginaProduto(produtos) {
 
 function paginaContacto() {
   const email = config.emailContacto;
-  if (!email) { $("#contacto-area").replaceChildren(el("p", { class: "alerta" }, t.contacto.porConfigurar)); return; }
+  if (!emailValido(email)) { $("#contacto-area").replaceChildren(el("p", { class: "alerta" }, t.contacto.porConfigurar)); return; }
   $("#email").replaceChildren(el("a", { href: "mailto:" + email }, email));
   $("#contacto-form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -239,9 +240,11 @@ async function arrancar() {
   if (!comProdutos) return;
   let produtos;
   try {
+    // Só saem links para domínios da lista de vendedores autorizados.
+    const dominios = demo ? [] : dominiosAutorizados(await lerJson("/dados/vendedores.json"));
     produtos = demo
       ? (await lerJson("/dados/exemplos.json")).filter((p) => p.exemplo === true && !problemas(p).length)
-      : (await lerJson("/dados/produtos.json")).filter((p) => podeAparecer(p));
+      : (await lerJson("/dados/produtos.json")).filter((p) => podeAparecer(p, new Date(), dominios));
   } catch (erro) {
     console.error(erro);
     $("[data-produtos]").replaceChildren(vazio(t.vazio.erroTitulo, t.vazio.erroTexto));
