@@ -1,0 +1,158 @@
+[
+  {
+    "exemplo": true,
+    "id": "exemplo-candeeiro",
+    "nome": {
+      "pt": "Candeeiro de mesa articulado"
+    },
+    "descricao": {
+      "pt": "Luz para secretária com braço que dobra em dois pontos. Este produto é inventado e serve só para mostrar o aspeto do site."
+    },
+    "categoria": "casa",
+    "imagem": "/imagens/exemplos/candeeiro.svg",
+    "preco": 39.9,
+    "moeda": "EUR",
+    "mercados": [
+      "PT",
+      "ES"
+    ],
+    "vendedor": "Vendedor de exemplo",
+    "destaque": true
+  },
+  {
+    "exemplo": true,
+    "id": "exemplo-auscultadores",
+    "nome": {
+      "pt": "Auscultadores sem fios"
+    },
+    "descricao": {
+      "pt": "Som sem cabos para ouvir música em viagem. Este produto é inventado e serve só para mostrar o aspeto do site."
+    },
+    "categoria": "tecnologia",
+    "imagem": "/imagens/exemplos/auscultadores.svg",
+    "preco": 79,
+    "moeda": "EUR",
+    "mercados": [
+      "EU"
+    ],
+    "vendedor": "Vendedor de exemplo",
+    "destaque": true
+  },
+  {
+    "exemplo": true,
+    "id": "exemplo-garrafa",
+    "nome": {
+      "pt": "Garrafa térmica"
+    },
+    "descricao": {
+      "pt": "Garrafa de parede dupla para levar na mochila. Este produto é inventado e serve só para mostrar o aspeto do site."
+    },
+    "categoria": "lifestyle",
+    "imagem": "/imagens/exemplos/garrafa.svg",
+    "preco": 24.5,
+    "moeda": "EUR",
+    "mercados": [
+      "PT"
+    ],
+    "vendedor": "Vendedor de exemplo",
+    "destaque": true
+  },
+  {
+    "exemplo": true,
+    "id": "exemplo-halteres",
+    "nome": {
+      "pt": "Par de halteres compactos"
+    },
+    "descricao": {
+      "pt": "Dois pesos pequenos para treinar na sala. Este produto é inventado e serve só para mostrar o aspeto do site."
+    },
+    "categoria": "fitness",
+    "imagem": "/imagens/exemplos/halteres.svg",
+    "preco": 45,
+    "moeda": "EUR",
+    "mercados": [
+      "FR",
+      "DE"
+    ],
+    "vendedor": "Vendedor de exemplo",
+    "destaque": true
+  },
+  {
+    "exemplo": true,
+    "id": "exemplo-carregador",
+    "nome": {
+      "pt": "Carregador de três portas"
+    },
+    "descricao": {
+      "pt": "Carrega telemóvel, relógio e tablet na mesma tomada. Este produto é inventado e serve só para mostrar o aspeto do site."
+    },
+    "categoria": "tecnologia",
+    "imagem": "/imagens/exemplos/carregador.svg",
+    "preco": 25,
+    "moeda": "EUR",
+    "mercados": [
+      "PT",
+      "ES"
+    ],
+    "vendedor": "Vendedor de exemplo",
+    "destaque": false
+  },
+  {
+    "exemplo": true,
+    "id": "exemplo-caneca",
+    "nome": {
+      "pt": "Caneca empilhável"
+    },
+    "descricao": {
+      "pt": "Caneca de cerâmica que encaixa noutras iguais. Este produto é inventado e serve só para mostrar o aspeto do site."
+    },
+    "categoria": "casa",
+    "imagem": "/imagens/exemplos/caneca.svg",
+    "preco": 12,
+    "moeda": "EUR",
+    "mercados": [
+      "EU"
+    ],
+    "vendedor": "Vendedor de exemplo",
+    "destaque": false
+  },
+  {
+    "exemplo": true,
+    "id": "exemplo-mochila",
+    "nome": {
+      "pt": "Mochila de dia"
+    },
+    "descricao": {
+      "pt": "Mochila leve com bolso para o portátil. Este produto é inventado e serve só para mostrar o aspeto do site."
+    },
+    "categoria": "lifestyle",
+    "imagem": "/imagens/exemplos/mochila.svg",
+    "preco": 110,
+    "moeda": "GBP",
+    "mercados": [
+      "GB"
+    ],
+    "vendedor": "Vendedor de exemplo",
+    "destaque": false
+  },
+  {
+    "exemplo": true,
+    "id": "exemplo-tapete",
+    "nome": {
+      "pt": "Tapete de treino"
+    },
+    "descricao": {
+      "pt": "Tapete de enrolar para exercícios no chão. Este produto é inventado e serve só para mostrar o aspeto do site."
+    },
+    "categoria": "fitness",
+    "imagem": "/imagens/exemplos/tapete.svg",
+    "preco": 32,
+    "moeda": "EUR",
+    "mercados": [
+      "FR",
+      "DE"
+    ],
+    "vendedor": "Vendedor de exemplo",
+    "destaque": false
+  }
+]

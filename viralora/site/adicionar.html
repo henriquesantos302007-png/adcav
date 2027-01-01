@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adicionar produto | VIRALORA</title>
+  <meta name="description" content="Ferramenta do dono do site.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/imagens/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="/fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilo.css">
+  <script type="module" src="/js/adicionar.js"></script>
+</head>
+<body data-pagina="adicionar">
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <header id="cabecalho" class="cabecalho"></header>
+  <main id="conteudo">
+    <article class="largura texto">
+      <h1>Adicionar produto</h1>
+      <p>Preenche a ficha e toca em “Criar ficha”. Esta página não altera o site: prepara um texto para colares no Claude Code ou um ficheiro para pores no GitHub.</p>
+      <form id="form" class="formulario" novalidate>
+        <div class="campo"><label for="existente">Produto novo ou já existente?</label><select id="existente"><option value="">Produto novo</option></select></div>
+        <div class="campo"><label for="nome">Nome</label><input id="nome" maxlength="90"></div>
+        <div class="campo"><label for="descricao">Descrição</label><textarea id="descricao" rows="5"></textarea><p class="nota">Escreve por palavras tuas. Não copies o texto do vendedor.</p></div>
+        <div class="campo"><label for="categoria">Categoria</label><select id="categoria"><option value="">Escolher</option></select></div>
+        <div class="campo"><label for="imagem">Nome do ficheiro da imagem</label><input id="imagem" placeholder="garrafa-termica.webp" autocapitalize="off"><p class="nota">Sem espaços nem acentos. O ficheiro fica na pasta imagens/produtos.</p></div>
+        <div class="campo"><label for="origem">Quem autorizou a imagem?</label><input id="origem" placeholder="Programa de afiliados da marca"><p class="nota">Aparece junto do produto, como crédito.</p></div>
+        <label class="certo"><input id="autorizada" type="checkbox"> Confirmo que tenho autorização para usar esta imagem</label>
+        <div class="par">
+          <div class="campo"><label for="preco">Preço</label><input id="preco" inputmode="decimal" placeholder="29,90"></div>
+          <div class="campo"><label for="moeda">Moeda</label><select id="moeda"></select></div>
+        </div>
+        <p class="nota">Deixa o preço vazio se o programa de afiliados não permitir mostrá-lo. O site escreve “Preço no vendedor”.</p>
+        <div class="campo"><label for="mercados">Países, em códigos de 2 letras</label><input id="mercados" placeholder="PT, ES" autocapitalize="characters"><p class="nota">PT Portugal, ES Espanha, FR França, DE Alemanha, IT Itália, IE Irlanda, GB Reino Unido, EU União Europeia</p></div>
+        <div class="campo"><label for="vendedor">Nome do vendedor</label><input id="vendedor"></div>
+        <div class="campo"><label for="link">Link de afiliado</label><input id="link" type="url" inputmode="url" placeholder="https://" autocapitalize="off"><p class="nota">Cola o link que o programa te deu. Nunca o escrevas à mão.</p></div>
+        <div class="campo"><label for="estado">Estado do link</label><select id="estado"></select><p class="nota">Só os aprovados aparecem no site.</p></div>
+        <div class="campo"><label for="data">Data da última verificação</label><input id="data" type="date"></div>
+        <label class="certo"><input id="destaque" type="checkbox"> Mostrar em destaque na página inicial</label>
+        <div id="erros" class="alerta" role="alert" hidden></div>
+        <button class="botao">Criar ficha</button>
+      </form>
+      <section id="saida" hidden tabindex="-1">
+        <h2>Ficha criada</h2>
+        <p id="resumo"></p>
+        <h3>Opção 1: pedir ao Claude</h3>
+        <p>Copia o texto, cola-o no Claude Code e junta a imagem.</p>
+        <p><button id="copiar" type="button" class="botao">Copiar texto</button> <span id="copiado" role="status"></span></p>
+        <textarea id="texto" rows="10" readonly aria-label="Texto para o Claude"></textarea>
+        <h3>Opção 2: GitHub</h3>
+        <p>Descarrega a lista completa e carrega-a na pasta <code>viralora/site/dados</code>. O nome tem de ser exatamente <code>produtos.json</code>. Se o telemóvel o guardar como “produtos (1).json”, muda o nome antes.</p>
+        <p><button id="descarregar" type="button" class="botao botao-claro">Descarregar produtos.json</button></p>
+      </section>
+      <h2>Produtos a rever</h2>
+      <div id="rever"></div>
+    </article>
+  </main>
+  <noscript><p class="largura">Este site precisa de JavaScript para mostrar os produtos. Podes ler a <a href="/transparencia.html">transparência de afiliados</a> e a <a href="/privacidade.html">política de privacidade</a>.</p></noscript>
+  <footer id="rodape" class="rodape"></footer>
+</body>
+</html>

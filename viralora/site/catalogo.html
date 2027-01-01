@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo | VIRALORA</title>
+  <meta name="description" content="Pesquisa e filtra produtos de tecnologia, casa, lifestyle e fitness.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/imagens/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="/fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilo.css">
+  <script type="module" src="/js/site.js"></script>
+</head>
+<body data-pagina="catalogo">
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <header id="cabecalho" class="cabecalho"></header>
+  <main id="conteudo">
+    <div class="largura seccao">
+      <h1>Catálogo</h1>
+      <form id="filtros" class="filtros" role="search">
+        <div class="campo campo-largo"><label for="q">Pesquisar</label>
+          <input id="q" type="search" placeholder="Nome, marca ou tipo de produto" autocomplete="off" enterkeyhint="search"></div>
+        <div class="campo"><label for="faixa">Preço</label><select id="faixa"></select></div>
+        <div id="categorias" class="chips" role="group" aria-label="Categoria"></div>
+      </form>
+      <div class="estado"><p id="contagem" role="status"></p><button id="limpar" type="button" class="ligacao" hidden>Limpar filtros</button></div>
+      <p id="nota-moeda" class="nota" hidden>As faixas são em euros. Produtos noutra moeda ou sem preço só aparecem em “Qualquer preço”.</p>
+      <h2 class="so-leitor">Resultados</h2>
+      <div id="resultados" data-produtos></div>
+    </div>
+  </main>
+  <noscript><p class="largura">Este site precisa de JavaScript para mostrar os produtos. Podes ler a <a href="/transparencia.html">transparência de afiliados</a> e a <a href="/privacidade.html">política de privacidade</a>.</p></noscript>
+  <footer id="rodape" class="rodape"></footer>
+</body>
+</html>

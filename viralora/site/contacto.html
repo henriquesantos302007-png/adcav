@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto | VIRALORA</title>
+  <meta name="description" content="Fala com a VIRALORA.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/imagens/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="/fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilo.css">
+  <script type="module" src="/js/site.js"></script>
+</head>
+<body data-pagina="contacto">
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <header id="cabecalho" class="cabecalho"></header>
+  <main id="conteudo">
+    <article class="largura texto">
+      <h1>Contacto</h1>
+      <p class="entrada">Encontraste um preço errado, um link que não abre ou tens uma marca para sugerir? Escreve-nos.</p>
+      <p>Para encomendas, devoluções ou garantias, contacta o vendedor onde compraste. Nós não temos acesso à tua compra.</p>
+      <div id="contacto-area">
+        <p>Email: <span id="email"></span></p>
+        <form id="contacto-form" class="formulario">
+          <div class="campo"><label for="assunto">Assunto</label><input id="assunto" name="assunto" required></div>
+          <div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="6" required></textarea></div>
+          <button class="botao">Abrir no meu email</button>
+          <p class="nota">O botão abre a tua aplicação de email com a mensagem escrita. Este site não guarda o que escreves.</p>
+        </form>
+      </div>
+    </article>
+  </main>
+  <noscript><p class="largura">Este site precisa de JavaScript para mostrar os produtos. Podes ler a <a href="/transparencia.html">transparência de afiliados</a> e a <a href="/privacidade.html">política de privacidade</a>.</p></noscript>
+  <footer id="rodape" class="rodape"></footer>
+</body>
+</html>

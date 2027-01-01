@@ -1,0 +1,77 @@
+# Guia da VIRALORA
+
+Para quem nunca programou. Tudo se faz no telemóvel.
+
+## O que é cada coisa
+
+```
+viralora/
+├── GUIA.md            este guia
+├── CLAUDE.md          regras que o Claude segue neste projeto
+├── netlify.toml       instruções para o Netlify
+├── testes/            o inspetor (não vai para a internet)
+└── site/              tudo o que vai para a internet
+    ├── *.html         uma página por ficheiro
+    ├── css/           cores, tamanhos e animações
+    ├── js/nucleo.js   as regras: quem aparece, pesquisa, filtros
+    ├── js/site.js     desenha o ecrã
+    ├── js/adicionar.js  o formulário de produtos
+    ├── dados/produtos.json   os produtos reais
+    ├── dados/exemplos.json   os produtos inventados da demonstração
+    ├── dados/config.json     o teu nome e o email de contacto
+    ├── idiomas/pt.json       textos dos botões e avisos
+    └── imagens/       fotografias e desenhos
+```
+
+Quando alguém abre o site, a página lê `produtos.json`, esconde o que não cumpre as regras e desenha uma etiqueta para cada produto que sobra. Não há base de dados nem servidor para pagar.
+
+## Quando é que um produto aparece
+
+Só quando tem **tudo** isto:
+
+- nome, descrição, categoria, vendedor e pelo menos um país;
+- imagem guardada no site, autorizada, com indicação de quem autorizou;
+- link completo (`https://`) com estado **Aprovado**;
+- data da última verificação.
+
+O preço pode ficar vazio. Alguns programas de afiliados limitam a forma de mostrar preços e imagens, por isso lê as regras do teu. Sem preço, o site escreve "Preço no vendedor".
+
+Passados 30 dias da verificação, a página do produto avisa o visitante para confirmar o preço.
+
+O repositório é público: qualquer pessoa pode ler `produtos.json`, incluindo os produtos escondidos. Não escrevas lá nada privado.
+
+## Adicionar um produto
+
+1. Inscreve-te num programa de afiliados e espera pela aprovação.
+2. Copia o link que o programa te deu.
+3. Confirma que podes usar a imagem.
+4. Abre `/adicionar.html` no teu site, preenche e toca em **Criar ficha**.
+5. Toca em **Copiar texto**, cola no Claude Code e junta a imagem.
+
+Antes de o site estar publicado, envia os mesmos dados ao Claude numa mensagem normal.
+
+A página `/adicionar.html` não precisa de palavra-passe: só prepara texto, não consegue alterar o site. Não há links para ela e pede aos motores de pesquisa que a ignorem.
+
+## Ver a demonstração
+
+Acrescenta `?demo=1` ao endereço do site. Aparece uma faixa azul, e todos os produtos dizem "Exemplo" e não têm link. Sem isso, os visitantes nunca veem os exemplos.
+
+## Publicar (só quando quiseres)
+
+1. Preenche `dados/config.json` com o teu nome e um email de contacto. Ficam visíveis para toda a gente.
+2. Pede ao Claude: "corre a verificação antes de publicar".
+3. No Netlify: **Add new project**, **Import an existing project**, GitHub, este repositório.
+4. Em **Base directory** escreve `viralora`. É importante: sem isto, o Netlify não encontra o site.
+5. Escolhe o ramo (branch) onde está a VIRALORA e publica.
+
+O plano gratuito do Netlify tem limites de utilização. Confirma-os no site deles e não adiciones um cartão.
+
+A política de privacidade e a página de transparência são um bom ponto de partida, mas não substituem um jurista. Os impostos sobre comissões dependem do teu país.
+
+## Inglês e espanhol, mais tarde
+
+1. Copiar `idiomas/pt.json` para `en.json` e traduzir.
+2. Criar a pasta `site/en/` com as páginas traduzidas, `<html lang="en">` e os links internos a começar por `/en/`.
+3. Em cada produto, juntar o texto: `"nome": { "pt": "...", "en": "..." }`.
+
+O código já escolhe o idioma pela página. Se faltar a tradução de um produto, mostra o português. Falta criar o botão para mudar de idioma.

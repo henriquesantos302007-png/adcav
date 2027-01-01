@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIRALORA | Achados úteis e virais, verificados</title>
+  <meta name="description" content="Catálogo europeu de produtos úteis e virais, de várias marcas e vendedores, com links comerciais identificados.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/imagens/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="/fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/estilo.css">
+  <script type="module" src="/js/site.js"></script>
+</head>
+<body data-pagina="inicio">
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+  <header id="cabecalho" class="cabecalho"></header>
+  <main id="conteudo">
+    <section class="largura abertura">
+      <div>
+        <h1>O que anda a circular na Europa e vale a pena ver.</h1>
+        <p class="entrada">Produtos úteis e virais de várias marcas. Nós verificamos, tu compras diretamente ao vendedor.</p>
+        <form id="pesquisa-inicio" class="pesquisa" role="search">
+          <label for="q" class="so-leitor">Pesquisar produtos</label>
+          <input id="q" name="q" type="search" placeholder="O que procuras?" autocomplete="off" enterkeyhint="search">
+          <button class="botao">Pesquisar</button>
+        </form>
+      </div>
+      <div class="legenda">
+        <div class="etiqueta etiqueta-legenda">
+          <h2>Como ler as nossas etiquetas</h2>
+          <dl class="dados">
+            <div><dt>Preço</dt><dd>O valor que vimos no vendedor, na moeda dele</dd></div>
+            <div><dt>País</dt><dd>Onde o produto está disponível</dd></div>
+            <div><dt>Verificado</dt><dd>O dia em que confirmámos preço e link</dd></div>
+            <div><dt>Link comercial</dt><dd>Podemos receber uma comissão</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="largura seccao">
+      <div class="seccao-topo"><h2>Em destaque</h2><a href="/catalogo.html">Ver catálogo completo</a></div>
+      <div id="destaques" data-produtos aria-live="polite"></div>
+    </section>
+    <section class="largura seccao">
+      <h2>Categorias</h2>
+      <ul class="corredores">
+        <li><a href="/catalogo.html?categoria=tecnologia"><strong>Tecnologia</strong><span>Gadgets, som e acessórios</span></a></li>
+        <li><a href="/catalogo.html?categoria=casa"><strong>Casa</strong><span>Cozinha, luz e arrumação</span></a></li>
+        <li><a href="/catalogo.html?categoria=lifestyle"><strong>Lifestyle</strong><span>Viagem, estilo e dia a dia</span></a></li>
+        <li><a href="/catalogo.html?categoria=fitness"><strong>Fitness</strong><span>Treino e recuperação</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <noscript><p class="largura">Este site precisa de JavaScript para mostrar os produtos. Podes ler a <a href="/transparencia.html">transparência de afiliados</a> e a <a href="/privacidade.html">política de privacidade</a>.</p></noscript>
+  <footer id="rodape" class="rodape"></footer>
+</body>
+</html>
