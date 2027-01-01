@@ -2,7 +2,17 @@
 
 Shorts verticais em português do Brasil: o Tonho (boneco de pano) testa uma ideia ruim, o caramelo acompanha e a vó dá a bronca no fim.
 
-## Voz oficial da narração (usar sempre)
+## Voz atual: Google Gemini (pedido do dono em 01/01/2027)
+Trocada porque o dono não pode pagar a ElevenLabs. Vale para todas as vozes dos vídeos novos.
+
+- Modelo: `gemini-3.8-flash-tts`, pela API `generativelanguage.googleapis.com`, `languageCode` `pt-BR`.
+- Narrador: **Algieba**. Vó Zefa: **Gacrux**. Lobo: **Algenib**. Personagem novo: escolher outra voz pronta e anotar aqui.
+- Emoção: marcação curta em inglês antes da frase (`[suspenseful]`, `[excited]`, `[angry]`). Instrução longa não serve: o modelo lê em voz alta.
+- Uma chamada por personagem, com uma fala por parágrafo. O narrador sai lento: acelerar cerca de 1,13 vez e limitar as pausas.
+- Transcrever e comparar com o roteiro antes de montar.
+- A chave nunca entra no repositório, que é público. Se faltar, pedir ao dono pelo formulário seguro.
+
+## Voz anterior: Will, da ElevenLabs (só se o dono pedir)
 Confirmada pelo dono do canal em 28/12/2026. Esta regra é do canal do Tonho. O Reino Narrado usa esta mesma voz, com regras próprias na branch dele; Kenia e Lumi e O Rei Calado têm outras vozes. De um vídeo para outro mudam só o texto e a emoção.
 
 - Voz: **Will - Deep, Smooth and Affectionate**, biblioteca da ElevenLabs.
@@ -40,7 +50,7 @@ Aprovada pelo dono em 29/12/2026. Os nomes Farofa e Vó Zefa e o bordão do Tonh
 
 **Capas**: sem palavras, com os personagens grandes.
 
-**Nunca**: sangue ou violência realista; personagem de marca (criar versão própria); fato científico inventado; outra voz.
+**Nunca**: sangue ou violência realista; personagem de marca (criar versão própria); fato científico inventado; voz diferente das listadas acima.
 
 ## Temas e títulos (regra do dono, 29/12/2026)
 - Antes de sugerir um tema, ler `temas.md`. Nunca repetir tema, salvo continuação ou pedido do dono. Atualizar a lista a cada vídeo.
