@@ -4,7 +4,7 @@ Aplica-se a qualquer vídeo, Short ou narração do canal Reino Narrado. O resto
 
 Exceção escolhida pelo dono: a série do Pavio usa a voz "Ana Dias" (ver `reino-narrado/series/pavio.md`).
 
-Voz do Gemini (pedido do dono, 01/01/2027): com a chave do Gemini dele, a narração pode ser feita com a voz "Charon" do modelo `gemini-3.8-flash-tts` (ver `reino-narrado/oitavo-pedestal/gem.py`). Mandar só o texto, porque a voz lê em voz alta qualquer instrução. Tom normal: cerca de 105 Hz, por isso `conferir.py` dá "fora da voz do canal". O plano grátis aceita 3 pedidos por minuto. Nunca usar voz de robô nem gravar a chave no repositório, que é público.
+Voz do Gemini (pedido do dono, 01/01/2027; regras da chave em `.claude/rules/voz-google.md`): a narração pode ser feita com a voz "Charon" do modelo `gemini-3.8-flash-tts` (ver `reino-narrado/oitavo-pedestal/gem.py`). Nesse script, mandar só o texto, porque a voz lê em voz alta qualquer instrução. Tom normal: cerca de 105 Hz, por isso `conferir.py` dá "fora da voz do canal". O plano grátis aceita 3 pedidos por minuto. Nunca usar voz de robô.
 
 A voz do canal está em `reino-narrado/voz/voz.json`. É uma voz da biblioteca da ElevenLabs, usada pelo `voice_id`. Não foi clonada, e nunca se diz que foi.
 

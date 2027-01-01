@@ -1,7 +1,7 @@
 import sys,json,base64,subprocess,os,re
 def tts(txt,voz,out,modelo='gemini-3.8-flash-tts'):
     b={'contents':[{'parts':[{'text':txt}]}],'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'languageCode':'pt-BR','voiceConfig':{'prebuiltVoiceConfig':{'voiceName':voz}}}}}
-    r=subprocess.run(['curl','-s','-m','100','-H','@.gkey','-H','Content-Type: application/json','-X','POST',f'https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent','-d','@-'],input=json.dumps(b),capture_output=True,text=True)
+    r=subprocess.run(['curl','-s','-m','100','-H','Content-Type: application/json','-X','POST',f'https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent','-d','@-'],input=json.dumps(b),capture_output=True,text=True)
     d=json.loads(r.stdout)
     if 'error' in d: print(voz,'ERRO',d['error'].get('code'),d['error'].get('message','')[:400]);return 0
     p=[q['inlineData'] for q in d['candidates'][0]['content']['parts'] if 'inlineData' in q]
