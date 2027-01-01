@@ -31,7 +31,7 @@ Um levantamento de 5.965 Shorts de animação em inglês achou mais views em 15 
 - história com virada: **52 a 59 s**, cerca de 125 a 145 palavras.
 
 ## Gancho e ritmo
-- Começar pela situação, não por número nem "você sabia": "Se você...", "No momento em que...", "O Tonho trancou...".
+- Começar pela situação, não por número nem "você sabia": "Se você cavar...", "O Tonho trancou...".
 - Ligar as cenas com **mas, só que, por isso, até que**. Se couber "e aí" entre duas cenas, falta conflito.
 - Palavras curtas, frase que uma criança de 10 anos entende.
 - Última cena que liga com a primeira faz rever. Usar quando couber, sem forçar.

@@ -1,12 +1,13 @@
 {
+  "visual": "2d",
   "voz": "pt-br-storyteller-2",
   "estilo": "playful, mischievous storyteller",
   "cenas": [
-    {"id": "tranca", "manchete": ["DESPERTADOR NA", "GELADEIRA?!"], "fala": "O Tonho trancou o despertador na geladeira.", "sons": [["pop", "despertador"]]},
-    {"id": "dorme", "manchete": ["PLANO", "PERFEITO"], "fala": "Agora ninguém acorda ele.", "sons": [["plim", "ninguém"]]},
-    {"id": "treme", "manchete": ["TÁ TOCANDO", "LÁ DENTRO!"], "fala": "Só que o despertador toca lá dentro, e a geladeira inteira começa a tremer.", "sons": [["alarme", "toca"], ["alarme", "começa"]]},
-    {"id": "corre", "manchete": ["FOGE,", "FAROFA!"], "fala": "O caramelo sai correndo.", "sons": [["boing", "correndo"]]},
-    {"id": "quem", "manchete": ["ADIVINHA", "QUEM ACORDOU"], "fala": "E adivinha quem acordou primeiro?"},
+    {"id": "tranca", "manchete": ["DESPERTADOR NA", "GELADEIRA"], "fala": "O Tonho trancou o despertador na geladeira.", "sons": [["pop", "despertador"]]},
+    {"id": "dorme", "manchete": ["RONCO DE", "TRATOR"], "fala": "Enfiou a cara no travesseiro e roncou.", "sons": [["plim", "roncou"]]},
+    {"id": "treme", "manchete": ["GELADEIRA", "FUGINDO"], "fala": "Seis da manhã, o bicho toca lá dentro, e a geladeira sai andando pela cozinha.", "sons": [["alarme", "toca"], ["pancada", "andando"]]},
+    {"id": "corre", "manchete": ["TCHAU,", "FAROFA"], "fala": "O caramelo nem olhou pra trás.", "sons": [["boing", "trás"]]},
+    {"id": "parou", "manchete": ["ENTREGA", "EM CASA"], "fala": "Ela só parou na cama da vó.", "sons": [["pancada", "parou"]]},
     {"id": "bronca", "legenda": false, "fala": "<long pause> QUEM mandou, <short pause> Tonho?", "sons": [["pancada", "Quem"]]}
   ]
 }

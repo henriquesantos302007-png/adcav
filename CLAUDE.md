@@ -5,6 +5,8 @@ Shorts verticais em português do Brasil: o Tonho (boneco de pano) testa uma ide
 ## Vídeos novos
 Quando o dono mandar um tema, usar a skill `yt-video`, sem fazer perguntas.
 
+Estilos: 2D (padrão), 3D e realista. Textos e títulos sem nada genérico nem jeito de IA: `.claude/skills/yt-video/texto.md` (pedido do dono em 01/01/2027).
+
 ## Voz da narração: Google
 Mudança pedida pelo dono em 01/01/2027: a narração dos vídeos é feita pelo Google. A ElevenLabs só entra quando ele pedir.
 

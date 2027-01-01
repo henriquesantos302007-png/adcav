@@ -3,6 +3,7 @@
 const L = '#2B1720', W = 1080, H = 1920;
 const COR = { creme:'#FFF1D6', amarelo:'#FFC229', vermelho:'#D9402B', azul:'#4FB3C6', verde:'#7BD65B',
   roxo:'#6B3F8F', teal:'#2F7F86', pano:'#E6C592', caramelo:'#D9883A', pele:'#B9794A' };
+window.COR = COR;
 const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
 const suave = v => { v = clamp(v); return v*v*(3-2*v); };
 const entre = (a, b, v) => a + (b-a)*suave(v);
@@ -70,6 +71,7 @@ function olhos(tipo,d,r,t,olhar=0) {
   return um(-1)+um(1);
 }
 let _vol = 0; // volume da voz neste quadro, de 0 a 1
+const voz = () => _vol;
 function boca(tipo,w) {
   switch (tipo) {
     case 'fala': return _vol<.12 ? risco(`M${-w*.7} 6H${w*.7}`,9) : bola(0,w*.25,w*(.45+.25*_vol),'#8E1F2C',9,w*(.15+.6*_vol));
@@ -157,6 +159,21 @@ const fundo = {
 };
 const camera = (k,z0,z1,cx,cy,c) => { const z=entre(z0,z1,k); return g(`translate(${cx} ${cy}) scale(${z}) translate(${-cx} ${-cy})`,c); };
 
+// ---------- Realista: fotos da pasta fotos/ e vídeos da pasta clipes/ ----------
+// foto('a.jpg', k, {z0,z1,x0,x1,y0,y1}): câmera lenta sobre a imagem. x e y vão de -1 a 1 (borda a borda).
+function foto(nome,k,{z0=1.06,z1=1.2,x0=0,x1=0,y0=0,y1=0,t=0,treme:tr=0}={}) {
+  const z=z0+(z1-z0)*k, fx=(z-1)*540, fy=(z-1)*960, x=(x0+(x1-x0)*k)*fx, y=(y0+(y1-y0)*k)*fy;
+  return `<g transform="translate(${540-x+onda(t,13,tr)} ${960-y+onda(t,17,tr*.7)}) scale(${z}) translate(-540 -960)"><image href="/pasta/fotos/${nome}" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/></g>`;
+}
+// clipe('a.mp4', segundos): quadro do vídeo; no fim, segura o último.
+function clipe(nome,s) {
+  const n = CLIPES[nome]; if (!n) throw Error(`clipe "${nome}" não está em clipes/`);
+  return `<image href="/pasta/.clipes/${nome}/${String(clamp(Math.floor(s*30)+1,1,n)).padStart(5,'0')}.jpg" width="1080" height="1920"/>`;
+}
+const poeira = (t,n=18) => Array.from({length:n},(_,i)=>`<circle cx="${(i*211+t*(12+i%5*6))%1140-30}" cy="${(i*397+1900-t*(18+i%4*9))%1920}" r="${2+i%4}" fill="#fff" opacity="${.15+.12*Math.sin(t*2+i)}"/>`).join('');
+// Escurece em cima para a manchete e a legenda se lerem sobre qualquer foto.
+const sombraTopo = () => `<defs><linearGradient id="st" x2="0" y2="1"><stop stop-color="#000" stop-opacity=".62"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs><rect width="1080" height="760" fill="url(#st)"/>`;
+
 // ---------- Quadro ----------
 function legenda(t) {
   const b = TEMPO.legendas.find((l,i)=>t>=l.ini && t<(TEMPO.legendas[i+1]?.ini ?? 1e9));
@@ -176,10 +193,13 @@ function cena(i,T) {
 function quadro(T) {
   _n = 0; _vol = TEMPO.volume[Math.round(T*30)] || 0;
   let i = TEMPO.cenas.findLastIndex(c=>T>=c.ini); if (i<0) i = 0;
-  const f = clamp((T-TEMPO.cenas[i].ini)/.16);
+  if (VISUAL==='3d') T3.limpa();
+  // No 3D só existe um mundo por quadro: o corte é seco.
+  const f = VISUAL==='3d' ? 1 : clamp((T-TEMPO.cenas[i].ini)/.16);
   const svg = (i && f<1 ? cena(i-1,T) : '') + `<g opacity="${i?f:1}">${cena(i,T)}</g>` + (TEMPO.cenas[i].legenda===false?'':legenda(T));
   // Nas provas, o vermelho marca onde ficam os botões e o texto do YouTube.
   const guia = PROVAS ? '<g fill="#f00" opacity=".22"><path d="M0 1575H1080V1920H0ZM930 960H1080V1575H930Z"/></g>' : '';
   document.getElementById('p').innerHTML = svg + guia;
+  if (VISUAL==='3d') T3.desenha();
 }
-function capa() { _n = 0; document.getElementById('p').innerHTML = CAPA(); }
+function capa() { _n = 0; if (VISUAL==='3d') T3.limpa(); document.getElementById('p').innerHTML = CAPA(); if (VISUAL==='3d') T3.desenha(); }

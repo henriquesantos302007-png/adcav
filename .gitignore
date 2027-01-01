@@ -2,4 +2,5 @@
 videos/*/*
 !videos/*/roteiro.json
 !videos/*/cenas.js
+!videos/*/post.json
 __pycache__/

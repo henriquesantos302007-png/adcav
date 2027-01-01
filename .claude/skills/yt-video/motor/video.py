@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Monta o Short 2D. Uso: video.py voz|tempo|provas|capa|render|revisar <pasta>
+"""Monta o Short (2D, 3D ou realista). Uso: video.py texto|voz|tempo|provas|capa|render|revisar <pasta>
 
-A pasta tem roteiro.json e cenas.js (formato em ../formato.md). Ordem: voz, tempo, provas, capa, render, revisar.
+A pasta tem roteiro.json e cenas.js (formato em ../formato.md). Ordem: texto, voz, tempo, provas, capa, render, revisar.
 """
 import difflib, hashlib, json, os, re, shutil, subprocess, sys, unicodedata, wave
 from pathlib import Path
@@ -23,6 +23,15 @@ def limpo(s):
 def palavras(fala):
     """Palavras que aparecem na legenda: sem <short pause> e afins."""
     return [p for p in re.sub(r"<[^>]*>", " ", fala).split() if limpo(p)]
+
+
+def texto(d, r):
+    import texto as tx
+    achados, tem_post = tx.conferir(d, r)
+    print("\n".join("TROCAR  " + a for a in achados) or "nenhuma frase pronta encontrada")
+    if not tem_post:
+        print("AVISO: falta post.json (título, capa, descrição, comentário): só o roteiro foi conferido")
+    sys.exit(1 if achados else 0)
 
 
 def voz(d, r):
@@ -211,7 +220,7 @@ def revisar(d, r):
 
 
 if __name__ == "__main__":
-    F = {"voz": voz, "tempo": tempo, "provas": provas, "render": render, "revisar": revisar, "capa": lambda d, r: node(d, "capa")}
+    F = {"texto": texto, "voz": voz, "tempo": tempo, "provas": provas, "render": render, "revisar": revisar, "capa": lambda d, r: node(d, "capa")}
     if len(sys.argv) != 3 or sys.argv[1] not in F:
         sys.exit(__doc__)
     pasta = Path(sys.argv[2]).resolve()

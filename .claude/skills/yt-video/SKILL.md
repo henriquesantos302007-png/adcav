@@ -1,17 +1,25 @@
 ---
 name: yt-video
 description: >-
-  Faz um Short 2D completo do canal a partir só do tema: pesquisa nas redes, julga se o tema é forte,
+  Faz um Short completo do canal, em 2D, 3D ou realista, a partir só do tema: pesquisa nas redes, julga se o tema é forte,
   escreve, narra, desenha, monta, revisa e entrega vídeo, capa, título, descrição, tags e hora de postar.
   Usar sempre que o dono mandar um tema ou ideia de vídeo, ou disser "faz um vídeo", "vídeo 2D",
-  "estilo 2D", "faz um Short sobre...", mesmo sem citar a skill.
+  "em 3D", "realista", "faz um Short sobre...", mesmo sem citar a skill.
 ---
 
 # yt-video
 
 O dono manda o tema e recebe o vídeo pronto. **Não fazer perguntas no caminho**: decidir, seguir e explicar na entrega. Parar só se faltar algo que só ele pode dar (chave, pagamento) ou se o tema não puder ser feito.
 
-A voz, os personagens e o idioma estão no `CLAUDE.md` e mandam sobre esta skill. Estilo sem indicação = 2D. Outro estilo (3D, realista) exige gerador pago: dizer o preço e esperar o sim antes de gastar.
+A voz, os personagens e o idioma estão no `CLAUDE.md` e mandam sobre esta skill. Nada de texto genérico ou com jeito de IA: ler [texto.md](texto.md) antes de escrever qualquer palavra que o público vá ver.
+
+| Ele diz | `visual` | Como é feito | Custo |
+|---|---|---|---|
+| nada, ou "2D" | `2d` | desenhado por código | grátis |
+| "3D" | `3d` | bonecos 3D por código, ver [estilos.md](estilos.md) | grátis |
+| "realista" | `realista` | fotos e clipes do Canva, ver [estilos.md](estilos.md) | usa o limite de IA do Canva dele |
+
+Não trocar de estilo em silêncio. Se o realista não puder ser feito (limite do Canva, site bloqueado), dizer o motivo e entregar em 3D.
 
 Avisar o dono em uma linha ao terminar a pesquisa, com o tema decidido, e seguir sem esperar resposta.
 
@@ -52,7 +60,7 @@ Não copiar roteiro, personagem ou arte de outro canal. Nada que uma criança po
 
 Escolher um formato de [ideias.md](ideias.md) que não esteja nos 3 últimos vídeos, e a duração: **20 a 28 s** para uma piada, **52 a 59 s** para história com virada. O vídeo de referência do dono tem 45 s; fazer entre 35 e 50 s só se ele pedir.
 
-Cena de 2 a 4 s, sempre com algo mudando.
+Cena de 2 a 4 s, sempre com algo mudando. Escrever já o `post.json` (título, capa, descrição, tags, comentário), no formato do exemplo.
 
 1. **0 a 3 s:** a cena mais estranha, já acontecendo. Sem saudação nem apresentação.
 2. **Até 60%:** uma ação nova por cena, ligada à anterior por "mas", "só que" ou "por isso". Frases de 4 a 12 palavras. Falar com "você" ou contar do Tonho, sem misturar.
@@ -63,11 +71,12 @@ Um fato verdadeiro curioso ajuda (no exemplo, o faro do lobo). Conferir em fonte
 
 ## 4. Montar
 
-Criar `videos/<tema-curto>/` com `roteiro.json` e `cenas.js`. Ler [formato.md](formato.md) antes e partir de `exemplo/`. Em seguida, a partir da raiz do repositório:
+Criar `videos/<tema-curto>/` com `roteiro.json` e `cenas.js`. Ler [formato.md](formato.md) antes e partir de `exemplo/` (2D) ou `exemplo-3d/`. Em seguida, a partir da raiz do repositório:
 
 ```bash
 V=.claude/skills/yt-video/motor/video.py; P=videos/<tema-curto>
 python3 -c "import faster_whisper" || pip install -q faster-whisper
+python3 $V texto $P      # frases prontas: trocar todas ANTES de gastar voz
 python3 $V voz $P        # uma chamada para o roteiro inteiro
 python3 $V tempo $P      # tempo de cada palavra + comparação com o roteiro
 python3 $V provas $P     # dois quadros por cena em provas.jpg
@@ -88,6 +97,7 @@ Abrir `provas.jpg` e `capa.png` **antes** do render, e `revisao.jpg` depois. Cor
 - nada cortado, sobreposto ou tapado por etiqueta; rosto sempre visível e fora do vermelho das provas (botões do YouTube);
 - cada cena tem movimento e é diferente da anterior;
 - manchete e legenda sem erro de português;
+- cada frase e cada título passam no teste de trocar o assunto ([texto.md](texto.md)), e `texto` está limpo;
 - a capa se entende em tamanho de selo;
 - `revisar` sem nenhuma `FALHA`.
 
@@ -95,8 +105,10 @@ Claude não ouve o áudio: dizer isso e pedir ao dono que escute a voz.
 
 ## 6. Título, capa, descrição, tags e hora
 
+Tudo conforme [texto.md](texto.md). Rodar `texto` de novo se algo mudou.
+
 - **Título:** escrever dez, ficar com um e mais duas opções. Até 45 caracteres de preferência, 60 no máximo, e português com acento. Pôr quem assiste na situação. Não contar a virada.
-- **Capa:** até três palavras, diferentes do título. Rosto grande com emoção e o objeto estranho. Se o Studio no computador não mostrar o envio de capa para Short, ele escolhe um quadro no celular: dizer em que segundo está o melhor.
+- **Capa:** até três palavras, diferentes do título e tiradas deste vídeo. Rosto grande com emoção e o objeto estranho. Se o Studio no computador não mostrar o envio de capa para Short, ele escolhe um quadro no celular: dizer em que segundo está o melhor.
 - **Descrição:** primeira linha com a palavra-chave, uma frase, a pergunta dos comentários e 3 hashtags com `#Shorts`.
 - **Tags:** 5 a 8, separadas por vírgula. Ajudam pouco: não gastar pesquisa nelas.
 - **Comentário fixado:** a pergunta de duas opções.
@@ -111,4 +123,4 @@ Enviar `video.mp4` e `capa.png` com `SendUserFile`, e no texto:
 3. **Quando postar:** dia e hora de Brasília, e por quê.
 4. O que não deu para conferir.
 
-Não publicar: quem posta é o dono. Gravar no git o `roteiro.json` e o `cenas.js`, e acrescentar uma linha a `videos/HISTORICO.md` (criar se não existir) com: data | título | formato | segundos | virada | views. Preencher as views dos anteriores com `pesquisa.py canal` e, a cada 5 vídeos, rever em `ideias.md` o que o canal já mostrou.
+Não publicar: quem posta é o dono. Gravar no git o `roteiro.json`, o `cenas.js` e o `post.json` (fotos e clipes não), e acrescentar uma linha a `videos/HISTORICO.md` (criar se não existir) com: data | título | formato | segundos | virada | views. Preencher as views dos anteriores com `pesquisa.py canal` e, a cada 5 vídeos, rever em `ideias.md` o que o canal já mostrou.

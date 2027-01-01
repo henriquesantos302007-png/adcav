@@ -1,6 +1,7 @@
 # Formato de um vídeo
 
 ## roteiro.json
+- `visual`: `2d` (se faltar), `3d` ou `realista`.
 - `voz`, `estilo`: a voz do `CLAUDE.md` e o jeito de falar, curto e em inglês.
 - `volume_trilha` (0.07) e `sobra` em segundos no fim (0.8) são opcionais.
 - `cenas`: em ordem. Cada uma tem:
@@ -21,6 +22,8 @@ CAPA = () => fundo.raios(0) + tonho({x:400, y:1800, s:1.5, olho:'susto', bocaT:'
 `t` = segundos na cena, `d` = duração, `k` = de 0 a 1, `desde('palavra')` = segundos desde que a palavra foi dita (negativo antes). A palavra tem de estar na fala da cena.
 
 Nada de `Math.random` nem relógio: o mesmo `t` dá sempre o mesmo desenho.
+
+Em 3D e realista o contrato é o mesmo; o que muda está em [estilos.md](estilos.md).
 
 ## Palco: 1080x1920
 - y 130 a 400: manchete. y 430 a 510: legenda. Não pôr nada ali.
