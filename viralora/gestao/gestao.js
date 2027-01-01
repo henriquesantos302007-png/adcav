@@ -1,10 +1,8 @@
-// GESTÃO: ajuda o dono a tratar dos produtos. Não tem poder para alterar o site:
-// as alterações ficam só nesta página até serem copiadas ou descarregadas.
+// GESTÃO: ajuda o dono a tratar dos produtos. Fica FORA do site público.
+// Não tem poder para alterar o site: as alterações ficam neste ficheiro até serem copiadas ou descarregadas.
 import {
   CATEGORIAS, ESTADOS, MOEDAS, criarId, dominiosAutorizados, podeAparecer, precisaRever, problemas, selosDe,
-} from "/js/nucleo.js";
-import "/js/site.js"; // desenha o cabeçalho e o rodapé
-import "/js/fotografia.js";
+} from "../site/js/nucleo.js";
 
 const $ = (id) => document.getElementById(id);
 const nomesCat = { tecnologia: "Tecnologia", casa: "Casa", lifestyle: "Lifestyle", fitness: "Fitness" };
@@ -41,6 +39,7 @@ function preencher(p) {
   $("preco").value = p?.preco != null ? String(p.preco).replace(".", ",") : "";
   $("moeda").value = p?.moeda ?? "EUR";
   $("mercados").value = p?.mercados?.join(", ") ?? "";
+  $("marca").value = p?.marca ?? "";
   $("vendedor").value = p?.vendedor ?? "";
   $("link").value = p?.linkAfiliado ?? "";
   $("estado").value = p?.estadoLink ?? "pendente";
@@ -89,6 +88,7 @@ function lerForm(antigo) {
   // Campos opcionais: se ficarem vazios, saem da ficha.
   const opcional = (campo, valor) => { if (valor) p[campo] = valor; else delete p[campo]; };
   const fotos = separar(v("galeria")).map((g) => PASTA + g);
+  opcional("marca", v("marca"));
   opcional("imagemAlt", v("alt") && { ...antigo?.imagemAlt, pt: v("alt") });
   opcional("galeria", fotos.length && fotos);
   opcional("adicionadoEm", v("entrada"));
@@ -105,7 +105,7 @@ $("form").addEventListener("submit", (e) => {
   const antigo = atual();
   const p = lerForm(antigo);
   const erros = problemas(p, new Date(), dominios);
-  if (!produtos) erros.push("Não foi possível ler a lista atual. Atualiza a página antes de continuar.");
+  if (!produtos) erros.push("Não foi possível ler a lista atual. Pede um ficheiro novo ao Claude antes de continuar.");
   else if (!antigo && produtos.some((x) => x.id === p.id)) erros.push("Já existe um produto com este nome. Escolhe-o no topo para o alterar.");
   $("erros").hidden = !erros.length;
   if (erros.length) {
@@ -139,7 +139,7 @@ function linha(p) {
     botao("Editar", () => { $("existente").value = p.id; preencher(p); $("ficha").scrollIntoView(); $("nome").focus({ preventScroll: true }); }),
     botao("Confirmei hoje", () => mudar(p, { ultimaVerificacao: hoje() }, `Data de verificação de “${nomeDe(p)}” atualizada. Usa isto só depois de abrires o link e confirmares o preço.`)),
     p.estadoLink === "aprovado" && botao("Esconder", () => mudar(p, { estadoLink: "expirado" }, `“${nomeDe(p)}” vai deixar de aparecer.`)),
-    botao("Retirar", () => { produtos = produtos.filter((x) => x !== p); atualizar(`“${nomeDe(p)}” vai ser retirado. Para desistir, atualiza a página.`); }),
+    botao("Retirar", () => { produtos = produtos.filter((x) => x !== p); atualizar(`“${nomeDe(p)}” vai ser retirado. Para desistir, fecha e volta a abrir o ficheiro.`); }),
   ].filter(Boolean));
   li.append(no("h3", nomeDe(p)),
     no("p", visivel(p) ? "Visível no site" : `Escondido: ${razao ?? `link ${(nomesEst[p.estadoLink] ?? "sem estado").toLowerCase()}`}`, visivel(p) ? "visivel" : ""),
@@ -205,15 +205,14 @@ $("descarregar").addEventListener("click", () => {
 /* ---------- Arranque ---------- */
 preencher();
 try {
-  const [r, v] = await Promise.all(["produtos", "vendedores"].map((f) => fetch(`/dados/${f}.json`, { cache: "no-store" })));
-  if (!r.ok || !v.ok) throw new Error(`${r.status} ${v.status}`);
-  dominios = dominiosAutorizados(await v.json());
+  // Os dados vêm dentro do próprio ficheiro: nada é pedido à internet.
+  const dados = JSON.parse($("dados").textContent);
+  dominios = dominiosAutorizados(dados.vendedores);
   $("dominios").textContent = dominios.length ? dominios.join(", ") : "nenhum, por enquanto";
-  const lista = await r.json();
-  if (!Array.isArray(lista)) throw new Error("lista inválida");
-  originais = lista; produtos = [...lista];
+  if (!Array.isArray(dados.produtos)) throw new Error("lista inválida");
+  originais = dados.produtos; produtos = [...originais];
   atualizar();
 } catch (erro) {
   console.error(erro);
-  $("resumo-lista").textContent = $("rever").textContent = "Não foi possível ler a lista de produtos. Atualiza a página.";
+  $("resumo-lista").textContent = $("rever").textContent = "Não foi possível ler a lista de produtos. Pede um ficheiro novo ao Claude.";
 }

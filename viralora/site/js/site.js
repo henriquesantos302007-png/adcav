@@ -3,6 +3,7 @@ import {
   CATEGORIAS, FAIXAS, ORDENS, SELOS, dominiosAutorizados, emailValido, filtrar, paisesDe, podeAparecer, precisaRever, problemas,
   selosDe, sugerir, temSelo, traduzido,
 } from "/js/nucleo.js";
+import { alternar, apagar, guardados } from "/js/guardados.js";
 
 const idioma = document.documentElement.lang.slice(0, 2);
 const raiz = idioma === "pt" ? "" : "/" + idioma; // o inglês viverá em /en/, o espanhol em /es/
@@ -53,8 +54,12 @@ function icone(d) {
   return s;
 }
 const ICONES = {
-  inicio: "M3 11 12 4l9 7M6 9.500V20h12V9.500", catalogo: "M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13M15.500 15.500 21 21",
-  novidades: "M3 4h18M6 4v13a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V4M12 9v6M9 12h6", populares: "M3 17l6-6 4 4 8-9M15 6h6v6",
+  inicio: "M4 10.500 12 4l8 6.500V19a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19zM9.500 20.500V14h5v6.500",
+  catalogo: "M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17M15.500 8.500l-2 5-5 2 2-5z",
+  novidades: "M12 3.500c.6 5 3.500 7.900 8.500 8.500-5 .6-7.900 3.500-8.500 8.500-.6-5-3.500-7.900-8.500-8.500 5-.6 7.900-3.500 8.500-8.500z",
+  perfil: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4.500 20.500c.6-3.600 3.600-5.500 7.500-5.500s6.900 1.900 7.500 5.500",
+  lupa: "M10.800 4a6.800 6.800 0 1 0 0 13.600 6.800 6.800 0 0 0 0-13.600M15.800 15.800 20.500 20.500", menu: "M4 8.500h16M4 15.500h16", fechar: "M6 6l12 12M18 6 6 18",
+  marcador: "M6.500 4h11A1.500 1.500 0 0 1 19 5.500v15l-7-4.800-7 4.800v-15A1.500 1.500 0 0 1 6.500 4z",
 };
 
 /* ---------- Cabeçalho e rodapé (iguais em todas as páginas) ---------- */
@@ -63,24 +68,35 @@ function desenharMoldura() {
   const link = (chave, caminho) =>
     el("a", { href: ir(caminho), "aria-current": pagina === chave ? "page" : null }, t.menu[chave]);
 
-  const botao = el("button", { type: "button", class: "menu-botao", "aria-expanded": "false", "aria-controls": "menu" }, t.menu.abrir);
+  const botao = el("button", { type: "button", class: "menu-botao", "aria-expanded": "false", "aria-controls": "menu", "aria-label": t.menu.abrir }, icone(ICONES.menu));
   const menu = el("nav", { id: "menu", class: "menu", "aria-label": t.menu.nome },
-    link("catalogo", "/catalogo.html"), link("sobre", "/sobre.html"), link("contacto", "/contacto.html"));
+    link("catalogo", "/catalogo.html"), el("a", { href: ir("/catalogo.html", { selo: "novo" }) }, t.menu.novidades),
+    el("a", { href: ir("/catalogo.html", { selo: "popular" }) }, t.menu.populares), link("sobre", "/sobre.html"), link("contacto", "/contacto.html"));
   const alternar = (aberto) => {
     menu.classList.toggle("aberto", aberto);
     botao.setAttribute("aria-expanded", String(aberto));
-    botao.textContent = aberto ? t.menu.fechar : t.menu.abrir;
+    botao.setAttribute("aria-label", aberto ? t.menu.fechar : t.menu.abrir);
+    botao.replaceChildren(icone(aberto ? ICONES.fechar : ICONES.menu));
   };
   botao.addEventListener("click", () => alternar(!menu.classList.contains("aberto")));
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && menu.classList.contains("aberto")) { alternar(false); botao.focus(); }
   });
   $("#cabecalho").append(el("div", { class: "largura barra" },
-    el("a", { href: ir("/"), class: "marca" }, el("img", { src: "/imagens/marca.svg", alt: "", width: 34, height: 34 }), "VIRALORA"), botao, menu));
+    el("a", { href: ir("/"), class: "marca" }, el("img", { src: "/imagens/marca.svg", alt: "", width: 28, height: 28 }), "VIRALORA"), menu,
+    el("div", { class: "barra-accoes" },
+      el("a", { class: "so-icone", href: ir("/catalogo.html") + "#q", "aria-label": t.menu.pesquisar }, icone(ICONES.lupa)),
+      el("a", { class: "so-icone so-largo", href: ir("/perfil.html"), "aria-label": t.menu.perfil, "aria-current": pagina === "perfil" ? "page" : null }, icone(ICONES.perfil)), botao)));
+  // O cabeçalho ganha uma linha fina quando a página desce.
+  const topo = () => $("#cabecalho").classList.toggle("descido", scrollY > 8);
+  addEventListener("scroll", topo, { passive: true }); topo();
 
   $("#rodape").append(el("div", { class: "largura rodape-grelha" },
-    el("p", { class: "rodape-aviso" }, t.avisoAfiliado),
-    el("nav", { "aria-label": t.menu.rodape },
+    el("div", { class: "rodape-marca" }, el("a", { href: ir("/"), class: "marca" }, el("img", { src: "/imagens/marca.svg", alt: "", width: 28, height: 28 }), "VIRALORA"),
+      el("p", { class: "rodape-aviso" }, t.avisoAfiliado)),
+    el("nav", { "aria-label": t.menu.categorias }, el("h2", {}, t.menu.catalogo),
+      CATEGORIAS.map((c) => el("a", { href: ir("/catalogo.html", { categoria: c }) }, t.categorias[c]))),
+    el("nav", { "aria-label": t.menu.rodape }, el("h2", {}, "VIRALORA"),
       link("transparencia", "/transparencia.html"), link("privacidade", "/privacidade.html"),
       link("sobre", "/sobre.html"), link("contacto", "/contacto.html"))));
 
@@ -89,9 +105,9 @@ function desenharMoldura() {
   const atalho = (chave, caminho, extra, ativo) => el("a", { href: ir(caminho, extra), "aria-current": ativo ? "page" : null }, icone(ICONES[chave]), t.menu[chave]);
   document.body.append(el("nav", { class: "barra-fundo", "aria-label": t.menu.rapido },
     atalho("inicio", "/", {}, pagina === "inicio"),
-    atalho("catalogo", "/catalogo.html", {}, pagina === "catalogo" && selo !== "novo" && selo !== "popular"),
+    atalho("catalogo", "/catalogo.html", {}, pagina === "catalogo" && selo !== "novo"),
     atalho("novidades", "/catalogo.html", { selo: "novo" }, selo === "novo"),
-    atalho("populares", "/catalogo.html", { selo: "popular" }, selo === "popular")));
+    atalho("perfil", "/perfil.html", {}, pagina === "perfil")));
 
   if (demo) {
     $("#cabecalho").before(el("p", { class: "faixa-demo", role: "note" }, t.demo.aviso + " ",
@@ -107,6 +123,20 @@ function desenharMoldura() {
 /* ---------- Peças do produto ---------- */
 const enderecoProduto = (p) => ir("/produto.html", { p: p.id });
 
+// No cartão, o botão diz "Ver oferta". Um exemplo nunca tem link de compra: abre a página do exemplo.
+function botaoOferta(p, nome) {
+  if (p.exemplo) return el("a", { class: "botao botao-claro", href: enderecoProduto(p), "aria-label": `${t.produto.verExemplo}: ${nome}` }, t.produto.verExemplo);
+  return el("a", { class: "botao botao-claro", href: p.linkAfiliado, target: "_blank", rel: "sponsored nofollow noopener",
+    "aria-label": t.produto.ofertaNome.replace("{nome}", () => nome).replace("{vendedor}", () => p.vendedor) }, t.produto.oferta);
+}
+function botaoGuardar(p, nome) {
+  const b = el("button", { type: "button", class: "guardar" }, icone(ICONES.marcador));
+  const mostrar = (sim) => { b.setAttribute("aria-pressed", String(sim)); b.setAttribute("aria-label", (sim ? t.produto.guardado : t.produto.guardar).replace("{nome}", () => nome)); };
+  mostrar(guardados().includes(p.id));
+  b.addEventListener("click", () => { mostrar(alternar(p.id)); document.dispatchEvent(new Event("guardados")); });
+  return b;
+}
+
 function botaoVendedor(p) {
   if (p.exemplo) return el("span", { class: "botao botao-parado" }, t.produto.semLink);
   return el("a", {
@@ -118,7 +148,7 @@ function botaoVendedor(p) {
 const preco = (p) => p.preco === null
   ? el("p", { class: "preco preco-sem" }, t.produto.semPreco)
   : el("p", { class: "preco" }, precoPartes(p),
-    p.moeda !== "EUR" && el("small", {}, t.moeda.em.replace("{moeda}", nomeMoeda(p))), p.exemplo && el("small", {}, t.demo.preco));
+    (p.moeda !== "EUR" || p.exemplo) && " ", p.moeda !== "EUR" && el("small", {}, t.moeda.em.replace("{moeda}", nomeMoeda(p))), " ", p.exemplo && el("small", {}, t.demo.preco));
 
 // Países em placas azuis, como nas matrículas. O nome completo vai para os leitores de ecrã.
 const nomeMercado = (m) => (m === "EU" ? t.produto.todaUE : nomePais(m));
@@ -149,15 +179,29 @@ const verificado = (p) => p.exemplo ? t.demo.naoVenda
 function cartao(p) {
   const nome = traduzido(p.nome, idioma);
   return el("li", { class: "cartao" },
-    el("a", { class: "cartao-foto", href: enderecoProduto(p), tabindex: "-1", "aria-hidden": "true" },
-      foto(p.imagem, "", { loading: "lazy" }), selos(p, 1)),
-    el("div", { class: "etiqueta" },
-      preco(p),
+    el("div", { class: "cartao-topo" },
+      el("a", { class: "cartao-foto", href: enderecoProduto(p), tabindex: "-1", "aria-hidden": "true" },
+        foto(p.imagem, "", { loading: "lazy" }), selos(p, 1)),
+      botaoGuardar(p, nome)),
+    el("div", { class: "cartao-texto" },
+      el("p", { class: "cartao-marca" }, p.marca ?? p.vendedor),
       el("h3", {}, el("a", { href: enderecoProduto(p) }, nome)),
+      preco(p),
       paises(p),
-      el("p", { class: "etiqueta-dados" }, p.vendedor, el("br"), verificado(p)),
-      botaoVendedor(p),
+      el("p", { class: "cartao-data" }, verificado(p)),
+      botaoOferta(p, nome),
       !p.exemplo && el("p", { class: "comercial" }, t.produto.comercial)));
+}
+
+// Recomendação: fotografia grande e a razão à vista.
+function recomendacao(p) {
+  const nome = traduzido(p.nome, idioma);
+  return el("li", { class: "recomendacao" },
+    el("a", { class: "cartao-foto", href: enderecoProduto(p), tabindex: "-1", "aria-hidden": "true" }, foto(p.imagem, "", { loading: "lazy" }), p.exemplo && selos(p, 0)),
+    el("div", { class: "recomendacao-texto" },
+      el("p", { class: "cartao-marca" }, p.marca ?? p.vendedor), el("h3", {}, el("a", { href: enderecoProduto(p) }, nome)),
+      el("p", { class: "recomendacao-motivo" }, p.exemplo ? traduzido(p.descricao, idioma) : traduzido(p.recomendado.motivo, idioma)),
+      preco(p), botaoOferta(p, nome), !p.exemplo && el("p", { class: "comercial" }, t.produto.comercial)));
 }
 
 const prateleira = (lista, classe = "") => el("ul", { class: "prateleira " + classe }, lista.map(cartao));
@@ -172,6 +216,7 @@ function paginaInicio(produtos) {
     e.preventDefault();
     location.href = ir("/catalogo.html", { q: $("#q").value.trim() });
   });
+  sugestoes(produtos);
   const lista = produtos.filter((p) => p.destaque).slice(0, 8);
   $("#destaques").replaceChildren(lista.length
     ? prateleira(lista)
@@ -186,6 +231,38 @@ function paginaInicio(produtos) {
     $("[data-lista]", $(id)).replaceChildren(prateleira(l, "prateleira-corrida"));
     $(id).hidden = false;
   }
+  const bons = produtos.filter((p) => temSelo(p, "recomendado")).slice(0, 2);
+  if (bons.length) { $("[data-lista]", $("#recomendados")).replaceChildren(el("ul", { class: "recomendacoes" }, bons.map(recomendacao))); $("#recomendados").hidden = false; }
+}
+
+// Mostra produtos enquanto se escreve, na página inicial.
+function sugestoes(produtos) {
+  const campo = $("#q"), caixa = $("#sugestoes");
+  const fechar = () => { caixa.hidden = true; };
+  campo.addEventListener("input", () => {
+    const q = campo.value.trim();
+    if (q.length < 2 || !produtos.length) return fechar();
+    const lista = filtrar(produtos, { q }, idioma, t.categorias);
+    caixa.replaceChildren(...(lista.length
+      ? [...lista.slice(0, 4).map((p) => el("a", { href: enderecoProduto(p) }, foto(p.imagem, "", { loading: "lazy" }), el("span", {}, traduzido(p.nome, idioma), p.exemplo && el("small", {}, t.demo.selo)), preco({ ...p, exemplo: false }))),
+        el("a", { class: "sugestoes-todos", href: ir("/catalogo.html", { q }) }, t.pesquisa.todos)]
+      : [el("p", {}, t.pesquisa.nenhum.replace("{palavra}", () => q))]));
+    caixa.hidden = false;
+  });
+  campo.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
+  campo.form.addEventListener("focusout", (e) => { if (!campo.form.contains(e.relatedTarget)) setTimeout(fechar, 150); });
+}
+
+function paginaPerfil(produtos) {
+  const desenhar = () => {
+    const lista = guardados().map((id) => produtos.find((p) => p.id === id)).filter(Boolean);
+    $("#guardados").replaceChildren(lista.length ? prateleira(lista)
+      : vazio(t.vazio.guardadosTitulo, t.vazio.guardadosTexto, el("a", { class: "botao", href: ir("/catalogo.html") }, t.vazio.explorar)));
+    $("#apagar-guardados").hidden = !guardados().length;
+  };
+  $("#apagar-guardados").addEventListener("click", () => { apagar(); desenhar(); });
+  document.addEventListener("guardados", desenhar);
+  desenhar();
 }
 
 function paginaCatalogo(produtos) {
@@ -220,6 +297,11 @@ function paginaCatalogo(produtos) {
   const largo = matchMedia("(min-width: 720px)");
   const ajustar = () => { detalhes.open = largo.matches; };
   largo.addEventListener("change", ajustar); ajustar();
+  // No telemóvel os filtros abrem numa folha que sobe do fundo.
+  const fecharFolha = () => { if (!largo.matches && detalhes.open) { detalhes.open = false; $("summary", detalhes).focus({ preventScroll: true }); } };
+  $("#fundo-filtros").addEventListener("click", fecharFolha); $("#ver-resultados").addEventListener("click", fecharFolha);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharFolha(); });
+  if (location.hash === "#q") campo.focus();
 
   function mudar(novo) { Object.assign(estado, novo); if ("q" in novo && campo.value !== novo.q) campo.value = novo.q; desenhar(); }
   const limpar = () => { mudar(limpo); campo.focus({ preventScroll: true }); };
@@ -250,12 +332,13 @@ function paginaCatalogo(produtos) {
     $("#nota-moeda").hidden = !(estado.faixa && produtos.some((p) => p.preco === null || p.moeda !== "EUR"));
     $("#contagem").textContent = produtos.length
       ? (lista.length === 1 ? t.filtros.um : t.filtros.varios.replace("{n}", lista.length)) : "";
+    $("#ver-resultados").textContent = !lista.length ? t.filtros.verNenhum : lista.length === 1 ? t.filtros.verUm : t.filtros.verTodos.replace("{n}", lista.length);
     $("#resultados").replaceChildren(lista.length ? prateleira(lista) : semResultados());
     // Guarda os filtros no endereço: dá para partilhar e o botão "voltar" funciona.
     history.replaceState(null, "", ir("/catalogo.html", {
       q: estado.q.trim(), categoria: estado.categoria, preco: estado.faixa, pais: estado.pais, selo: estado.selo, ordem: estado.ordem,
     }));
-    const atalhos = document.querySelectorAll(".barra-fundo a"), qual = { novo: 2, popular: 3 }[estado.selo] ?? 1;
+    const atalhos = document.querySelectorAll(".barra-fundo a"), qual = estado.selo === "novo" ? 2 : 1;
     atalhos.forEach((a, i) => (i === qual ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   }
   desenhar();
@@ -299,21 +382,24 @@ function paginaProduto(produtos) {
       t.produto.maisDe.replace("{categoria}", t.categorias[p.categoria]))),
     el("div", { class: "ficha" },
       galeria(p, nome),
-      el("div", { class: "etiqueta ficha-etiqueta" },
-        selos(p),
+      el("div", { class: "ficha-etiqueta" },
+        el("div", { class: "ficha-topo" }, selos(p) ?? el("span"), botaoGuardar(p, nome)),
+        el("p", { class: "cartao-marca" }, p.marca ?? p.vendedor),
         el("h1", {}, nome),
         preco(p),
         precisaRever(p) && el("p", { class: "alerta" }, t.produto.antigo),
-        botaoVendedor(p),
+        el("div", { class: "compra" }, botaoVendedor(p)),
         el("p", { class: "comercial" }, p.exemplo ? t.demo.naoVenda : t.produto.comercialLongo, " ",
           el("a", { href: ir("/transparencia.html") }, t.produto.saberMais)),
+        el("p", { class: "ficha-descricao" }, traduzido(p.descricao, idioma)),
         el("dl", { class: "dados" },
+          p.marca && linha(t.produto.marca, p.marca),
           linha(t.produto.vendedor, p.vendedor),
           linha(t.produto.mercados, el("ul", { class: "paises-lista" }, p.mercados.map((m) => el("li", {}, placa(m), " ", nomeMercado(m))))),
           linha(t.produto.categoria, t.categorias[p.categoria]),
-          !p.exemplo && linha(t.produto.ultima, dataTexto(p.ultimaVerificacao))))),
-    el("section", { class: "ficha-texto" }, el("h2", {}, t.produto.descricao), el("p", {}, traduzido(p.descricao, idioma)), razoes(p),
-      !p.exemplo && el("p", { class: "credito" }, t.produto.imagem.replace("{origem}", p.imagemOrigem))));
+          !p.exemplo && linha(t.produto.ultima, dataTexto(p.ultimaVerificacao))),
+        razoes(p),
+        !p.exemplo && el("p", { class: "credito" }, t.produto.imagem.replace("{origem}", () => p.imagemOrigem)))));
   const outros = produtos.filter((x) => x !== p && x.categoria === p.categoria).slice(0, 4);
   if (outros.length) alvo.append(el("section", { class: "relacionados" },
     el("h2", {}, t.produto.relacionados.replace("{categoria}", t.categorias[p.categoria])), prateleira(outros, "prateleira-corrida")));
@@ -346,7 +432,7 @@ async function arrancar() {
   preencherConfig();
   const pagina = document.body.dataset.pagina;
   if (pagina === "contacto") paginaContacto();
-  const comProdutos = { inicio: paginaInicio, catalogo: paginaCatalogo, produto: paginaProduto }[pagina];
+  const comProdutos = { inicio: paginaInicio, catalogo: paginaCatalogo, produto: paginaProduto, perfil: paginaPerfil }[pagina];
   if (!comProdutos) return;
   let produtos;
   try {

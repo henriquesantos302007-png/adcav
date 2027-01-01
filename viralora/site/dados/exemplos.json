@@ -3,13 +3,13 @@
     "exemplo": true,
     "id": "exemplo-candeeiro",
     "nome": {
-      "pt": "Candeeiro de mesa"
+      "pt": "Candeeiro de pé"
     },
     "descricao": {
-      "pt": "Luz suave para a mesa de cabeceira ou para a sala. Este produto é inventado e serve só para mostrar o aspeto do site."
+      "pt": "Luz orientável para ler sem incomodar quem está ao lado. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "casa",
-    "imagem": "/imagens/exemplos/candeeiro.webp",
+    "imagem": "/imagens/exemplos/foto-candeeiro.webp",
     "preco": 39.9,
     "moeda": "EUR",
     "mercados": [
@@ -20,7 +20,8 @@
     "destaque": true,
     "selosExemplo": [
       "popular"
-    ]
+    ],
+    "marca": "Marca de exemplo"
   },
   {
     "exemplo": true,
@@ -29,10 +30,10 @@
       "pt": "Auscultadores sem fios"
     },
     "descricao": {
-      "pt": "Som sem cabos para ouvir música em viagem. Este produto é inventado e serve só para mostrar o aspeto do site."
+      "pt": "Som sem cabos, com almofadas macias para viagens longas. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "tecnologia",
-    "imagem": "/imagens/exemplos/auscultadores.webp",
+    "imagem": "/imagens/exemplos/foto-auscultadores.webp",
     "preco": 79,
     "moeda": "EUR",
     "mercados": [
@@ -45,9 +46,10 @@
       "recomendado"
     ],
     "galeria": [
-      "/imagens/exemplos/carregador.webp",
-      "/imagens/exemplos/candeeiro.webp"
-    ]
+      "/imagens/exemplos/foto-auscultadores-2.webp",
+      "/imagens/exemplos/foto-auscultadores-3.webp"
+    ],
+    "marca": "Marca de exemplo"
   },
   {
     "exemplo": true,
@@ -56,10 +58,10 @@
       "pt": "Garrafa térmica"
     },
     "descricao": {
-      "pt": "Garrafa de parede dupla para levar na mochila. Este produto é inventado e serve só para mostrar o aspeto do site."
+      "pt": "Aço com acabamento mate. Cabe no suporte do carro e na mochila. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "lifestyle",
-    "imagem": "/imagens/exemplos/garrafa.webp",
+    "imagem": "/imagens/exemplos/foto-garrafa.webp",
     "preco": 24.5,
     "moeda": "EUR",
     "mercados": [
@@ -67,19 +69,20 @@
     ],
     "vendedor": "Vendedor de exemplo",
     "destaque": true,
-    "selosExemplo": []
+    "selosExemplo": [],
+    "marca": "Marca de exemplo"
   },
   {
     "exemplo": true,
     "id": "exemplo-halteres",
     "nome": {
-      "pt": "Par de halteres compactos"
+      "pt": "Par de halteres"
     },
     "descricao": {
-      "pt": "Dois pesos pequenos para treinar na sala. Este produto é inventado e serve só para mostrar o aspeto do site."
+      "pt": "Dois halteres de borracha que não rolam pelo chão. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "fitness",
-    "imagem": "/imagens/exemplos/halteres.webp",
+    "imagem": "/imagens/exemplos/foto-halteres.webp",
     "preco": 45,
     "moeda": "EUR",
     "mercados": [
@@ -91,19 +94,20 @@
     "selosExemplo": [
       "popular",
       "novo"
-    ]
+    ],
+    "marca": "Marca de exemplo"
   },
   {
     "exemplo": true,
-    "id": "exemplo-carregador",
+    "id": "exemplo-relogio",
     "nome": {
-      "pt": "Carregador de três portas"
+      "pt": "Relógio minimalista"
     },
     "descricao": {
-      "pt": "Carrega telemóvel, relógio e tablet na mesma tomada. Este produto é inventado e serve só para mostrar o aspeto do site."
+      "pt": "Mostrador liso e bracelete macia, para usar todos os dias. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "tecnologia",
-    "imagem": "/imagens/exemplos/carregador.webp",
+    "imagem": "/imagens/exemplos/foto-relogio.webp",
     "preco": 25,
     "moeda": "EUR",
     "mercados": [
@@ -114,19 +118,20 @@
     "destaque": false,
     "selosExemplo": [
       "novo"
-    ]
+    ],
+    "marca": "Marca de exemplo"
   },
   {
     "exemplo": true,
     "id": "exemplo-caneca",
     "nome": {
-      "pt": "Caneca empilhável"
+      "pt": "Caneca de cerâmica"
     },
     "descricao": {
-      "pt": "Caneca de cerâmica que encaixa noutras iguais. Este produto é inventado e serve só para mostrar o aspeto do site."
+      "pt": "Pega larga e paredes grossas, para o café não arrefecer depressa. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "casa",
-    "imagem": "/imagens/exemplos/caneca.webp",
+    "imagem": "/imagens/exemplos/foto-caneca.webp",
     "preco": 12,
     "moeda": "EUR",
     "mercados": [
@@ -136,19 +141,20 @@
     "destaque": false,
     "selosExemplo": [
       "popular"
-    ]
+    ],
+    "marca": "Marca de exemplo"
   },
   {
     "exemplo": true,
-    "id": "exemplo-mochila",
+    "id": "exemplo-oculos",
     "nome": {
-      "pt": "Mochila de dia"
+      "pt": "Óculos de sol redondos"
     },
     "descricao": {
-      "pt": "Mochila leve com bolso para o portátil. Este produto é inventado e serve só para mostrar o aspeto do site."
+      "pt": "Armação fina de metal com lentes verdes. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "lifestyle",
-    "imagem": "/imagens/exemplos/mochila.webp",
+    "imagem": "/imagens/exemplos/foto-oculos.webp",
     "preco": 110,
     "moeda": "GBP",
     "mercados": [
@@ -158,19 +164,20 @@
     "destaque": false,
     "selosExemplo": [
       "recomendado"
-    ]
+    ],
+    "marca": "Marca de exemplo"
   },
   {
     "exemplo": true,
-    "id": "exemplo-tapete",
+    "id": "exemplo-treino",
     "nome": {
-      "pt": "Tapete de treino"
+      "pt": "Kit de treino em casa"
     },
     "descricao": {
-      "pt": "Tapete de enrolar para exercícios no chão. Este produto é inventado e serve só para mostrar o aspeto do site."
+      "pt": "Halteres leves e elástico com pegas, para treinar na sala. Este produto é inventado e serve só para mostrar o aspeto do site."
     },
     "categoria": "fitness",
-    "imagem": "/imagens/exemplos/tapete.webp",
+    "imagem": "/imagens/exemplos/foto-treino.webp",
     "preco": 32,
     "moeda": "EUR",
     "mercados": [
@@ -182,6 +189,7 @@
     "selosExemplo": [
       "popular",
       "novo"
-    ]
+    ],
+    "marca": "Marca de exemplo"
   }
 ]

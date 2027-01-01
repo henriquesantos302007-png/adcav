@@ -29,7 +29,7 @@ const PERIGOS = {
 };
 const TIPOS = new Set([".html", ".css", ".js", ".json", ".svg", ".woff2", ".jpg", ".jpeg", ".png", ".webp", ".avif", ".txt"]);
 const TEXTO = new Set([".html", ".css", ".js", ".mjs", ".json", ".svg", ".txt", ".md", ".toml", ""]);
-const FONTES = { "site/fontes/archivo-latin.woff2": "39e5ac09cbca157a9ae3551dcb5423fdc78967238dd0caff002ea7a32f32ad82" };
+const FONTES = { "arquivo/archivo-latin.woff2": "39e5ac09cbca157a9ae3551dcb5423fdc78967238dd0caff002ea7a32f32ad82", "site/fontes/instrument-sans-latin.woff2": "b9cbb9d1f8cd2a9e55ce9e6972a0841102f9a748b9954410583501402cb3758c" };
 const ASSINATURA = {
   ".jpg": (b) => b[0] === 0xff && b[1] === 0xd8, ".png": (b) => b.toString("latin1", 1, 4) === "PNG",
   ".webp": (b) => b.toString("latin1", 8, 12) === "WEBP", ".avif": (b) => /^ftypavi[fs]$/.test(b.toString("latin1", 4, 12)),
@@ -51,21 +51,24 @@ function* listar(pasta) {
 let n = 0;
 for (const [c, rel, tamanho] of listar(base)) {
   n++;
-  const ext = extname(c).toLowerCase(), noSite = rel.startsWith("site/"), nome = rel.split("/").pop();
+  const ext = extname(c).toLowerCase(), noSite = rel.startsWith("site/"), codigo = noSite || rel.startsWith("gestao/"), nome = rel.split("/").pop();
   const dados = readFileSync(c);
   if (/^\.env|\.(pem|key|p12|pfx|jks|keystore)$|^id_(rsa|ed25519)|credentials|^\.npmrc$|^\.netrc$/i.test(nome)) falha(rel, "ficheiro que costuma ter segredos");
   if (/^(package(-lock)?\.json|yarn\.lock|pnpm-lock\.yaml|requirements\.txt)$/.test(nome)) falha(rel, "dependência nova: analisa-a antes de a aceitar");
   if (noSite && nome !== ".gitkeep" && !TIPOS.has(ext)) falha(rel, `tipo de ficheiro ${ext || "desconhecido"} não permitido no site`);
+  if (noSite && /(adicionar|gest[aã]o|admin|painel|backoffice)/i.test(rel)) falha(rel, "administração dentro do site público: tem de ficar em gestao/");
   if (tamanho > 3e6) falha(rel, "ficheiro com mais de 3 MB");
 
   if (TEXTO.has(ext)) {
     const t = dados.toString("utf8");
     for (const [q, r] of Object.entries(SEGREDOS)) if (r.test(t)) falha(rel, `parece conter: ${q}`);
+    if (ext === ".js" && codigo) for (const [q, r] of Object.entries(PERIGOS)) {
+      // Guardar no dispositivo só é permitido num ficheiro, e só os produtos que o visitante escolheu.
+      if (q === "guarda dados no dispositivo" && rel === "site/js/guardados.js" && !/sessionStorage|indexedDB|cookie/.test(t)) continue;
+      if (r.test(t)) falha(rel, q);
+    }
     if (!noSite) continue;
     if (/[\u202a-\u202e\u2066-\u2069\u200b]/.test(t)) falha(rel, "caracteres invisíveis");
-    if (ext === ".js") {
-      for (const [q, r] of Object.entries(PERIGOS)) if (r.test(t)) falha(rel, q);
-    }
     if (ext === ".html" || ext === ".svg") {
       for (const [tag] of t.matchAll(/<script\b[^>]*>/gi)) if (!/\ssrc="\/js\/[a-z]+\.js"/.test(tag)) falha(rel, "script que não é um dos nossos ficheiros");
       if (/<script\b[^>]*>\s*[^<\s]/i.test(t)) falha(rel, "código escrito dentro da página");
@@ -75,7 +78,7 @@ for (const [c, rel, tamanho] of listar(base)) {
       for (const [, v] of t.matchAll(/(?:href|src|action|srcset)\s*=\s*["']?([^"'\s>]+)/gi)) if (!/^(\/(?![\\/])|#)/.test(v)) falha(rel, "endereço externo na página");
     }
     if (ext === ".svg" && rel.includes("imagens/produtos")) falha(rel, "SVG não é permitido nos produtos");
-    if (ext === ".css" && /@import|url\(\s*["']?(?!["']?\/fontes\/)|expression\(/i.test(t)) falha(rel, "recurso externo no CSS");
+    if (ext === ".css" && /@import|url\(\s*["']?(?!["']?\/(?:fontes|imagens)\/)|expression\(/i.test(t)) falha(rel, "recurso externo no CSS");
     if (ext === ".json") { try { JSON.parse(t); } catch { falha(rel, "JSON mal escrito"); } }
   } else if (ASSINATURA[ext]) {
     if (!ASSINATURA[ext](dados)) falha(rel, "o conteúdo não corresponde ao tipo de imagem");

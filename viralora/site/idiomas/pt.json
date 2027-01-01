@@ -5,7 +5,7 @@
     "rodape": "Informação",
     "abrir": "Menu",
     "fechar": "Fechar",
-    "catalogo": "Catálogo",
+    "catalogo": "Explorar",
     "sobre": "Sobre",
     "contacto": "Contacto",
     "transparencia": "Transparência de afiliados",
@@ -13,7 +13,10 @@
     "inicio": "Início",
     "novidades": "Novidades",
     "populares": "Populares",
-    "rapido": "Navegação rápida"
+    "rapido": "Navegação rápida",
+    "perfil": "Perfil",
+    "pesquisar": "Pesquisar",
+    "categorias": "Categorias"
   },
   "avisoAfiliado": "A VIRALORA não vende produtos. Os botões para vendedores são links comerciais: se comprares através deles, podemos receber uma comissão.",
   "categorias": {
@@ -49,7 +52,10 @@
       "popular": "Populares",
       "novo": "Novidades",
       "recomendado": "Recomendados"
-    }
+    },
+    "verTodos": "Ver {n} produtos",
+    "verUm": "Ver 1 produto",
+    "verNenhum": "Fechar filtros"
   },
   "produto": {
     "visitar": "Visitar vendedor",
@@ -75,11 +81,18 @@
     "foto": "Fotografia {n} de {total}",
     "semFoto": "Fotografia indisponível",
     "relacionados": "Mais em {categoria}",
-    "todaUE": "Toda a União Europeia"
+    "todaUE": "Toda a União Europeia",
+    "oferta": "Ver oferta",
+    "ofertaNome": "Ver oferta de {nome} em {vendedor} (link comercial, abre noutra janela)",
+    "verExemplo": "Ver exemplo",
+    "marca": "Marca",
+    "guardar": "Guardar {nome}",
+    "guardado": "Retirar {nome} dos guardados",
+    "mercadosCurto": "Disponível em"
   },
   "vazio": {
     "catalogoTitulo": "Ainda não há produtos publicados",
-    "catalogoTexto": "Um produto só entra aqui depois de confirmarmos o link, o preço e a autorização da imagem.",
+    "catalogoTexto": "Estamos a preparar os primeiros. Cada um só entra depois de confirmarmos o link, o preço e a autorização da imagem.",
     "destaquesTitulo": "Sem destaques de momento",
     "destaquesTexto": "Todos os produtos verificados estão no catálogo.",
     "verCatalogo": "Ver catálogo",
@@ -93,11 +106,14 @@
     "novoTitulo": "Sem novidades neste momento",
     "novoTexto": "Aqui aparecem os produtos que entraram no catálogo nos últimos 30 dias.",
     "recomendadoTitulo": "Ainda não recomendamos nenhum produto",
-    "recomendadoTexto": "Só recomendamos quando podemos explicar porquê."
+    "recomendadoTexto": "Só recomendamos quando podemos explicar porquê.",
+    "guardadosTitulo": "Ainda não guardaste nada",
+    "guardadosTexto": "Toca no marcador de um produto para o encontrares aqui depois.",
+    "explorar": "Explorar produtos"
   },
   "demo": {
-    "aviso": "Demonstração: estes produtos não existem e não estão à venda.",
-    "sair": "Sair da demonstração",
+    "aviso": "Exemplos: estes produtos não existem.",
+    "sair": "Sair dos exemplos",
     "selo": "Exemplo",
     "preco": "preço fictício",
     "naoVenda": "Não está à venda"
@@ -122,5 +138,9 @@
     "fonte": "Fonte: {fonte}, {data}.",
     "data": "Avaliado a {data}.",
     "exemplo": "Etiqueta fictícia, só para demonstração."
+  },
+  "pesquisa": {
+    "todos": "Ver todos os resultados",
+    "nenhum": "Nenhum produto com “{palavra}”"
   }
 }

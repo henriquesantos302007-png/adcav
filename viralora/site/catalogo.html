@@ -2,12 +2,12 @@
 <html lang="pt-PT">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Catálogo | VIRALORA</title>
   <meta name="description" content="Pesquisa e filtra produtos de tecnologia, casa, lifestyle e fitness.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/imagens/icone.svg" type="image/svg+xml">
-  <link rel="preload" href="/fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fontes/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/estilo.css">
   <script type="module" src="/js/site.js"></script>
 </head>
@@ -15,19 +15,21 @@
   <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
   <header id="cabecalho" class="cabecalho"></header>
   <main id="conteudo">
-    <div class="largura seccao">
-      <h1>Catálogo</h1>
+    <div class="largura seccao explorar">
+      <h1>Explorar</h1>
       <form id="filtros" class="filtros" role="search">
-        <div class="campo campo-largo"><label for="q">Pesquisar</label>
+        <div class="campo campo-largo"><label for="q" class="so-leitor">Pesquisar</label>
           <input id="q" maxlength="100" type="search" placeholder="Nome, marca ou tipo de produto" autocomplete="off" enterkeyhint="search"></div>
         <div id="categorias" class="chips" role="group" aria-label="Categoria"></div>
         <details id="mais-filtros" class="mais-filtros">
           <summary>Filtros e ordem</summary>
+          <div class="mais-fundo" id="fundo-filtros"></div>
           <div class="mais-grelha">
             <div class="campo"><label for="faixa">Preço</label><select id="faixa"></select></div>
             <div class="campo"><label for="pais">País</label><select id="pais"></select></div>
             <div class="campo"><label for="selo">Seleção</label><select id="selo"></select></div>
             <div class="campo"><label for="ordem">Ordenar por</label><select id="ordem"></select></div>
+            <button type="button" id="ver-resultados" class="botao"></button>
           </div>
         </details>
       </form>

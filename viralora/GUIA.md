@@ -12,15 +12,17 @@ viralora/
 ├── SEGURANCA.md       relatório e regras de segurança
 ├── seguranca/         inspetor, vigia, verificador de links e cópias
 ├── testes/            testes automáticos (não vão para a internet)
+├── gestao/            a tua gestão de produtos (não vai para a internet)
+├── arquivo/           peças de versões antigas, fora do site
+├── CREDITOS.md        de onde vêm as fotografias e a letra
 └── site/              tudo o que vai para a internet
     ├── *.html         uma página por ficheiro
     ├── css/           cores, tamanhos e animações
     ├── js/nucleo.js   as regras: quem aparece, pesquisa, filtros
     ├── js/site.js     desenha o ecrã
-    ├── js/modelos.js   a forma dos objetos 3D
+    ├── js/guardados.js os produtos que o visitante guarda no dispositivo dele
+    ├── js/modelos.js   a forma das esculturas 3D
     ├── js/cena.js      a luz, as sombras e a rotação
-    ├── js/adicionar.js  a gestão de produtos
-    ├── js/fotografia.js prepara as fotografias
     ├── dados/produtos.json   os produtos reais
     ├── dados/vendedores.json os domínios autorizados
     ├── dados/exemplos.json   os produtos inventados da demonstração
@@ -29,7 +31,7 @@ viralora/
     └── imagens/       fotografias e desenhos
 ```
 
-Quando alguém abre o site, a página lê `produtos.json`, esconde o que não cumpre as regras e desenha uma etiqueta para cada produto que sobra. Não há base de dados nem servidor para pagar.
+Quando alguém abre o site, a página lê `produtos.json`, esconde o que não cumpre as regras e desenha um cartão para cada produto que sobra. Não há base de dados nem servidor para pagar.
 
 ## Quando é que um produto aparece
 
@@ -60,20 +62,22 @@ Na primeira vez que usas um vendedor ou rede de afiliados, diz ao Claude qual é
 1. Inscreve-te num programa de afiliados e espera pela aprovação.
 2. Copia o link que o programa te deu.
 3. Confirma que podes usar a imagem.
-4. Abre `/adicionar.html` no teu site (a **Gestão de produtos**).
+4. Pede ao Claude: "manda-me a gestão de produtos". Ele envia-te um ficheiro. Abre-o no navegador do telemóvel.
 5. Em **Preparar fotografia**, escolhe a imagem e guarda-a.
 6. Preenche a ficha e toca em **Criar ficha**.
 7. Toca em **Copiar texto**, cola no Claude Code e junta a fotografia.
 
-Podes fazer várias alterações seguidas e enviá-las todas de uma vez. Se fechares a página antes de copiar, perdem-se.
+Podes fazer várias alterações seguidas e enviá-las todas de uma vez. Se fechares o ficheiro antes de copiar, perdem-se.
 
-Antes de o site estar publicado, envia os mesmos dados ao Claude numa mensagem normal.
+Se preferires, envia os mesmos dados ao Claude numa mensagem normal.
 
-A página `/adicionar.html` não precisa de palavra-passe: só prepara texto, não consegue alterar o site. Não há links para ela e pede aos motores de pesquisa que a ignorem.
+A gestão **não está no site**. Ninguém a encontra na internet, porque só existe no ficheiro que recebes. Não tem palavra-passe nem consegue alterar o site: só prepara o texto. Pede um ficheiro novo depois de cada publicação, para trazer a lista atual.
+
+O campo **Marca** é opcional. Se ficar vazio, o cartão mostra o vendedor.
 
 ## Gerir os produtos que já tens
 
-Na mesma página, cada produto tem quatro botões:
+No mesmo ficheiro, cada produto tem quatro botões:
 
 - **Editar:** abre a ficha preenchida.
 - **Confirmei hoje:** atualiza a data. Usa só depois de abrires o link e veres o preço.
@@ -88,7 +92,7 @@ Na mesma página, cada produto tem quatro botões:
 | Popular | Com motivo, fonte e data da prova | Ao fim de 90 dias |
 | Recomendado | Com o teu motivo e a data em que avaliaste | Ao fim de um ano |
 
-O motivo aparece na página do produto. Não inventes: uma popularidade falsa engana os visitantes e pode ser ilegal. As secções Populares e Novidades só aparecem na página inicial quando há produtos com essas etiquetas.
+O motivo aparece na página do produto. Não inventes: uma popularidade falsa engana os visitantes e pode ser ilegal. As secções Populares, Novidades e Recomendados só aparecem na página inicial quando há produtos com essas etiquetas.
 
 ## Fotografias
 
@@ -96,7 +100,7 @@ Usa fotografias quadradas, com o produto bem visível. A ferramenta trata do tam
 
 ## Ver a demonstração
 
-Acrescenta `?demo=1` ao endereço do site. Aparece uma faixa azul, e todos os produtos dizem "Exemplo" e não têm link. Sem isso, os visitantes nunca veem os exemplos.
+Acrescenta `?demo=1` ao endereço do site. Aparece uma faixa preta, e todos os produtos dizem "Exemplo" e não têm link. Sem isso, os visitantes nunca veem os exemplos.
 
 ## Publicar (só quando quiseres)
 

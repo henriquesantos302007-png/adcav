@@ -3,22 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gestão de produtos | VIRALORA</title>
-  <meta name="description" content="Ferramenta do dono do site.">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" href="/imagens/icone.svg" type="image/svg+xml">
-  <link rel="preload" href="/fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/estilo.css">
-  <script type="module" src="/js/adicionar.js"></script>
+  <meta http-equiv="Content-Security-Policy" content="<!--CSP-->">
+  <title>Gestão privada | VIRALORA</title>
+  <style><!--CSS--></style>
 </head>
-<body data-pagina="adicionar">
-  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
-  <header id="cabecalho" class="cabecalho"></header>
-  <main id="conteudo">
+<body>
+  <main>
+    <p class="largura nota"><!--VERSAO--></p>
     <article class="largura texto">
       <h1>Gestão de produtos</h1>
-      <p>Esta página não altera o site nem guarda palavras-passe. Prepara as alterações, e tu envia-las ao Claude Code ou ao GitHub. Se a fechares antes, perdem-se.</p>
+      <p>Este ficheiro é só teu e funciona sem internet. Prepara as alterações, e tu envia-las ao Claude Code ou ao GitHub. Se o fechares antes, perdem-se.</p>
       <nav class="atalhos" aria-label="Nesta página"><a href="#lista">Os meus produtos</a><a href="#ficha">Adicionar produto</a><a href="#foto">Preparar fotografia</a></nav>
       <section id="lista">
         <h2>Os meus produtos</h2>
@@ -42,6 +36,7 @@
         </div>
         <p class="nota">Deixa o preço vazio se o programa de afiliados não permitir mostrá-lo. O site escreve “Preço no vendedor”.</p>
         <div class="campo"><label for="mercados">Países, em códigos de 2 letras</label><input id="mercados" placeholder="PT, ES" autocapitalize="characters"><p class="nota">PT Portugal, ES Espanha, FR França, DE Alemanha, IT Itália, IE Irlanda, GB Reino Unido, EU União Europeia</p></div>
+        <div class="campo"><label for="marca">Marca (opcional)</label><input id="marca" maxlength="60"><p class="nota">Se ficar vazia, o cartão mostra o vendedor.</p></div>
         <div class="campo"><label for="vendedor">Nome do vendedor</label><input id="vendedor"></div>
         <div class="campo"><label for="link">Link de afiliado</label><input id="link" type="url" inputmode="url" placeholder="https://" autocapitalize="off"><p class="nota">Cola o link que o programa te deu. Nunca o escrevas à mão. Domínios autorizados: <span id="dominios">a carregar</span>.</p></div>
         <div class="campo"><label for="estado">Estado do link</label><select id="estado"></select><p class="nota">Só os aprovados aparecem no site.</p></div>
@@ -95,7 +90,7 @@
       <div id="rever"></div>
     </article>
   </main>
-  <noscript><p class="largura">Este site precisa de JavaScript para mostrar os produtos. Podes ler a <a href="/transparencia.html">transparência de afiliados</a> e a <a href="/privacidade.html">política de privacidade</a>.</p></noscript>
-  <footer id="rodape" class="rodape"></footer>
+  <script type="application/json" id="dados"><!--DADOS--></script>
+  <script type="module"><!--CODIGO--></script>
 </body>
 </html>

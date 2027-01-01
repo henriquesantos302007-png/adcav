@@ -9,7 +9,9 @@ vec3 roda(vec3 v){ float a=cos(giro), b=sin(giro); return vec3(v.x*a+v.z*b, v.y,
 void main(){ P=roda(p); N=roda(n); C=c; M=m; L=luz*vec4(P,1.); gl_Position=vista*vec4(P,1.); }`;
 const FRAG = `#version 300 es
 precision highp float; precision highp sampler2DShadow;
-in vec3 P, N, C, M; in vec4 L; uniform vec3 olho; uniform sampler2DShadow sombras; uniform float chao; out vec4 cor;
+in vec3 P, N, C, M; in vec4 L; uniform vec3 olho;
+// barro: todas as cores passam a branco mate, como uma escultura.
+ uniform sampler2DShadow sombras; uniform float chao, barro; out vec4 cor;
 const vec3 SOL=vec3(-.42,.78,.47);
 float sombra(float raio){ vec3 q=L.xyz/L.w*.5+.5; float s=0., a=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)*6.283;
   for(int i=0;i<24;i++){ float r=sqrt((float(i)+.5)/24.), t=a+float(i)*2.39996; s+=texture(sombras,vec3(q.xy+vec2(cos(t),sin(t))*r*raio,q.z-.004)); } return s/24.; }
@@ -18,7 +20,7 @@ vec3 estudio(vec3 d,float r){ float b=.04+r*.55; float y=smoothstep(-.4-r,1.,d.y
   float painel=smoothstep(-b,b,.34-abs(dot(d,normalize(vec3(.75,0.,.66)))+.12))*smoothstep(-b,b,d.y-.12)*smoothstep(-b,b,.93-d.y)*step(0.,-d.x*.66+d.z*.75+.4);
   float faixa=smoothstep(-b,b,.1-abs(d.z-.2))*smoothstep(0.,.3+b,d.x)*smoothstep(-b,b,.8-abs(d.y-.2));
   return s*.62+vec3(3.2,3.15,3.)*painel/(1.+r*3.)+vec3(1.5,1.6,1.8)*faixa/(1.+r*3.); }
-void main(){
+void main(){ vec3 C=mix(C,vec3(.7,.71,.74),barro), M=mix(M,vec3(.58,0.,0.),barro);
   if(chao>.5){ float d=(1.-sombra(.05))*.34; float l=length(P.xz*vec2(1.,1.25)); d*=(1.-smoothstep(1.1,2.1,l))*(1.-smoothstep(.8,1.24,abs(P.x))); cor=vec4(.05*d,.07*d,.13*d,d); return; }
   vec3 n=normalize(N), v=normalize(olho-P); if(dot(n,v)<0.) n=-n;
   float nl=max(dot(n,SOL),0.), s=sombra(.016), nv=max(dot(n,v),.02), r=M.x, a=r*r;
@@ -46,7 +48,7 @@ export function criarMotor() {
   gl.linkProgram(prog);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.warn(gl.getProgramInfoLog(prog)); return null; }
   gl.useProgram(prog);
-  const u = Object.fromEntries(["vista", "luz", "giro", "olho", "chao"].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  const u = Object.fromEntries(["vista", "luz", "giro", "olho", "chao", "barro"].map((n) => [n, gl.getUniformLocation(prog, n)]));
 
   const T = 1024, tex = gl.createTexture(), fb = gl.createFramebuffer();
   gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -78,11 +80,11 @@ export function criarMotor() {
   gl.enable(gl.DEPTH_TEST); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
   // Desenha um objeto virado para "giro" num quadro de w por h.
-  return function desenhar(nome, giro, w, h) {
+  return function desenhar(nome, giro, w, h, barro = false) {
     if (gl.isContextLost()) return null;
     if (tela.width !== w || tela.height !== h) { tela.width = w; tela.height = h; }
     const o = obter(nome), olho = [0, 2.75, 9.6], pinta = (x) => { gl.bindVertexArray(x.vao); gl.drawElements(gl.TRIANGLES, x.n, gl.UNSIGNED_INT, 0); };
-    gl.uniform1f(u.giro, giro); gl.uniformMatrix4fv(u.luz, false, luz); gl.uniform1f(u.chao, 0);
+    gl.uniform1f(u.barro, barro ? 1 : 0); gl.uniform1f(u.giro, giro); gl.uniformMatrix4fv(u.luz, false, luz); gl.uniform1f(u.chao, 0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.bindTexture(gl.TEXTURE_2D, vazia); gl.viewport(0, 0, T, T); gl.clear(gl.DEPTH_BUFFER_BIT);
     gl.uniformMatrix4fv(u.vista, false, luz); pinta(o);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindTexture(gl.TEXTURE_2D, tex); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -127,10 +129,11 @@ export function animar(elementos) {
       if (!o.preso() && Math.abs(o.vel) > 0.0006) { o.extra += o.vel; o.vel *= 0.94; continua = true; }
       const t = quieto ? 1 : Math.min(1, Math.max(0, (agora - arranque - o.atraso) / 1500)), suave = 1 - (1 - t) ** 4;
       if (t < 1) continua = true;
-      const giro = o.repouso + o.extra - (1 - suave) * 2.4 + (quieto ? 0 : Math.min(scrollY, 900) * 0.0016);
-      const r = o.zona.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+      const r = o.zona.getBoundingClientRect();
+      const giro = o.repouso + o.extra - (1 - suave) * 2.4 + (quieto ? 0 : (r.top - innerHeight / 2) * -0.0016);
+      const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
       if (!w || !h) continue;
-      const img = motor(o.nome, giro, w, h);
+      const img = motor(o.nome, giro, w, h, "barro" in o.zona.dataset);
       if (!img) { o.tela.remove(); o.zona.classList.remove("viva"); continue; } // o telemóvel desligou o 3D: volta a imagem
       if (o.tela.width !== w || o.tela.height !== h) { o.tela.width = w; o.tela.height = h; }
       const c = o.tela.getContext("2d"); c.clearRect(0, 0, w, h); c.drawImage(img, 0, 0);

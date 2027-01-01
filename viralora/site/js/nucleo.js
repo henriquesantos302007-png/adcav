@@ -84,7 +84,7 @@ export function problemaDoLink(link, dominios = []) {
 // Campos permitidos. Qualquer outro é recusado, para nada entrar sem ser notado.
 const CAMPOS = ("id nome descricao categoria imagem imagemAutorizada imagemOrigem preco moeda mercados vendedor " +
   "linkAfiliado estadoLink ultimaVerificacao destaque exemplo " +
-  "imagemAlt galeria adicionadoEm popular recomendado selosExemplo").split(" ");
+  "marca modelo imagemAlt galeria adicionadoEm popular recomendado selosExemplo").split(" ");
 
 // Caracteres invisíveis podem inverter ou esconder texto. São recusados (mudar de linha é permitido).
 const INVISIVEIS = /[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/;
@@ -151,10 +151,12 @@ export function problemas(p, agora = new Date(), dominios = []) {
   if (!Array.isArray(p.mercados) || !p.mercados.length || !p.mercados.every((m) => MERCADOS.includes(m)))
     e.push("Indica pelo menos um país europeu, com o código certo.");
   if (!textoLimpo(p.vendedor, 80)) e.push("Falta o nome do vendedor, ou é inválido.");
+  if (p.marca !== undefined && !textoLimpo(p.marca, 60)) e.push("O nome da marca é inválido (máximo 60 letras).");
   if (p.imagemAlt !== undefined && !(traducoesLimpas(p.imagemAlt, 150) && p.imagemAlt.pt)) e.push("A descrição da fotografia é inválida (máximo 150 letras).");
   if (p.galeria !== undefined && !(Array.isArray(p.galeria) && p.galeria.length <= 5 && p.galeria.every((g) => typeof g === "string" && pasta.test(g)) &&
     new Set([p.imagem, ...p.galeria]).size === p.galeria.length + 1)) e.push("As outras fotografias têm de ser até 5 ficheiros diferentes, em imagens/produtos.");
   if (p.exemplo === true) return e;
+  if (p.modelo !== undefined) e.push("Os modelos 3D são só para os exemplos.");
   if (p.selosExemplo !== undefined) e.push("As etiquetas de exemplo não podem ser usadas em produtos reais.");
   if (p.adicionadoEm !== undefined && !dataValida(p.adicionadoEm, agora)) e.push("A data de entrada no catálogo é inválida ou está no futuro.");
   e.push(...problemasDoSelo(p.popular, "Popular", ["motivo", "fonte", "data"], agora), ...problemasDoSelo(p.recomendado, "Recomendado", ["motivo", "data"], agora));
@@ -196,7 +198,7 @@ export function filtrar(produtos, { q = "", categoria = "", faixa = "", pais = "
     // Não convertemos moedas: as faixas são em euros e só comparam euros.
     if (f && !(p.preco !== null && p.moeda === "EUR" && p.preco >= f.min && p.preco < f.max)) return false;
     const tudo = normalizar([
-      traduzido(p.nome, idioma), traduzido(p.descricao, idioma), p.vendedor, nomes[p.categoria] ?? p.categoria,
+      traduzido(p.nome, idioma), traduzido(p.descricao, idioma), p.vendedor, p.marca ?? "", nomes[p.categoria] ?? p.categoria,
     ].join(" "));
     return palavras.every((w) => tudo.includes(w));
   });
@@ -225,7 +227,7 @@ function distancia(a, b) {
 
 // Quando a pesquisa não dá nada, procura no catálogo palavras escritas de forma parecida.
 export function sugerir(produtos, q, idioma = "pt", nomes = {}) {
-  const conhecidas = [...new Set(produtos.flatMap((p) => palavrasDe([traduzido(p.nome, idioma), p.vendedor, nomes[p.categoria] ?? ""].join(" ")))
+  const conhecidas = [...new Set(produtos.flatMap((p) => palavrasDe([traduzido(p.nome, idioma), p.vendedor, p.marca ?? "", nomes[p.categoria] ?? ""].join(" ")))
     .map((w) => w.replace(/[^a-z0-9]/g, "")).filter((w) => w.length > 3))];
   let mudou = false;
   const nova = palavrasDe(q).map((w) => {

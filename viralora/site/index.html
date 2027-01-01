@@ -2,12 +2,12 @@
 <html lang="pt-PT">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>VIRALORA | Achados úteis e virais, verificados</title>
   <meta name="description" content="Catálogo europeu de produtos úteis e virais, de várias marcas e vendedores, com links comerciais identificados.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/imagens/icone.svg" type="image/svg+xml">
-  <link rel="preload" href="/fontes/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fontes/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/estilo.css">
   <script type="module" src="/js/site.js"></script>
 </head>
@@ -16,48 +16,59 @@
   <header id="cabecalho" class="cabecalho"></header>
   <main id="conteudo">
     <section class="abertura">
+      <div class="abertura-foto"><img src="/imagens/fotos/abertura.webp" srcset="/imagens/fotos/abertura-p.webp 800w, /imagens/fotos/abertura.webp 1400w" sizes="(min-width: 800px) 54vw, 110vw" alt="" width="1400" height="1618" fetchpriority="high"></div>
       <div class="largura abertura-texto">
-        <h1>O que anda a circular na Europa.</h1>
-        <p class="entrada">Produtos úteis e virais, escolhidos um a um. Nós verificamos, tu compras ao vendedor.</p>
+        <h1>Encontra o teu próximo favorito.</h1>
+        <p>Produtos úteis e virais, disponíveis na Europa. Nós verificamos, tu compras ao vendedor.</p>
         <form id="pesquisa-inicio" class="pesquisa" role="search">
           <label for="q" class="so-leitor">Pesquisar produtos</label>
           <input id="q" maxlength="100" name="q" type="search" placeholder="O que procuras?" autocomplete="off" enterkeyhint="search">
           <button class="botao">Pesquisar</button>
+          <div id="sugestoes" class="sugestoes" hidden></div>
         </form>
       </div>
-      <nav aria-label="Categorias">
-        <ul class="estante">
-          <li><a href="/catalogo.html?categoria=tecnologia">
-            <span class="objeto" data-modelo="auscultadores" data-giro="-0.55"><img src="/imagens/exemplos/auscultadores.webp" alt="" width="800" height="800"></span>
-            <span class="aba">Tecnologia</span>
-          </a></li>
-          <li><a href="/catalogo.html?categoria=casa">
-            <span class="objeto" data-modelo="candeeiro" data-giro="0"><img src="/imagens/exemplos/candeeiro.webp" alt="" width="800" height="800"></span>
-            <span class="aba">Casa</span>
-          </a></li>
-          <li><a href="/catalogo.html?categoria=lifestyle">
-            <span class="objeto" data-modelo="garrafa" data-giro="-0.4"><img src="/imagens/exemplos/garrafa.webp" alt="" width="800" height="800"></span>
-            <span class="aba">Lifestyle</span>
-          </a></li>
-          <li><a href="/catalogo.html?categoria=fitness">
-            <span class="objeto" data-modelo="kettlebell" data-giro="-0.5"><img src="/imagens/exemplos/kettlebell.webp" alt="" width="800" height="800"></span>
-            <span class="aba">Fitness</span>
-          </a></li>
-        </ul>
-      </nav>
-      <p class="largura dica">Arrasta os objetos para os rodar.</p>
     </section>
     <section class="largura seccao">
-      <div class="seccao-topo"><h2>Em destaque</h2><a href="/catalogo.html">Ver tudo</a></div>
-      <div id="destaques" data-produtos aria-live="polite"></div>
+      <h2>Por onde queres começar?</h2>
+      <nav aria-label="Categorias">
+        <ul class="categorias">
+          <li><a href="/catalogo.html?categoria=tecnologia"><img src="/imagens/fotos/tecnologia.webp" alt="" width="800" height="1000" loading="lazy"><span>Tecnologia</span></a></li>
+          <li><a href="/catalogo.html?categoria=casa"><img src="/imagens/fotos/casa.webp" alt="" width="800" height="1000" loading="lazy"><span>Casa</span></a></li>
+          <li><a href="/catalogo.html?categoria=lifestyle"><img src="/imagens/fotos/lifestyle.webp" alt="" width="800" height="1000" loading="lazy"><span>Lifestyle</span></a></li>
+          <li><a href="/catalogo.html?categoria=fitness"><img src="/imagens/fotos/fitness.webp" alt="" width="800" height="1000" loading="lazy"><span>Fitness</span></a></li>
+        </ul>
+      </nav>
     </section>
     <section id="populares" class="largura seccao" hidden>
       <div class="seccao-topo"><h2>Populares</h2><a href="/catalogo.html?selo=popular">Ver todos</a></div>
       <div data-lista></div>
     </section>
+    <section class="largura seccao">
+      <div class="manifesto">
+        <div class="manifesto-texto">
+          <h2>Nós verificamos. Tu decides.</h2>
+          <p>Confirmamos o link, o preço e a data de cada produto antes de o mostrar. A compra é feita no site do vendedor.</p>
+          <a class="botao" href="/sobre.html">Como escolhemos</a>
+        </div>
+        <div class="esculturas" aria-hidden="true">
+          <div class="objeto" data-modelo="auscultadores" data-giro="-0.55" data-barro><img src="/imagens/3d/auscultadores.webp" alt="" width="640" height="640" loading="lazy"></div>
+          <div class="objeto" data-modelo="candeeiro" data-giro="0" data-barro><img src="/imagens/3d/candeeiro.webp" alt="" width="640" height="640" loading="lazy"></div>
+          <div class="objeto" data-modelo="garrafa" data-giro="-0.4" data-barro><img src="/imagens/3d/garrafa.webp" alt="" width="640" height="640" loading="lazy"></div>
+          <div class="objeto" data-modelo="kettlebell" data-giro="-0.5" data-barro><img src="/imagens/3d/kettlebell.webp" alt="" width="640" height="640" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
     <section id="novidades" class="largura seccao" hidden>
       <div class="seccao-topo"><h2>Novidades</h2><a href="/catalogo.html?selo=novo">Ver todas</a></div>
       <div data-lista></div>
+    </section>
+    <section id="recomendados" class="largura seccao" hidden>
+      <div class="seccao-topo"><h2>Recomendados por nós</h2><a href="/catalogo.html?selo=recomendado">Ver todos</a></div>
+      <div data-lista></div>
+    </section>
+    <section class="largura seccao">
+      <div class="seccao-topo"><h2>Em destaque</h2><a href="/catalogo.html">Ver tudo</a></div>
+      <div id="destaques" data-produtos aria-live="polite"></div>
     </section>
   </main>
   <noscript><p class="largura">Este site precisa de JavaScript para mostrar os produtos. Podes ler a <a href="/transparencia.html">transparência de afiliados</a> e a <a href="/privacidade.html">política de privacidade</a>.</p></noscript>

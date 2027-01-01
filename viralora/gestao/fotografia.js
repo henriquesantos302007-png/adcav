@@ -1,6 +1,6 @@
 // FOTOGRAFIA: prepara uma imagem no próprio telemóvel. Nada é enviado para a internet.
 // Ao redesenhar a imagem, desaparecem os dados escondidos (GPS, modelo do telemóvel, data).
-import { criarId } from "/js/nucleo.js";
+import { criarId } from "../site/js/nucleo.js";
 
 const $ = (id) => document.getElementById(id);
 const tela = $("amostra"), LADO = 1200;

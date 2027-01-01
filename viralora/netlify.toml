@@ -24,7 +24,11 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 
 [[headers]]
-  for = "/adicionar*"
+  for = "/fontes/*"
   [headers.values]
-    X-Robots-Tag = "noindex"
-    Cache-Control = "no-store"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/imagens/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

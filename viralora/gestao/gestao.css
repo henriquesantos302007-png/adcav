@@ -1,0 +1,13 @@
+.atalhos { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 16px; }
+.atalhos a { padding: 10px 0; }
+.texto .gestao { padding: 0; list-style: none; }
+.gestao li { padding: 16px 0; border-top: 1px solid var(--linha); }
+.gestao h3 { margin: 0 0 4px; }
+.gestao .accoes { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.visivel { color: var(--azul); font-weight: 600; }
+fieldset { min-width: 0; margin: 0; padding: 14px 16px 18px; border: 1px solid var(--linha); border-radius: 14px; }
+legend { padding: 0 6px; font-weight: 600; }
+fieldset .campo { margin-top: 14px; }
+#amostra { display: block; width: min(100%, 320px); height: auto; margin: 16px 0; border: 1px solid var(--linha); }
+select { -webkit-appearance: auto; appearance: auto; }
+main { padding-bottom: 60px; }
