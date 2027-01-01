@@ -5,6 +5,10 @@ export const CATEGORIAS = ["tecnologia", "casa", "lifestyle", "fitness"];
 export const ESTADOS = ["pendente", "aprovado", "rejeitado", "expirado"];
 export const MOEDAS = ["EUR", "GBP", "CHF", "PLN", "SEK", "DKK", "NOK", "CZK", "HUF", "RON"];
 export const DIAS_ATE_REVER = 30;
+export const DIAS_NOVO = 30;      // "Novo" desaparece sozinho
+export const DIAS_POPULAR = 90;   // a prova de popularidade tem de ser recente
+export const DIAS_RECOMENDADO = 365;
+export const SELOS = ["popular", "novo", "recomendado"];
 
 // Faixas de preço, em euros. "min" conta, "max" não conta.
 export const FAIXAS = {
@@ -79,7 +83,8 @@ export function problemaDoLink(link, dominios = []) {
 
 // Campos permitidos. Qualquer outro é recusado, para nada entrar sem ser notado.
 const CAMPOS = ("id nome descricao categoria imagem imagemAutorizada imagemOrigem preco moeda mercados vendedor " +
-  "linkAfiliado estadoLink ultimaVerificacao destaque exemplo").split(" ");
+  "linkAfiliado estadoLink ultimaVerificacao destaque exemplo " +
+  "imagemAlt galeria adicionadoEm popular recomendado selosExemplo").split(" ");
 
 // Caracteres invisíveis podem inverter ou esconder texto. São recusados (mudar de linha é permitido).
 const INVISIVEIS = /[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/;
@@ -99,6 +104,29 @@ export const diasDesde = (data, agora = new Date()) =>
 
 export const precisaRever = (p, agora = new Date()) =>
   !p.exemplo && diasDesde(p.ultimaVerificacao, agora) > DIAS_ATE_REVER;
+
+// Uma etiqueta só é aceite com a justificação completa.
+function problemasDoSelo(s, nome, campos, agora) {
+  if (s === undefined) return [];
+  if (!s || typeof s !== "object" || Array.isArray(s) || Object.keys(s).some((k) => !campos.includes(k))) return [`A etiqueta ${nome} está mal preenchida.`];
+  const e = [];
+  if (!traducoesLimpas(s.motivo, 200) || !s.motivo.pt || s.motivo.pt.trim().length < 15) e.push(`Explica a etiqueta ${nome} numa frase (15 a 200 letras).`);
+  if (campos.includes("fonte") && !textoLimpo(s.fonte, 120)) e.push(`Indica a fonte que prova a etiqueta ${nome}.`);
+  if (!dataValida(s.data, agora)) e.push(`A data da etiqueta ${nome} está em falta, é inválida ou está no futuro.`);
+  return e;
+}
+
+// Etiquetas que o produto merece hoje. As que passaram do prazo deixam de aparecer.
+export function selosDe(p, agora = new Date()) {
+  if (p.exemplo) return (Array.isArray(p.selosExemplo) ? p.selosExemplo : []).filter((s) => SELOS.includes(s)).map((tipo) => ({ tipo }));
+  const dentro = (d, dias) => dataValida(d, agora) && diasDesde(d, agora) <= dias;
+  const lista = [];
+  if (p.popular && dentro(p.popular.data, DIAS_POPULAR)) lista.push({ tipo: "popular", ...p.popular });
+  if (dentro(p.adicionadoEm, DIAS_NOVO)) lista.push({ tipo: "novo", data: p.adicionadoEm });
+  if (p.recomendado && dentro(p.recomendado.data, DIAS_RECOMENDADO)) lista.push({ tipo: "recomendado", ...p.recomendado });
+  return lista;
+}
+export const temSelo = (p, tipo, agora = new Date()) => selosDe(p, agora).some((s) => s.tipo === tipo);
 
 // Devolve a lista de problemas do produto. Lista vazia = ficha bem preenchida.
 export function problemas(p, agora = new Date(), dominios = []) {
@@ -123,7 +151,13 @@ export function problemas(p, agora = new Date(), dominios = []) {
   if (!Array.isArray(p.mercados) || !p.mercados.length || !p.mercados.every((m) => MERCADOS.includes(m)))
     e.push("Indica pelo menos um país europeu, com o código certo.");
   if (!textoLimpo(p.vendedor, 80)) e.push("Falta o nome do vendedor, ou é inválido.");
+  if (p.imagemAlt !== undefined && !(traducoesLimpas(p.imagemAlt, 150) && p.imagemAlt.pt)) e.push("A descrição da fotografia é inválida (máximo 150 letras).");
+  if (p.galeria !== undefined && !(Array.isArray(p.galeria) && p.galeria.length <= 5 && p.galeria.every((g) => typeof g === "string" && pasta.test(g)) &&
+    new Set([p.imagem, ...p.galeria]).size === p.galeria.length + 1)) e.push("As outras fotografias têm de ser até 5 ficheiros diferentes, em imagens/produtos.");
   if (p.exemplo === true) return e;
+  if (p.selosExemplo !== undefined) e.push("As etiquetas de exemplo não podem ser usadas em produtos reais.");
+  if (p.adicionadoEm !== undefined && !dataValida(p.adicionadoEm, agora)) e.push("A data de entrada no catálogo é inválida ou está no futuro.");
+  e.push(...problemasDoSelo(p.popular, "Popular", ["motivo", "fonte", "data"], agora), ...problemasDoSelo(p.recomendado, "Recomendado", ["motivo", "data"], agora));
   if (p.imagemAutorizada !== true || !textoLimpo(p.imagemOrigem, 120))
     e.push("Confirma que a imagem está autorizada e escreve quem autorizou.");
   const link = problemaDoLink(p.linkAfiliado, dominios);
@@ -140,11 +174,25 @@ export const podeAparecer = (p, agora = new Date(), dominios = []) =>
 // Um email simples, sem truques como "a@b.pt?bcc=...".
 export const emailValido = (e) => typeof e === "string" && /^[a-z0-9._+-]+@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(e);
 
-export function filtrar(produtos, { q = "", categoria = "", faixa = "" } = {}, idioma = "pt", nomes = {}) {
-  const palavras = normalizar(String(q).slice(0, 100)).split(/\s+/).filter(Boolean);
+// "EU" quer dizer que o produto está disponível em todos estes países.
+export const UNIAO = "AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK".split(" ");
+export const disponivelEm = (p, pais) => p.mercados.includes(pais) || (p.mercados.includes("EU") && UNIAO.includes(pais));
+export const paisesDe = (produtos) =>
+  [...new Set(produtos.flatMap((p) => p.mercados.flatMap((m) => (m === "EU" ? UNIAO : [m]))))];
+
+// Tira o "s" final das palavras compridas: "halteres" também encontra "haltere".
+const semPlural = (w) => (w.length > 4 ? w.replace(/s$/, "") : w);
+const palavrasDe = (q) => normalizar(String(q ?? "").slice(0, 100)).split(/\s+/).filter(Boolean);
+
+export const ORDENS = ["relevancia", "recentes", "preco-asc", "preco-desc", "nome"];
+
+export function filtrar(produtos, { q = "", categoria = "", faixa = "", pais = "", selo = "", ordem = "" } = {}, idioma = "pt", nomes = {}, agora = new Date()) {
+  const palavras = palavrasDe(q).map(semPlural);
   const f = Object.hasOwn(FAIXAS, faixa) ? FAIXAS[faixa] : null;
-  return produtos.filter((p) => {
+  const lista = produtos.filter((p) => {
     if (categoria && p.categoria !== categoria) return false;
+    if (pais && !disponivelEm(p, pais)) return false;
+    if (selo && !temSelo(p, selo, agora)) return false;
     // Não convertemos moedas: as faixas são em euros e só comparam euros.
     if (f && !(p.preco !== null && p.moeda === "EUR" && p.preco >= f.min && p.preco < f.max)) return false;
     const tudo = normalizar([
@@ -152,4 +200,39 @@ export function filtrar(produtos, { q = "", categoria = "", faixa = "" } = {}, i
     ].join(" "));
     return palavras.every((w) => tudo.includes(w));
   });
+  const nome = (p) => traduzido(p.nome, idioma);
+  const grupo = (p) => (p.preco === null ? 2 : p.moeda === "EUR" ? 0 : 1); // euros, outras moedas, sem preço
+  const porPreco = (sinal) => (a, b) => grupo(a) - grupo(b) || (a.moeda ?? "").localeCompare(b.moeda ?? "") || sinal * ((a.preco ?? 0) - (b.preco ?? 0));
+  const noNome = (p) => palavras.filter((w) => normalizar(nome(p)).includes(w)).length;
+  const comparar = {
+    recentes: (a, b) => (b.adicionadoEm ?? "").localeCompare(a.adicionadoEm ?? ""),
+    "preco-asc": porPreco(1), "preco-desc": porPreco(-1),
+    nome: (a, b) => nome(a).localeCompare(nome(b), idioma),
+  }[ordem] ?? (palavras.length ? (a, b) => noNome(b) - noNome(a) : null);
+  return comparar ? lista.sort(comparar) : lista;
+}
+
+// Quantas letras separam duas palavras ("garafa" e "garrafa": 1).
+function distancia(a, b) {
+  let linha = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const nova = [i];
+    for (let j = 1; j <= b.length; j++) nova[j] = Math.min(nova[j - 1] + 1, linha[j] + 1, linha[j - 1] + (a[i - 1] !== b[j - 1]));
+    linha = nova;
+  }
+  return linha[b.length];
+}
+
+// Quando a pesquisa não dá nada, procura no catálogo palavras escritas de forma parecida.
+export function sugerir(produtos, q, idioma = "pt", nomes = {}) {
+  const conhecidas = [...new Set(produtos.flatMap((p) => palavrasDe([traduzido(p.nome, idioma), p.vendedor, nomes[p.categoria] ?? ""].join(" ")))
+    .map((w) => w.replace(/[^a-z0-9]/g, "")).filter((w) => w.length > 3))];
+  let mudou = false;
+  const nova = palavrasDe(q).map((w) => {
+    if (w.length < 4 || conhecidas.some((c) => c.includes(semPlural(w)))) return w;
+    const [melhor] = conhecidas.map((c) => [distancia(w, c), c]).filter(([d]) => d <= (w.length > 7 ? 2 : 1)).sort((a, b) => a[0] - b[0]);
+    if (!melhor) return w;
+    mudou = true; return melhor[1];
+  }).join(" ");
+  return mudou && filtrar(produtos, { q: nova }, idioma, nomes).length ? nova : "";
 }

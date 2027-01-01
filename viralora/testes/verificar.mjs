@@ -18,7 +18,7 @@ for (const p of produtos) {
   ids.add(p.id);
   if (p.exemplo) erros.push(`${p.id}: exemplo dentro da lista real`);
   for (const e of problemas(p, agora, dominios)) erros.push(`${p.id}: ${e}`);
-  if (p.imagem && !existsSync(site + p.imagem)) erros.push(`${p.id}: o ficheiro ${p.imagem} não existe`);
+  for (const f of [p.imagem, ...(Array.isArray(p.galeria) ? p.galeria : [])]) if (f && !existsSync(site + f)) erros.push(`${p.id}: o ficheiro ${f} não existe`);
 }
 for (const p of ler("/dados/exemplos.json")) {
   if (!p.exemplo || p.linkAfiliado) erros.push(`${p.id}: exemplo mal assinalado ou com link`);

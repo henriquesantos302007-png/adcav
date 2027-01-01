@@ -9,6 +9,11 @@ Catálogo de afiliados em HTML, CSS e JavaScript simples, sem frameworks nem pas
 - Não publicar sem autorização do dono. Um link de pré-visualização na internet também conta.
 - Depois de cada alteração: `node --test testes/regras.test.mjs` e `node testes/navegador.mjs`. Antes de publicar: `node testes/verificar.mjs`.
 
+## Design
+- Identidade: produtos numa prateleira (barra preta) com etiquetas penduradas, países em placas azuis, branco, preto e azul `#1346ff`, letra Archivo larga nos títulos. Símbolo: `site/imagens/marca.svg`.
+- "Popular" e "Recomendado" só com motivo, fonte e data dados pelo dono. Nunca os inventar nem prolongar o prazo para a etiqueta não sair.
+- Testar sempre primeiro a 320, 360 e 390 px.
+
 ## Segurança (obrigatório)
 - Antes de uma alteração importante: `git status`, ler os ficheiros envolvidos e correr `node seguranca/copia.mjs`.
 - Depois: `node seguranca/inspecionar.mjs`, os testes (incluindo `testes/seguranca.test.mjs`) e `node seguranca/alteracoes.mjs`. Mostrar ao dono, em linguagem simples, tudo o que aparecer em "CONFIRMA UM A UM".

@@ -17,7 +17,8 @@ viralora/
     ├── css/           cores, tamanhos e animações
     ├── js/nucleo.js   as regras: quem aparece, pesquisa, filtros
     ├── js/site.js     desenha o ecrã
-    ├── js/adicionar.js  o formulário de produtos
+    ├── js/adicionar.js  a gestão de produtos
+    ├── js/fotografia.js prepara as fotografias
     ├── dados/produtos.json   os produtos reais
     ├── dados/vendedores.json os domínios autorizados
     ├── dados/exemplos.json   os produtos inventados da demonstração
@@ -57,12 +58,39 @@ Na primeira vez que usas um vendedor ou rede de afiliados, diz ao Claude qual é
 1. Inscreve-te num programa de afiliados e espera pela aprovação.
 2. Copia o link que o programa te deu.
 3. Confirma que podes usar a imagem.
-4. Abre `/adicionar.html` no teu site, preenche e toca em **Criar ficha**.
-5. Toca em **Copiar texto**, cola no Claude Code e junta a imagem.
+4. Abre `/adicionar.html` no teu site (a **Gestão de produtos**).
+5. Em **Preparar fotografia**, escolhe a imagem e guarda-a.
+6. Preenche a ficha e toca em **Criar ficha**.
+7. Toca em **Copiar texto**, cola no Claude Code e junta a fotografia.
+
+Podes fazer várias alterações seguidas e enviá-las todas de uma vez. Se fechares a página antes de copiar, perdem-se.
 
 Antes de o site estar publicado, envia os mesmos dados ao Claude numa mensagem normal.
 
 A página `/adicionar.html` não precisa de palavra-passe: só prepara texto, não consegue alterar o site. Não há links para ela e pede aos motores de pesquisa que a ignorem.
+
+## Gerir os produtos que já tens
+
+Na mesma página, cada produto tem quatro botões:
+
+- **Editar:** abre a ficha preenchida.
+- **Confirmei hoje:** atualiza a data. Usa só depois de abrires o link e veres o preço.
+- **Esconder:** o produto deixa de aparecer, mas a ficha fica guardada.
+- **Retirar:** sai da lista. As versões antigas continuam no GitHub.
+
+## Etiquetas
+
+| Etiqueta | Quando aparece | Quando sai |
+|---|---|---|
+| Novo | Sozinha, a partir da data de entrada | Ao fim de 30 dias |
+| Popular | Com motivo, fonte e data da prova | Ao fim de 90 dias |
+| Recomendado | Com o teu motivo e a data em que avaliaste | Ao fim de um ano |
+
+O motivo aparece na página do produto. Não inventes: uma popularidade falsa engana os visitantes e pode ser ilegal. As secções Populares e Novidades só aparecem na página inicial quando há produtos com essas etiquetas.
+
+## Fotografias
+
+Usa fotografias quadradas, com o produto bem visível. A ferramenta trata do tamanho e apaga a localização GPS. Cada produto pode ter uma fotografia principal e mais cinco, todas abrangidas pela mesma autorização.
 
 ## Ver a demonstração
 

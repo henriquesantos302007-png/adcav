@@ -15,8 +15,8 @@
   <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
   <header id="cabecalho" class="cabecalho"></header>
   <main id="conteudo">
-    <section class="largura abertura">
-      <div>
+    <section class="abertura">
+      <div class="largura abertura-texto">
         <h1>O que anda a circular na Europa e vale a pena ver.</h1>
         <p class="entrada">Produtos úteis e virais de várias marcas. Nós verificamos, tu compras diretamente ao vendedor.</p>
         <form id="pesquisa-inicio" class="pesquisa" role="search">
@@ -25,9 +25,37 @@
           <button class="botao">Pesquisar</button>
         </form>
       </div>
+      <nav class="penduradas" aria-label="Categorias">
+        <ul class="largura">
+          <li><a href="/catalogo.html?categoria=tecnologia"><img src="/imagens/categorias/tecnologia.svg" alt="" width="32" height="32">Tecnologia</a></li>
+          <li><a href="/catalogo.html?categoria=casa"><img src="/imagens/categorias/casa.svg" alt="" width="32" height="32">Casa</a></li>
+          <li><a href="/catalogo.html?categoria=lifestyle"><img src="/imagens/categorias/lifestyle.svg" alt="" width="32" height="32">Lifestyle</a></li>
+          <li><a href="/catalogo.html?categoria=fitness"><img src="/imagens/categorias/fitness.svg" alt="" width="32" height="32">Fitness</a></li>
+        </ul>
+      </nav>
+    </section>
+    <section class="largura seccao">
+      <div class="seccao-topo"><h2>Em destaque</h2><a href="/catalogo.html">Ver catálogo completo</a></div>
+      <div id="destaques" data-produtos aria-live="polite"></div>
+    </section>
+    <section id="populares" class="largura seccao" hidden>
+      <div class="seccao-topo"><h2>Populares agora</h2><a href="/catalogo.html?selo=popular">Ver populares</a></div>
+      <p class="nota">Com fonte e data. Abre o produto para saberes porquê.</p>
+      <div data-lista></div>
+    </section>
+    <section id="novidades" class="largura seccao" hidden>
+      <div class="seccao-topo"><h2>Novidades</h2><a href="/catalogo.html?selo=novo">Ver novidades</a></div>
+      <p class="nota">Entraram no catálogo nos últimos 30 dias.</p>
+      <div data-lista></div>
+    </section>
+    <section class="largura seccao seccao-legenda">
+      <div>
+        <h2>Como ler as nossas etiquetas</h2>
+        <p>Cada produto traz uma etiqueta igual a esta, para decidires antes de saíres daqui.</p>
+        <p><a href="/transparencia.html">Como ganhamos dinheiro</a></p>
+      </div>
       <div class="legenda">
         <div class="etiqueta etiqueta-legenda">
-          <h2>Como ler as nossas etiquetas</h2>
           <dl class="dados">
             <div><dt>Preço</dt><dd>O valor que vimos no vendedor, na moeda dele</dd></div>
             <div><dt>País</dt><dd>Onde o produto está disponível</dd></div>
@@ -36,10 +64,6 @@
           </dl>
         </div>
       </div>
-    </section>
-    <section class="largura seccao">
-      <div class="seccao-topo"><h2>Em destaque</h2><a href="/catalogo.html">Ver catálogo completo</a></div>
-      <div id="destaques" data-produtos aria-live="polite"></div>
     </section>
     <section class="largura seccao">
       <h2>Categorias</h2>

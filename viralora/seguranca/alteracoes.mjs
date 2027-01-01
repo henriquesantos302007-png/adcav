@@ -26,8 +26,10 @@ const pa = mapa(antes(P), "id"), pn = mapa(agora(P), "id");
 for (const [id, p] of pn) {
   const a = pa.get(id);
   if (!a) { atencao.push(`produto novo: ${id} -> ${p.linkAfiliado}`); continue; }
-  for (const c of ["linkAfiliado", "estadoLink", "vendedor", "preco", "moeda", "imagem"])
-    if (a[c] !== p[c]) atencao.push(`${id}: ${c} mudou de "${a[c]}" para "${p[c]}"`);
+  for (const c of ["linkAfiliado", "estadoLink", "vendedor", "preco", "moeda", "imagem", "galeria", "adicionadoEm", "popular", "recomendado"]) {
+    const [x, y] = [a[c], p[c]].map((v) => JSON.stringify(v) ?? "nada");
+    if (x !== y) atencao.push(`${id}: ${c} mudou de ${x} para ${y}`);
+  }
 }
 for (const id of pa.keys()) if (!pn.has(id)) atencao.push(`produto removido: ${id}`);
 const va = mapa(antes(V), "dominio"), vn = mapa(agora(V), "dominio");

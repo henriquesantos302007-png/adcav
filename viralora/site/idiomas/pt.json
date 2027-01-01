@@ -1,36 +1,126 @@
 {
   "localidade": "pt-PT",
   "menu": {
-    "nome": "Menu principal", "rodape": "Informação", "abrir": "Menu", "fechar": "Fechar",
-    "catalogo": "Catálogo", "sobre": "Sobre", "contacto": "Contacto",
-    "transparencia": "Transparência de afiliados", "privacidade": "Política de privacidade"
+    "nome": "Menu principal",
+    "rodape": "Informação",
+    "abrir": "Menu",
+    "fechar": "Fechar",
+    "catalogo": "Catálogo",
+    "sobre": "Sobre",
+    "contacto": "Contacto",
+    "transparencia": "Transparência de afiliados",
+    "privacidade": "Política de privacidade",
+    "inicio": "Início",
+    "novidades": "Novidades",
+    "populares": "Populares",
+    "rapido": "Navegação rápida"
   },
   "avisoAfiliado": "A VIRALORA não vende produtos. Os botões para vendedores são links comerciais: se comprares através deles, podemos receber uma comissão.",
-  "categorias": { "tecnologia": "Tecnologia", "casa": "Casa", "lifestyle": "Lifestyle", "fitness": "Fitness" },
-  "faixas": { "ate-25": "Menos de 25 €", "25-50": "De 25 € a menos de 50 €", "50-100": "De 50 € a menos de 100 €", "mais-100": "100 € ou mais" },
-  "filtros": { "todas": "Todas", "qualquer": "Qualquer preço", "limpar": "Limpar filtros", "um": "1 produto", "varios": "{n} produtos" },
+  "categorias": {
+    "tecnologia": "Tecnologia",
+    "casa": "Casa",
+    "lifestyle": "Lifestyle",
+    "fitness": "Fitness"
+  },
+  "faixas": {
+    "ate-25": "Menos de 25 €",
+    "25-50": "De 25 € a menos de 50 €",
+    "50-100": "De 50 € a menos de 100 €",
+    "mais-100": "100 € ou mais"
+  },
+  "filtros": {
+    "todas": "Todas",
+    "qualquer": "Qualquer preço",
+    "limpar": "Limpar filtros",
+    "um": "1 produto",
+    "varios": "{n} produtos",
+    "todosPaises": "Todos os países",
+    "todaSelecao": "Todos os produtos",
+    "mais": "Filtros e ordem",
+    "retirar": "Retirar filtro {nome}",
+    "ordens": {
+      "relevancia": "Sugerida",
+      "recentes": "Mais recentes",
+      "preco-asc": "Preço mais baixo",
+      "preco-desc": "Preço mais alto",
+      "nome": "Nome, de A a Z"
+    },
+    "selecao": {
+      "popular": "Populares",
+      "novo": "Novidades",
+      "recomendado": "Recomendados"
+    }
+  },
   "produto": {
-    "visitar": "Visitar vendedor", "visitarNome": "Visitar vendedor {vendedor} (link comercial, abre noutra janela)",
-    "comercial": "Link comercial", "comercialLongo": "Link comercial. Podemos receber uma comissão se comprares.",
-    "saberMais": "Saber mais", "semLink": "Sem link", "semPreco": "Preço no vendedor",
-    "verificado": "Verificado a {data}", "ultima": "Última verificação",
+    "visitar": "Visitar vendedor",
+    "visitarNome": "Visitar vendedor {vendedor} (link comercial, abre noutra janela)",
+    "comercial": "Link comercial",
+    "comercialLongo": "Link comercial. Podemos receber uma comissão se comprares.",
+    "saberMais": "Saber mais",
+    "semLink": "Sem link",
+    "semPreco": "Preço no vendedor",
+    "verificado": "Verificado a {data}",
+    "ultima": "Última verificação",
     "antigo": "Verificámos este produto há mais de 30 dias. Confirma o preço no vendedor.",
-    "vendedor": "Vendedor", "mercados": "Disponível em", "categoria": "Categoria", "descricao": "Descrição",
-    "imagem": "Imagem: {origem}", "maisDe": "Ver tudo em {categoria}",
-    "naoExiste": "Este produto não está no catálogo", "naoExisteTexto": "Pode ter sido retirado ou o endereço pode estar incompleto."
+    "vendedor": "Vendedor",
+    "mercados": "Disponível em",
+    "categoria": "Categoria",
+    "descricao": "Descrição",
+    "imagem": "Imagem: {origem}",
+    "maisDe": "Ver tudo em {categoria}",
+    "naoExiste": "Este produto não está no catálogo",
+    "naoExisteTexto": "Pode ter sido retirado ou o endereço pode estar incompleto.",
+    "mais": "e mais {n}",
+    "fotos": "Fotografias do produto",
+    "foto": "Fotografia {n} de {total}",
+    "semFoto": "Fotografia indisponível",
+    "relacionados": "Mais em {categoria}",
+    "todaUE": "Toda a União Europeia"
   },
   "vazio": {
     "catalogoTitulo": "Ainda não há produtos publicados",
     "catalogoTexto": "Um produto só entra aqui depois de confirmarmos o link, o preço e a autorização da imagem.",
-    "destaquesTitulo": "Sem destaques de momento", "destaquesTexto": "Todos os produtos verificados estão no catálogo.", "verCatalogo": "Ver catálogo",
-    "pesquisaTitulo": "Nenhum produto corresponde", "pesquisaTexto": "Experimenta outra palavra ou retira um filtro.",
-    "erroTitulo": "Não foi possível carregar os produtos", "erroTexto": "Verifica a ligação à internet e atualiza a página."
+    "destaquesTitulo": "Sem destaques de momento",
+    "destaquesTexto": "Todos os produtos verificados estão no catálogo.",
+    "verCatalogo": "Ver catálogo",
+    "pesquisaTitulo": "Nenhum produto corresponde",
+    "pesquisaTexto": "Experimenta outra palavra ou retira um filtro.",
+    "erroTitulo": "Não foi possível carregar os produtos",
+    "erroTexto": "Verifica a ligação à internet e atualiza a página.",
+    "quisDizer": "Querias dizer “{palavra}”?",
+    "popularTitulo": "Nenhum produto popular neste momento",
+    "popularTexto": "Só usamos esta etiqueta quando há uma prova recente, com fonte e data.",
+    "novoTitulo": "Sem novidades neste momento",
+    "novoTexto": "Aqui aparecem os produtos que entraram no catálogo nos últimos 30 dias.",
+    "recomendadoTitulo": "Ainda não recomendamos nenhum produto",
+    "recomendadoTexto": "Só recomendamos quando podemos explicar porquê."
   },
   "demo": {
-    "aviso": "Demonstração: estes produtos não existem e não estão à venda.", "sair": "Sair da demonstração",
-    "selo": "Exemplo", "preco": "preço fictício", "naoVenda": "Não está à venda"
+    "aviso": "Demonstração: estes produtos não existem e não estão à venda.",
+    "sair": "Sair da demonstração",
+    "selo": "Exemplo",
+    "preco": "preço fictício",
+    "naoVenda": "Não está à venda"
   },
   "contacto": {
-    "porConfigurar": "O email de contacto ainda não foi configurado.", "porPreencher": "[por preencher antes de publicar]"
+    "porConfigurar": "O email de contacto ainda não foi configurado.",
+    "porPreencher": "[por preencher antes de publicar]"
+  },
+  "moeda": {
+    "em": "em {moeda}"
+  },
+  "selos": {
+    "popular": "Popular",
+    "novo": "Novo",
+    "recomendado": "Recomendado"
+  },
+  "porque": {
+    "popular": "Porque é popular",
+    "novo": "Porque é novo",
+    "recomendado": "Porque recomendamos",
+    "novoTexto": "Entrou no catálogo a {data}.",
+    "fonte": "Fonte: {fonte}, {data}.",
+    "data": "Avaliado a {data}.",
+    "exemplo": "Etiqueta fictícia, só para demonstração."
   }
 }

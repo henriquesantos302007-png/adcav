@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adicionar produto | VIRALORA</title>
+  <title>Gestão de produtos | VIRALORA</title>
   <meta name="description" content="Ferramenta do dono do site.">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex, nofollow">
@@ -17,16 +17,25 @@
   <header id="cabecalho" class="cabecalho"></header>
   <main id="conteudo">
     <article class="largura texto">
-      <h1>Adicionar produto</h1>
-      <p>Preenche a ficha e toca em “Criar ficha”. Esta página não altera o site: prepara um texto para colares no Claude Code ou um ficheiro para pores no GitHub.</p>
+      <h1>Gestão de produtos</h1>
+      <p>Esta página não altera o site nem guarda palavras-passe. Prepara as alterações, e tu envia-las ao Claude Code ou ao GitHub. Se a fechares antes, perdem-se.</p>
+      <nav class="atalhos" aria-label="Nesta página"><a href="#lista">Os meus produtos</a><a href="#ficha">Adicionar produto</a><a href="#foto">Preparar fotografia</a></nav>
+      <section id="lista">
+        <h2>Os meus produtos</h2>
+        <p id="resumo-lista" role="status"></p>
+        <ul id="produtos" class="gestao"></ul>
+      </section>
+      <h2 id="ficha">Ficha do produto</h2>
       <form id="form" class="formulario" novalidate>
         <div class="campo"><label for="existente">Produto novo ou já existente?</label><select id="existente"><option value="">Produto novo</option></select></div>
         <div class="campo"><label for="nome">Nome</label><input id="nome" maxlength="90"></div>
         <div class="campo"><label for="descricao">Descrição</label><textarea id="descricao" rows="5" maxlength="2000"></textarea><p class="nota">Escreve por palavras tuas. Não copies o texto do vendedor.</p></div>
         <div class="campo"><label for="categoria">Categoria</label><select id="categoria"><option value="">Escolher</option></select></div>
         <div class="campo"><label for="imagem">Nome do ficheiro da imagem</label><input id="imagem" placeholder="garrafa-termica.webp" autocapitalize="off"><p class="nota">Sem espaços nem acentos. O ficheiro fica na pasta imagens/produtos.</p></div>
-        <div class="campo"><label for="origem">Quem autorizou a imagem?</label><input id="origem" placeholder="Programa de afiliados da marca"><p class="nota">Aparece junto do produto, como crédito.</p></div>
-        <label class="certo"><input id="autorizada" type="checkbox"> Confirmo que tenho autorização para usar esta imagem</label>
+        <div class="campo"><label for="origem">Quem autorizou a imagem?</label><input id="origem" placeholder="Programa de afiliados da marca"><p class="nota">Aparece junto do produto, como crédito. Vale para todas as fotografias desta ficha.</p></div>
+        <div class="campo"><label for="alt">O que se vê na fotografia? (opcional)</label><input id="alt" maxlength="150" placeholder="Garrafa azul em cima de uma mesa"><p class="nota">Lido em voz alta a quem não vê a imagem.</p></div>
+        <div class="campo"><label for="galeria">Outras fotografias (opcional, até 5)</label><input id="galeria" placeholder="garrafa-2.webp, garrafa-3.webp" autocapitalize="off"></div>
+        <label class="certo"><input id="autorizada" type="checkbox"> Confirmo que tenho autorização para usar estas imagens</label>
         <div class="par">
           <div class="campo"><label for="preco">Preço</label><input id="preco" inputmode="decimal" placeholder="29,90"></div>
           <div class="campo"><label for="moeda">Moeda</label><select id="moeda"></select></div>
@@ -37,12 +46,30 @@
         <div class="campo"><label for="link">Link de afiliado</label><input id="link" type="url" inputmode="url" placeholder="https://" autocapitalize="off"><p class="nota">Cola o link que o programa te deu. Nunca o escrevas à mão. Domínios autorizados: <span id="dominios">a carregar</span>.</p></div>
         <div class="campo"><label for="estado">Estado do link</label><select id="estado"></select><p class="nota">Só os aprovados aparecem no site.</p></div>
         <div class="campo"><label for="data">Data da última verificação</label><input id="data" type="date"></div>
+        <div class="campo"><label for="entrada">Data de entrada no catálogo</label><input id="entrada" type="date"><p class="nota">A etiqueta “Novo” aparece durante 30 dias e sai sozinha.</p></div>
+        <fieldset>
+          <legend>Etiqueta Popular</legend>
+          <label class="certo"><input id="popular" type="checkbox"> Tenho uma prova de que é popular</label>
+          <div id="popular-campos" hidden>
+            <div class="campo"><label for="popular-motivo">Porquê?</label><textarea id="popular-motivo" rows="2" maxlength="200"></textarea><p class="nota">Aparece na página do produto. Escreve só o que consegues provar.</p></div>
+            <div class="campo"><label for="popular-fonte">Onde viste?</label><input id="popular-fonte" maxlength="120" placeholder="Nome do site, lista ou publicação"></div>
+            <div class="campo"><label for="popular-data">Em que dia viste?</label><input id="popular-data" type="date"><p class="nota">A etiqueta expira 90 dias depois.</p></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Etiqueta Recomendado</legend>
+          <label class="certo"><input id="recomendado" type="checkbox"> Recomendo este produto</label>
+          <div id="recomendado-campos" hidden>
+            <div class="campo"><label for="recomendado-motivo">Porquê?</label><textarea id="recomendado-motivo" rows="2" maxlength="200"></textarea><p class="nota">Diz se o testaste ou em que te baseias. Aparece na página do produto.</p></div>
+            <div class="campo"><label for="recomendado-data">Quando o avaliaste?</label><input id="recomendado-data" type="date"><p class="nota">A etiqueta expira um ano depois.</p></div>
+          </div>
+        </fieldset>
         <label class="certo"><input id="destaque" type="checkbox"> Mostrar em destaque na página inicial</label>
         <div id="erros" class="alerta" role="alert" hidden></div>
         <button class="botao">Criar ficha</button>
       </form>
       <section id="saida" hidden tabindex="-1">
-        <h2>Ficha criada</h2>
+        <h2>Alterações por enviar</h2>
         <p id="resumo"></p>
         <h3>Opção 1: pedir ao Claude</h3>
         <p>Copia o texto, cola-o no Claude Code e junta a imagem.</p>
@@ -51,6 +78,18 @@
         <h3>Opção 2: GitHub</h3>
         <p>Descarrega a lista completa e carrega-a na pasta <code>viralora/site/dados</code>. O nome tem de ser exatamente <code>produtos.json</code>. Se o telemóvel o guardar como “produtos (1).json”, muda o nome antes.</p>
         <p><button id="descarregar" type="button" class="botao botao-claro">Descarregar produtos.json</button></p>
+      </section>
+      <section id="foto">
+        <h2>Preparar fotografia</h2>
+        <p>Torna a fotografia quadrada e leve, e apaga os dados escondidos, como a localização GPS. Tudo acontece no teu telemóvel. Usa só fotografias tuas ou autorizadas.</p>
+        <div class="formulario">
+          <div class="campo"><label for="ficheiro">Fotografia</label><input id="ficheiro" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></div>
+          <div class="campo"><label for="encaixe">Enquadramento</label><select id="encaixe"><option value="tudo">Mostrar tudo, com fundo branco</option><option value="cortar">Encher o quadrado, cortando as bordas</option></select></div>
+          <div class="campo"><label for="nome-foto">Nome do ficheiro</label><input id="nome-foto" placeholder="garrafa-termica" maxlength="60" autocapitalize="off"></div>
+        </div>
+        <canvas id="amostra" width="1200" height="1200" role="img" aria-label="Fotografia preparada" hidden></canvas>
+        <p><button id="guardar-foto" type="button" class="botao" disabled>Guardar fotografia</button></p>
+        <p id="estado-foto" role="status"></p>
       </section>
       <h2>Produtos a rever</h2>
       <div id="rever"></div>

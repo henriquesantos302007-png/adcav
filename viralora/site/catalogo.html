@@ -20,10 +20,19 @@
       <form id="filtros" class="filtros" role="search">
         <div class="campo campo-largo"><label for="q">Pesquisar</label>
           <input id="q" maxlength="100" type="search" placeholder="Nome, marca ou tipo de produto" autocomplete="off" enterkeyhint="search"></div>
-        <div class="campo"><label for="faixa">Preço</label><select id="faixa"></select></div>
         <div id="categorias" class="chips" role="group" aria-label="Categoria"></div>
+        <details id="mais-filtros" class="mais-filtros">
+          <summary>Filtros e ordem</summary>
+          <div class="mais-grelha">
+            <div class="campo"><label for="faixa">Preço</label><select id="faixa"></select></div>
+            <div class="campo"><label for="pais">País</label><select id="pais"></select></div>
+            <div class="campo"><label for="selo">Seleção</label><select id="selo"></select></div>
+            <div class="campo"><label for="ordem">Ordenar por</label><select id="ordem"></select></div>
+          </div>
+        </details>
       </form>
-      <div class="estado"><p id="contagem" role="status"></p><button id="limpar" type="button" class="ligacao" hidden>Limpar filtros</button></div>
+      <div class="estado"><p id="contagem" role="status" tabindex="-1"></p><button id="limpar" type="button" class="ligacao" hidden>Limpar filtros</button></div>
+      <ul id="ativos" class="ativos" aria-label="Filtros ativos"></ul>
       <p id="nota-moeda" class="nota" hidden>As faixas são em euros. Produtos noutra moeda ou sem preço só aparecem em “Qualquer preço”.</p>
       <h2 class="so-leitor">Resultados</h2>
       <div id="resultados" data-produtos></div>

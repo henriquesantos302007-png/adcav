@@ -23,7 +23,7 @@ Não foram encontrados segredos no ramo atual do repositório. A VIRALORA não t
 - **CSP.** É uma lista que o navegador obedece: só correm os nossos ficheiros. Scripts, imagens, janelas e envios para outros sites são bloqueados.
 - **HTTPS.** O Netlify fornece o certificado. O cabeçalho HSTS diz ao navegador para voltar sempre por ligação segura.
 - **Links de vendedores.** Abrem noutra janela, sem poder controlar a nossa. O vendedor vê que a visita veio do site, mas não a página exata nem a pesquisa. Os programas de afiliados podem precisar dessa origem.
-- **Entradas.** O site não recebe dados de visitantes: não há contas, comentários nem base de dados. O formulário de produtos só prepara texto. Quem decide o que entra é quem controla o teu GitHub.
+- **Entradas.** O site não recebe dados de visitantes: não há contas, comentários nem base de dados. A gestão de produtos só prepara texto, por isso não tem palavra-passe: não há nada lá para roubar nem forma de alterar o site. Quem decide o que entra é quem controla o teu GitHub.
 
 ## Ferramentas
 
@@ -66,7 +66,9 @@ Não precisas de os escrever: pede ao Claude "faz a inspeção de segurança da 
 
 ## Resultado dos testes
 
-- 100 de 100 testes de regras e ataques, incluindo 17 cópias infetadas de propósito, todas detetadas.
-- 25 de 25 testes num navegador real, incluindo os de ataque e todos os que já existiam para a loja.
+- 123 de 123 testes de regras e ataques, incluindo 17 cópias infetadas de propósito, todas detetadas.
+- 33 de 33 testes num navegador real, incluindo os de ataque e todos os que já existiam para a loja.
+
+Números atualizados depois da melhoria do design. As etiquetas, galerias e filtros novos também foram atacados com código, e a ferramenta de fotografias foi testada com uma imagem com GPS: a localização desapareceu.
 
 Para repetir: `node --test testes/regras.test.mjs testes/seguranca.test.mjs` e `node testes/navegador.mjs`.

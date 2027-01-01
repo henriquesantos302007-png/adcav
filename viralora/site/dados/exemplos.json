@@ -17,7 +17,10 @@
       "ES"
     ],
     "vendedor": "Vendedor de exemplo",
-    "destaque": true
+    "destaque": true,
+    "selosExemplo": [
+      "popular"
+    ]
   },
   {
     "exemplo": true,
@@ -36,7 +39,15 @@
       "EU"
     ],
     "vendedor": "Vendedor de exemplo",
-    "destaque": true
+    "destaque": true,
+    "selosExemplo": [
+      "novo",
+      "recomendado"
+    ],
+    "galeria": [
+      "/imagens/exemplos/carregador.svg",
+      "/imagens/exemplos/candeeiro.svg"
+    ]
   },
   {
     "exemplo": true,
@@ -55,7 +66,8 @@
       "PT"
     ],
     "vendedor": "Vendedor de exemplo",
-    "destaque": true
+    "destaque": true,
+    "selosExemplo": []
   },
   {
     "exemplo": true,
@@ -75,7 +87,11 @@
       "DE"
     ],
     "vendedor": "Vendedor de exemplo",
-    "destaque": true
+    "destaque": true,
+    "selosExemplo": [
+      "popular",
+      "novo"
+    ]
   },
   {
     "exemplo": true,
@@ -95,7 +111,10 @@
       "ES"
     ],
     "vendedor": "Vendedor de exemplo",
-    "destaque": false
+    "destaque": false,
+    "selosExemplo": [
+      "novo"
+    ]
   },
   {
     "exemplo": true,
@@ -114,7 +133,10 @@
       "EU"
     ],
     "vendedor": "Vendedor de exemplo",
-    "destaque": false
+    "destaque": false,
+    "selosExemplo": [
+      "popular"
+    ]
   },
   {
     "exemplo": true,
@@ -133,7 +155,10 @@
       "GB"
     ],
     "vendedor": "Vendedor de exemplo",
-    "destaque": false
+    "destaque": false,
+    "selosExemplo": [
+      "recomendado"
+    ]
   },
   {
     "exemplo": true,
@@ -153,6 +178,10 @@
       "DE"
     ],
     "vendedor": "Vendedor de exemplo",
-    "destaque": false
+    "destaque": false,
+    "selosExemplo": [
+      "popular",
+      "novo"
+    ]
   }
 ]
