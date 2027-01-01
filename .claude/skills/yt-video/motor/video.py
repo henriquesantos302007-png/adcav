@@ -40,7 +40,7 @@ def voz(d, r):
     marca = hashlib.sha1(json.dumps([texto, r["voz"], r.get("estilo")]).encode()).hexdigest()
     if (d / "voz.wav").exists() and (d / ".voz").exists() and (d / ".voz").read_text() == marca:
         return print("voz.wav já corresponde ao roteiro: nada foi gasto")
-    sys.path.insert(0, str(AQUI.parents[2] / "voz-google"))
+    sys.path[:0] = [str(AQUI), str(AQUI.parents[2] / "voz-google")]  # no arquivo avulso, gerar.py vem em motor/
     import gerar
     p, dados = gerar.falar({"voz": r["voz"], "texto": texto, "estilo": r.get("estilo", "")})
     with wave.open(str(d / "voz.wav"), "wb") as w:
