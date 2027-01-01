@@ -30,7 +30,7 @@ const PERIGOS = {
 };
 const TIPOS = new Set([".html", ".css", ".js", ".json", ".svg", ".woff2", ".jpg", ".jpeg", ".png", ".webp", ".avif", ".txt"]);
 const TEXTO = new Set([".html", ".css", ".js", ".mjs", ".json", ".svg", ".txt", ".md", ".toml", ""]);
-const FONTES = { "arquivo/archivo-latin.woff2": "39e5ac09cbca157a9ae3551dcb5423fdc78967238dd0caff002ea7a32f32ad82", "site/fontes/instrument-sans-latin.woff2": "b9cbb9d1f8cd2a9e55ce9e6972a0841102f9a748b9954410583501402cb3758c" };
+const FONTES = { "gestao/fontes/red-hat-display-latin-wght-normal.woff2": "0ef24458a038c16ba4d84f7e786507011b34947562645657d668e9e3c5ccafe6", "gestao/fontes/red-hat-text-latin-wght-normal.woff2": "8accd101eacd4e85428430a5337046c90df360ab3cf6f7912d6c5dd28af745e1", "arquivo/archivo-latin.woff2": "39e5ac09cbca157a9ae3551dcb5423fdc78967238dd0caff002ea7a32f32ad82", "site/fontes/instrument-sans-latin.woff2": "b9cbb9d1f8cd2a9e55ce9e6972a0841102f9a748b9954410583501402cb3758c" };
 const ASSINATURA = {
   ".jpg": (b) => b[0] === 0xff && b[1] === 0xd8, ".png": (b) => b.toString("latin1", 1, 4) === "PNG",
   ".webp": (b) => b.toString("latin1", 8, 12) === "WEBP", ".avif": (b) => /^ftypavi[fs]$/.test(b.toString("latin1", 4, 12)),
