@@ -32,5 +32,5 @@ Alterações: recorte, tamanho e, na abertura, mais contraste.
 ## Letra
 Instrument Sans, licença SIL Open Font License 1.1 (`site/fontes/INSTRUMENT-SANS-OFL.txt`).
 
-## Desenhos e 3D
-Símbolo, ícones e esculturas feitos de raiz para a VIRALORA.
+## Desenhos
+Símbolo e ícones feitos de raiz para a VIRALORA. As esculturas 3D de `arquivo/3d/` também, mas já não aparecem no site.

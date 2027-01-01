@@ -12,7 +12,7 @@ Catálogo de afiliados em HTML, CSS e JavaScript simples, sem frameworks nem pas
 ## Design
 - Identidade: palco cinza muito claro `#f6f6f6`, fotografia de estúdio grande, texto preto e azul elétrico `#0b3bff`. Letra Instrument Sans. Símbolo: V de duas faces em `site/imagens/marca.svg`.
 - O azul serve para agir (botões, seleção) e para um só bloco de marca na página inicial. Não o espalhar.
-- O 3D (`site/js/modelos.js` e `cena.js`) são esculturas brancas sobre esse bloco. Não representam produtos à venda. Se mudar um modelo, correr `node testes/imagens3d.mjs`.
+- Sem 3D: o dono pediu para tirar as esculturas. O código está guardado em `arquivo/3d/`, fora do site publicado. Não o voltar a pôr sem ele pedir.
 - Fotografias: só com licença ou autorização, registadas em `CREDITOS.md`. Evitar marcas visíveis e pessoas reconhecíveis. Nunca usar a fotografia de um exemplo num produto real.
 - Evitar: texto em maiúsculas por cima dos títulos, gradientes decorativos, emojis e secções repetidas. Em caso de dúvida, tirar.
 - "Popular" e "Recomendado" só com motivo, fonte e data dados pelo dono. Nunca os inventar nem prolongar o prazo para a etiqueta não sair.

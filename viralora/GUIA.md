@@ -21,8 +21,6 @@ viralora/
     ├── js/nucleo.js   as regras: quem aparece, pesquisa, filtros
     ├── js/site.js     desenha o ecrã
     ├── js/guardados.js os produtos que o visitante guarda no dispositivo dele
-    ├── js/modelos.js   a forma das esculturas 3D
-    ├── js/cena.js      a luz, as sombras e a rotação
     ├── dados/produtos.json   os produtos reais
     ├── dados/vendedores.json os domínios autorizados
     ├── dados/exemplos.json   os produtos inventados da demonstração

@@ -136,26 +136,10 @@ teste("preço noutra moeda e vários países", async (p) => {
   assert.match(await p.locator(".preco").innerText(), /libras/); await p.getByText("e mais 2").waitFor(); assert.match(await p.locator(".paises .so-leitor").innerText(), /Reino Unido, Irlanda, Portugal, Espanha, França/);
 });
 
-/* ---------- 3D ---------- */
-const retrato = (p, i = 0) => p.locator(".objeto canvas").nth(i).evaluate((c) => { const d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0, s = 0; for (let k = 0; k < d.length; k += 4) { if (d[k + 3] > 200) n++; s = (s * 31 + d[k] + d[k + 2]) % 1e9; } return { cheio: n / (d.length / 4), s }; });
-const ver3d = async (p) => { await p.locator(".esculturas").scrollIntoViewIfNeeded(); await p.locator(".objeto.viva").nth(3).waitFor({ timeout: 15000 }); await p.waitForTimeout(2300); };
-teste("3D: as quatro esculturas aparecem e rodam ao arrastar", async (p) => {
-  await abrir(p, "/?demo=1"); await ver3d(p);
-  for (let i = 0; i < 4; i++) assert.ok((await retrato(p, i)).cheio > 0.08, "objeto vazio " + i);
-  const antes = (await retrato(p)).s, c = await p.locator(".objeto").first().boundingBox(), y = c.y + c.height / 2;
-  await p.mouse.move(c.x + 50, y); await p.mouse.down(); await p.mouse.move(c.x + 140, y, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(300); assert.notEqual((await retrato(p)).s, antes, "não rodou");
-});
-teste("3D: parado quando nada mexe, para poupar bateria", async (p) => {
-  await p.addInitScript(() => { window.quadros = 0; const r = requestAnimationFrame; window.requestAnimationFrame = (f) => { window.quadros++; return r(f); }; });
-  await abrir(p, "/"); await ver3d(p); await p.waitForTimeout(1500); const a = await p.evaluate(() => window.quadros); await p.waitForTimeout(600); assert.equal(await p.evaluate(() => window.quadros), a);
-});
-teste("3D: sem suporte no telemóvel, ficam as imagens", async (p) => {
-  await p.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return t === "webgl2" ? null : g.call(this, t, ...a); }; });
-  await abrir(p, "/?demo=1"); await p.locator(".esculturas").scrollIntoViewIfNeeded(); await p.waitForTimeout(900); assert.equal(await p.locator(".viva").count(), 0);
-  assert.ok(await p.locator(".objeto img").evaluateAll((l) => l.every((i) => i.naturalWidth > 0 && getComputedStyle(i).visibility === "visible")));
-});
-teste("3D: respeita quem prefere menos movimento", async (p) => {
-  await p.emulateMedia({ reducedMotion: "reduce" }); await abrir(p, "/"); await ver3d(p); const a = (await retrato(p)).s; await p.evaluate(() => scrollBy(0, -60)); await p.waitForTimeout(400); assert.equal((await retrato(p)).s, a);
+/* ---------- Bloco da marca ---------- */
+teste("bloco da marca: só texto e botão, sem 3D", async (p) => {
+  const js = []; p.on("request", (r) => js.push(r.url())); await abrir(p, "/"); assert.equal(await p.locator("canvas, .manifesto img").count(), 0); assert.ok(!js.some((u) => /cena|modelos|3d/.test(u)));
+  await p.getByRole("link", { name: "Como escolhemos" }).click(); await p.getByRole("heading", { level: 1, name: "Sobre a VIRALORA" }).waitFor();
 });
 
 /* ---------- Guardados, sugestões e administração ---------- */

@@ -212,8 +212,6 @@ const vazio = (titulo, corpo, accao) =>
 
 /* ---------- Páginas ---------- */
 function paginaInicio(produtos) {
-  // O 3D só é carregado aqui. Se falhar, ficam as imagens que já estão na página.
-  import("/js/cena.js").then((c) => c.animar([...document.querySelectorAll("[data-modelo]")])).catch((e) => console.warn(e));
   $("#pesquisa-inicio").addEventListener("submit", (e) => {
     e.preventDefault();
     location.href = ir("/catalogo.html", { q: $("#q").value.trim() });
