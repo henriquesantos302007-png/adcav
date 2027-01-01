@@ -32,7 +32,7 @@ function clipes() { // vídeos da pasta clipes/ viram quadros a 30 por segundo
   const html = `<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Lilita;src:url(/motor/lilita.woff2)}body{margin:0;background:#000}canvas,svg{position:absolute;left:0;top:0;width:1080px;height:1920px}</style>
 ${d3?'<canvas id="c" width="1080" height="1920"></canvas><script type="importmap">{"imports":{"three":"/three/three.module.js"}}</script>':''}<svg id="p" viewBox="0 0 1080 1920"></svg>
 <script>const TEMPO=${JSON.stringify(tempo).replace(/</g,'\\u003c')};const PROVAS=${modo==='provas'},VISUAL='${visual}',CLIPES=${JSON.stringify(CL)};const CENAS={};let CAPA;</script>
-<script src="/motor/desenho.js"></script>${d3?'<script type="module" src="/motor/tresd.js"></script>':''}<script ${d3?'type="module"':''} src="/pasta/cenas.js"></script>`;
+<script src="/motor/desenho.js"></script><script src="/motor/cenarios.js"></script>${d3?'<script type="module" src="/motor/tresd.js"></script><script type="module" src="/motor/cenarios3d.js"></script>':''}<script ${d3?'type="module"':''} src="/pasta/cenas.js"></script>`;
   const raiz = {motor:__dirname, three:d3, pasta}, tipo = {'.js':'text/javascript','.woff2':'font/woff2','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
   const abre = async b => {
     const p = await b.newPage({viewport:{width:1080,height:1920}}), erros = [];

@@ -145,6 +145,7 @@ const pulo3 = (t,alt) => { const ag=.14, ar=.5; if (t<=0) return {y:0,amassa:0};
   if (t<ag+ar) { const k=(t-ag)/ar; return {y:alt*4*k*(1-k),amassa:-.08*Math.abs(1-2*k)}; } const u=t-ag-ar; return {y:0,amassa:.2*Math.exp(-u*9)*Math.cos(u*22)}; };
 
 window.T3 = {
+  peca, luz, sala, m, // usados por cenarios3d.js
   limpa() { conta={}; guarda.forEach(o=>o.visible=false); cam.position.set(0,1.5,6); cam.lookAt(0,1,0); cam.updateMatrixWorld(); },
   desenha() { rend.render(mundo,cam); },
 };

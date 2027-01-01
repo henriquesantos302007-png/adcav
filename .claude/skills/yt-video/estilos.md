@@ -13,7 +13,7 @@ CENAS.porta = ({t,k,desde}) => { cenario.cozinha(); tonho3({x:-.5, t, olho:'sust
 
 - 1 unidade = 1 metro. Chão em y 0. O personagem olha para a câmera (+z). Tonho tem 1,8 de altura, a vó 1,8, o caramelo 1.
 - Personagens: `tonho3`, `vo3`, `caramelo3`. Opções: `x y z s t`, `vira` (graus; 90 = perfil para a direita), `inclina`, `tomba`, `amassa`, `olho`, `bocaT`, `olhar` (-1 a 1), `cabeca`. Tonho e vó: `bE bD` (braço para o lado, 0 a 150) e `frenteE frenteD` (braço para a frente). Tonho: `anda`. Caramelo: `corre lingua`. Vó: `temChinelo`. As expressões têm os mesmos nomes do 2D.
-- Cenários: `cenario.cozinha()`, `quarto(noite)`, `campo()`, `estudio(cor)` para capa e fato curioso. Chamar um por cena, sempre.
+- Cenários: `cenario.cozinha()`, `quarto(noite)`, `campo()`, `rua(noite)`, `escola()`, `mercado()`, `praia(t)`, `onibus(t)` (a rua passa na janela), `banheiro()`, `estudio(cor)` para capa e fato curioso. Chamar um por cena, sempre.
 - Objeto: `objeto('nome', () => grupo(...peças), {x,y,z,s,vira,inclina,tomba})`. Peças: `cx(l,a,p,cor,[x,y,z],tipo)` caixa, `esf(raio,...)`, `cil(raioCima,raioBaixo,altura,...)`, `cap(raio,comprimento,...)`, `arco`. Tipos: `liso`, `pano`, `brilho`, `luz`. O `nome` guarda o modelo: mudou a forma, mudar o nome.
 - Câmera: `camera3({de,para,olha,olhaFim,k,t,treme})`. Padrão: `de:[0,1.5,6], olha:[0,1,0]`. Para descer o desenho e livrar a legenda, subir o `y` de `olha`.
 - `tela(x,y,z)` dá o ponto na tela, para prender balão ou etiqueta (chamar depois de `camera3`). `pulo3(segundos, altura)` dá `{y, amassa}`.

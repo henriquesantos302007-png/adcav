@@ -27,6 +27,7 @@ def palavras(fala):
 
 def texto(d, r):
     import texto as tx
+    conferir_sons(r)
     achados, tem_post = tx.conferir(d, r)
     print("\n".join("TROCAR  " + a for a in achados) or "nenhuma frase pronta encontrada")
     if not tem_post:
@@ -127,53 +128,52 @@ def tempo(d, r):
         print(f"  {c['ini']:5.1f}-{c['fim']:5.1f}  {c['id']}")
 
 
-def efeito(nome):
-    import numpy as np
-    rng = np.random.default_rng(7)
-    T = lambda s: np.arange(int(s * SR)) / SR
-    if nome == "pop":
-        t = T(.12); return .5 * np.sin(2 * np.pi * (420 * t + 2600 * t * t)) * np.exp(-t * 28)
-    if nome == "whoosh":
-        t = T(.32); n = np.cumsum(rng.normal(size=t.size)); n -= np.convolve(n, np.ones(400) / 400, "same")
-        return .22 * n / abs(n).max() * np.sin(np.pi * t / .32) ** 2
-    if nome == "boing":
-        t = T(.55); return .35 * np.sin(2 * np.pi * (170 * t + 9 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 4))) * np.exp(-t * 6)
-    if nome == "pancada":
-        t = T(.35); return (.9 * np.sin(2 * np.pi * (60 * t + 7 * (1 - np.exp(-t * 30)))) + .25 * rng.normal(size=t.size) * np.exp(-t * 60)) * np.exp(-t * 12)
-    if nome == "alarme":
-        t = T(.9); return .22 * np.sign(np.sin(2 * np.pi * 1900 * t)) * (np.sin(2 * np.pi * 14 * t) > 0) * (t % .45 < .3)
-    if nome == "plim":
-        t = T(.7); return .25 * (np.sin(2 * np.pi * 1318 * t) + .6 * np.sin(2 * np.pi * 1976 * t)) * np.exp(-t * 7)
-    sys.exit(f"Som desconhecido: {nome} (há pop, whoosh, boing, pancada, alarme, plim)")
-
-
-def trilha(dur):
-    """Base leve de cordas dedilhadas, feita aqui: sem direitos autorais."""
-    import numpy as np
-    x = np.zeros(int((dur + 2) * SR)); passo = 60 / 112 / 2
-    notas = [[48, 55, 60, 64, 67, 64, 60, 55], [45, 52, 57, 60, 64, 60, 57, 52], [41, 48, 53, 57, 60, 57, 53, 48], [43, 50, 55, 59, 62, 59, 55, 50]]
-    for i in range(int(dur / passo)):
-        m = notas[i // 8 % 4][i % 8]; t = np.arange(int(.5 * SR)) / SR; f = 440 * 2 ** ((m + 12 - 69) / 12)
-        s = sum(np.sin(2 * np.pi * f * h * t) / h ** 1.6 * np.exp(-t * (6 + 3 * h)) for h in (1, 2, 3, 4)); p = int(i * passo * SR)
-        x[p:p + t.size] += s * (.9 if i % 4 == 0 else .6)
-    return x / abs(x).max()
+def conferir_sons(r):
+    """Som, ambiente ou música que não existe, ou palavra fora da fala: acusar antes de gastar voz."""
+    tab = json.load(open(AQUI / "sons/sons.json")); erros = []
+    musicas = sorted(p.stem for p in (AQUI / "trilhas").glob("*.ogg"))
+    if r.get("trilha", "travessa") not in [False, *musicas]:
+        erros.append(f"música '{r['trilha']}' não existe: há {', '.join(musicas)}, ou false")
+    for c in r["cenas"]:
+        ditas = {limpo(p) for p in palavras(c["fala"])} | {""}
+        for nome, pal, *_ in c.get("sons", []):
+            if nome not in tab:
+                erros.append(f"cena {c['id']}: som '{nome}' não existe. Lista em motor/sons/sons.json")
+            if limpo(pal) not in ditas:
+                erros.append(f"cena {c['id']}: o som '{nome}' pede a palavra '{pal}', que não está na fala")
+        if c.get("ambiente") and not tab.get(c["ambiente"], {}).get("ambiente"):
+            erros.append(f"cena {c['id']}: ambiente '{c['ambiente']}' não existe: há {', '.join(n for n, v in tab.items() if v['ambiente'])}")
+    if erros:
+        sys.exit("\n".join("ERRO  " + e for e in erros))
+    return tab
 
 
 def audio(d, r, tp):
     import numpy as np
+    tab = conferir_sons(r)
     n = int(tp["duracao"] * SR); v = pcm(d / "voz.wav", SR); v = v / max(abs(v).max(), 1e-6) * .8
     x = np.zeros(n); x[:min(n, v.size)] += v[:n]
-    x += trilha(tp["duracao"])[:n] * r.get("volume_trilha", .07)
-    def toca(nome, s):
-        e = efeito(nome); p = max(0, int(s * SR)); e = e[:max(0, n - p)]; x[p:p + e.size] += e * .6
+    if r.get("trilha", "travessa"):
+        m = pcm(AQUI / f"trilhas/{r.get('trilha', 'travessa')}.ogg", SR); m = np.resize(m, n).copy()
+        # A música abaixa enquanto alguém fala e volta nas pausas.
+        fala = np.array(tp["volume"] + [0] * 40) > .1
+        fala = np.convolve(np.convolve(fala, np.ones(15), "same") > 0, np.ones(9) / 9, "same")
+        m *= 1 - .55 * np.interp(np.arange(n) / SR * 30, np.arange(fala.size), fala)
+        fim = min(n, int(.8 * SR)); m[-fim:] *= np.linspace(1, 0, fim)
+        x += m * r.get("volume_trilha", .25)
+    def toca(nome, s, vol=1):
+        e = pcm(AQUI / f"sons/{nome}.ogg", SR); p = int((s - tab[nome]["ponto"]) * SR)
+        if p < 0:
+            e, p = e[-p:], 0
+        e = e[:max(0, n - p)]; x[p:p + e.size] += e * vol
     for c, rc in zip(tp["cenas"], r["cenas"]):
         if c["ini"]:
-            toca("whoosh", c["ini"] - .12)
-        for nome, pal in rc.get("sons", []):
-            a = next((p for p in c["palavras"] if limpo(p["w"]) == limpo(pal)), None)
-            if not a:
-                sys.exit(f"cena {c['id']}: som '{nome}' pede a palavra '{pal}', que não está na fala")
-            toca(nome, a["ini"])
+            toca("whoosh", c["ini"])
+        if rc.get("ambiente"):
+            a, b = int(c["ini"] * SR), min(n, int(c["fim"] * SR)); e = np.resize(pcm(AQUI / f"sons/{rc['ambiente']}.ogg", SR), b - a).copy()
+            k = min((b - a) // 3, int(.25 * SR)); e[:k] *= np.linspace(0, 1, k); e[-k:] *= np.linspace(1, 0, k); x[a:b] += e
+        for nome, pal, *vol in rc.get("sons", []):
+            toca(nome, c["ini"] if not pal else next(p["ini"] for p in c["palavras"] if limpo(p["w"]) == limpo(pal)), *vol)
     x = (np.clip(x, -1, 1) * 32767).astype("<i2")
     with wave.open(str(d / ".mix.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(x.tobytes())
