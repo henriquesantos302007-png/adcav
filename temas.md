@@ -23,5 +23,6 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Atualizado em 29/12/2026
 | 17 | Série "O boneco que não reseta": Tonho troca o algodão por milho de pipoca e dorme encostado no forno. Fato a confirmar: o milho estoura porque a água dentro dele vira vapor. Marca que fica: solta uma pipoca quando leva susto | Tonho trocou o algodão por milho de pipoca | Ideia nova, à espera do dono |
 | 18 | Totonho ataca às 3 da manhã: aspirador na costura do Tonho, e a dentadura da vó volta junto | O que o Totonho fez às 3 da manhã 🌙 | Postado em 30/12 |
 | 19 | LONGO, 9min20s, horizontal: Tonho foge no saco de lixo achando que a vó ia jogar ele fora; era o chinelo velho. Personagens novos: Bia e o ursinho | O Tonho se escondeu no saco de lixo. O caminhão passou às 5 | Entregue com narração em 30/12, falta postar |
+| 20 | Chapeuzinho Vermelho: Tonho de capuz, e o lobo na cama da Vó Zefa está se escondendo da faxina | Tinha um lobo de touca na cama da Vó Zefa | Pronto em 01/01/2027, com voz livre (Kokoro), falta postar |
 
 **Série "O boneco que não reseta"** (proposta, ainda não aprovada): cada desastre deixa uma marca que fica no Tonho nos vídeos seguintes. O comentário mais curtido pode escolher a próxima ideia ruim. Testar 3 vídeos antes de mudar o canal.
