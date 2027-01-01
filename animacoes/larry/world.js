@@ -28,7 +28,7 @@ const camara=()=>{const g=new T.Group();box(g,PRETO,.9,.58,.3,0,0,0);box(g,M(0xb
 const estouro=(s,n=14)=>{const P=Array.from({length:n},(_,i)=>{const o=add(s,new T.CircleGeometry(.07,5),basic(CORES[i%7],DS));o.a=i/n*PI*2;o.castShadow=false;return o});return(k,x,y,z)=>P.forEach((o,i)=>{o.visible=k>0&&k<.6;o.position.set(x+cos(o.a)*k*2.4,y+sin(o.a)*k*2.4-k*k*2,z);o.rotation.set(k*9+i,k*7,0);o.scale.setScalar(max(.01,1-k*1.4))})};
 // 0 primeiro segundo: ele no ceu, na cadeira, e um aviao a passar ao lado
 {const s=ceu(),g=voo(s),N=nuvens(s),j=jato(1.0),c=cam(28,[0,1.5,6],[0,1.3,0]),t=letra(s,'4.900 METROS!','#ffe040',.38);s.add(j);feliz(g.l.p);
-shots.push(u=>{g.vive(u);for(const i of[0,1])braco(g.l.p,i,-2.7+.35*sin(u*11+i),-.25,.35);g.position.set(-.12,.1+.07*sin(u*2),0);N(u,1.6,.4);j.position.set(-2.3+1.25*u,.95+.05*u,-1.7);j.rotation.set(0,-.2,.06);g.scale.setScalar(.84);t.pop((u-METROS)*6,0,2.78,.3);c.position.set(.25*sin(u*.8),1.5,7.3-.35*u);c.lookAt(0,1.42,0);return[s,c]})}
+shots.push(u=>{g.vive(u);for(const i of[0,1])braco(g.l.p,i,-2.7+.35*sin(u*11+i),-.25,.35);g.position.set(-.12,.1+.07*sin(u*2),0);N(u,1.6,.4);j.position.set(-2.3+1.25*u,.95+.05*u,-1.7);j.rotation.set(0,-.2,.06);g.scale.setScalar(.84);t.pop((u-METROS)*6,0,2.78,.3);c.position.set(.25*sin(u*.8),1.5,7.45-.03*u);c.lookAt(0,1.42,0);return[s,c]})}
 // 1 dentro de um aviao?
 {const s=ceu('#e0503a','#ffc070'),N=nuvens(s),j=jato(1.25),c=cam(28,[0,1.5,6],[0,1.4,0]),Q=[0,1,2].map(i=>letra(s,'?','#ffffff',.55));s.add(j);
 shots.push(u=>{N(u,0,-1.6);j.position.set(0,1.25+.06*sin(u*3),0);j.rotation.set(.1*sin(u*2),.55,.05);Q.forEach((o,i)=>o.pop((u-.15*i)*6,(i-1)*.85,2.25+.1*sin(u*5+i),.5));c.position.set(0,1.5,5.5);c.lookAt(0,1.4,0);return[s,c]})}
