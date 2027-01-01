@@ -12,7 +12,7 @@ viralora/
 ├── SEGURANCA.md       relatório e regras de segurança
 ├── seguranca/         inspetor, vigia, verificador de links e cópias
 ├── testes/            testes automáticos (não vão para a internet)
-├── gestao/            a tua gestão de produtos (não vai para a internet)
+├── gestao/            o teu painel privado (não vai para o GitHub nem para a internet)
 ├── arquivo/           peças de versões antigas, fora do site
 ├── CREDITOS.md        de onde vêm as fotografias e a letra
 └── site/              tudo o que vai para a internet
@@ -51,38 +51,30 @@ O repositório é público: qualquer pessoa pode ler `produtos.json`, incluindo 
 
 ## Adicionar um produto
 
-Na primeira vez que usas um vendedor ou rede de afiliados, diz ao Claude qual é o domínio do link e em que programa estás inscrito. Ele junta-o a `vendedores.json`, assim:
+Na primeira vez que usas um vendedor ou rede de afiliados, diz ao Claude qual é o domínio do link e em que programa estás inscrito. Ele junta-o a `vendedores.json`, assim: O painel prepara esta lista por ti. `"precos"` diz se o programa permite mostrar preços (`"sim"` ou `"nao"`), e podes juntar `"diasPreco": 7` se o preço tiver prazo.
 
 ```
 [
-  { "dominio": "endereco-do-link", "nome": "Nome do vendedor", "programa": "Nome do programa", "autorizadoEm": "AAAA-MM-DD" }
+  { "dominio": "endereco-do-link", "nome": "Nome do vendedor", "autorizadoEm": "AAAA-MM-DD", "precos": "sim" }
 ]
 ```
 
 1. Inscreve-te num programa de afiliados e espera pela aprovação.
 2. Copia o link que o programa te deu.
 3. Confirma que podes usar a imagem.
-4. Pede ao Claude: "manda-me a gestão de produtos". Ele envia-te um ficheiro. Abre-o no navegador do telemóvel.
-5. Em **Preparar fotografia**, escolhe a imagem e guarda-a.
-6. Preenche a ficha e toca em **Criar ficha**.
-7. Toca em **Copiar texto**, cola no Claude Code e junta a fotografia.
+4. Abre o teu **painel privado** (o ficheiro `viralora-gestao.html`) no Chrome do telemóvel.
+5. Em **Vendedores**, autoriza o site do programa e diz se ele permite mostrar preços.
+6. Em **Produtos**, toca em **Novo**, preenche a ficha e escolhe a fotografia. O painel prepara-a sozinho.
+7. Guarda, abre o link, confirma e toca em **Aprovar**.
+8. Em **Enviar**, guarda os ficheiros e entrega-os ao Claude Code com a mensagem que o painel te dá.
 
-Podes fazer várias alterações seguidas e enviá-las todas de uma vez. Se fechares o ficheiro antes de copiar, perdem-se.
+O painel guarda tudo sozinho enquanto escreves. Faz uma cópia em **Mais** todas as semanas: os dados só existem no teu telemóvel.
 
-Se preferires, envia os mesmos dados ao Claude numa mensagem normal.
-
-A gestão **não está no site**. Ninguém a encontra na internet, porque só existe no ficheiro que recebes. Não tem palavra-passe nem consegue alterar o site: só prepara o texto. Pede um ficheiro novo depois de cada publicação, para trazer a lista atual.
-
-O campo **Marca** é opcional. Se ficar vazio, o cartão mostra o vendedor.
+O painel **não está no site nem no GitHub**. Não tem palavra-passe nem consegue alterar o site: só prepara ficheiros. Depois de cada publicação, pede um painel novo; o que tens por acabar continua lá.
 
 ## Gerir os produtos que já tens
 
-No mesmo ficheiro, cada produto tem quatro botões:
-
-- **Editar:** abre a ficha preenchida.
-- **Confirmei hoje:** atualiza a data. Usa só depois de abrires o link e veres o preço.
-- **Esconder:** o produto deixa de aparecer, mas a ficha fica guardada.
-- **Retirar:** sai da lista. As versões antigas continuam no GitHub.
+Toca num produto para o editar, ou nos três pontos para aprovar, rejeitar, esconder, destacar ou remover. O que removeres pode ser reposto em **Mais, Histórico**. Se mudares o link ou o preço, o painel pede-te para verificar o link outra vez.
 
 ## Etiquetas
 

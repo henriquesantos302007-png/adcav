@@ -11,3 +11,5 @@
 .netlify/
 node_modules/
 copias/
+# O painel de gestão é privado: nunca vai para o repositório público
+gestao/

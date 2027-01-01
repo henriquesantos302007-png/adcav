@@ -1,5 +1,6 @@
 // INSPETOR: lê os ficheiros da VIRALORA e trava a publicação se encontrar algo perigoso.
 // Só lê, nunca altera. Correr: node seguranca/inspecionar.mjs [outra pasta]
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { lstatSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
@@ -48,10 +49,16 @@ function* listar(pasta) {
   }
 }
 
+// O painel de gestão é privado: se alguém o puser no repositório público, a publicação para.
+try {
+  const publico = execFileSync("git", ["-C", base, "ls-files", "--", "gestao", "copias"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  if (publico) falha("gestao/", "o painel privado ou as cópias estão no repositório público");
+} catch { /* pasta sem git: nada a verificar */ }
+
 let n = 0;
 for (const [c, rel, tamanho] of listar(base)) {
   n++;
-  const ext = extname(c).toLowerCase(), noSite = rel.startsWith("site/"), codigo = noSite || rel.startsWith("gestao/"), nome = rel.split("/").pop();
+  const ext = extname(c).toLowerCase(), noSite = rel.startsWith("site/"), codigo = noSite || /^gestao\/[^/]+\.js$/.test(rel), nome = rel.split("/").pop();
   const dados = readFileSync(c);
   if (/^\.env|\.(pem|key|p12|pfx|jks|keystore)$|^id_(rsa|ed25519)|credentials|^\.npmrc$|^\.netrc$/i.test(nome)) falha(rel, "ficheiro que costuma ter segredos");
   if (/^(package(-lock)?\.json|yarn\.lock|pnpm-lock\.yaml|requirements\.txt)$/.test(nome)) falha(rel, "dependência nova: analisa-a antes de a aceitar");
@@ -64,7 +71,7 @@ for (const [c, rel, tamanho] of listar(base)) {
     for (const [q, r] of Object.entries(SEGREDOS)) if (r.test(t)) falha(rel, `parece conter: ${q}`);
     if (ext === ".js" && codigo) for (const [q, r] of Object.entries(PERIGOS)) {
       // Guardar no dispositivo só é permitido num ficheiro, e só os produtos que o visitante escolheu.
-      if (q === "guarda dados no dispositivo" && rel === "site/js/guardados.js" && !/sessionStorage|indexedDB|cookie/.test(t)) continue;
+      if (q === "guarda dados no dispositivo" && (rel === "gestao/armazem.js" || rel === "site/js/guardados.js") && !(rel.startsWith("site/") ? /sessionStorage|indexedDB|cookie/ : /sessionStorage|cookie/).test(t)) continue;
       if (r.test(t)) falha(rel, q);
     }
     if (!noSite) continue;

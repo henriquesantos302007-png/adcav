@@ -1,6 +1,6 @@
 // SITE: lê os dados e desenha o que aparece no ecrã.
 import {
-  CATEGORIAS, FAIXAS, ORDENS, SELOS, dominiosAutorizados, emailValido, filtrar, paisesDe, podeAparecer, precisaRever, problemas,
+  CATEGORIAS, FAIXAS, ORDENS, SELOS, comPrecoPermitido, dominiosAutorizados, emailValido, filtrar, paisesDe, podeAparecer, precisaRever, problemas,
   selosDe, sugerir, temSelo, traduzido,
 } from "/js/nucleo.js";
 import { alternar, apagar, guardados } from "/js/guardados.js";
@@ -250,6 +250,7 @@ function sugestoes(produtos) {
     caixa.hidden = false;
   });
   campo.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
+  if (campo.value && document.activeElement === campo) campo.dispatchEvent(new Event("input")); // já tinha escrito antes de a página acabar de carregar
   campo.form.addEventListener("focusout", (e) => { if (!campo.form.contains(e.relatedTarget)) setTimeout(fechar, 150); });
 }
 
@@ -437,10 +438,10 @@ async function arrancar() {
   let produtos;
   try {
     // Só saem links para domínios da lista de vendedores autorizados.
-    const dominios = demo ? [] : dominiosAutorizados(await lerJson("/dados/vendedores.json"));
+    const vendedores = demo ? [] : await lerJson("/dados/vendedores.json"), dominios = dominiosAutorizados(vendedores);
     produtos = demo
       ? (await lerJson("/dados/exemplos.json")).filter((p) => p.exemplo === true && !problemas(p).length)
-      : (await lerJson("/dados/produtos.json")).filter((p) => podeAparecer(p, new Date(), dominios));
+      : (await lerJson("/dados/produtos.json")).filter((p) => podeAparecer(p, new Date(), dominios)).map((p) => comPrecoPermitido(p, vendedores));
   } catch (erro) {
     console.error(erro);
     $("[data-produtos]").replaceChildren(vazio(t.vazio.erroTitulo, t.vazio.erroTexto));

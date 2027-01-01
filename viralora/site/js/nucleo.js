@@ -1,5 +1,5 @@
 // NÚCLEO: as regras do catálogo. Não mexe no ecrã, só decide.
-// É usado pelo site, pelo formulário de adicionar e pelos testes.
+// É usado pelo site, pelo painel privado e pelos testes.
 
 export const CATEGORIAS = ["tecnologia", "casa", "lifestyle", "fitness"];
 export const ESTADOS = ["pendente", "aprovado", "rejeitado", "expirado"];
@@ -48,6 +48,20 @@ export const dominioValido = (d) =>
 // Lê a lista de vendedores e devolve só os domínios válidos.
 export const dominiosAutorizados = (vendedores) =>
   Array.isArray(vendedores) ? vendedores.map((v) => v?.dominio).filter(dominioValido) : [];
+
+// Alguns programas de afiliados proíbem escrever preços, ou obrigam a atualizá-los.
+// "precos" diz o que o programa permite. Sem uma resposta clara ("sim"), o preço não é mostrado.
+export const vendedorDoLink = (vendedores, link) => {
+  let h; try { h = new URL(link).hostname; } catch { return undefined; }
+  return Array.isArray(vendedores) ? vendedores.find((v) => v?.dominio === h) : undefined;
+};
+export function precoPermitido(p, vendedores, agora = new Date()) {
+  const v = vendedorDoLink(vendedores, p?.linkAfiliado);
+  if (v?.precos !== "sim") return false;
+  return v.diasPreco === undefined || (Number.isInteger(v.diasPreco) && diasDesde(p.ultimaVerificacao, agora) <= v.diasPreco);
+}
+export const comPrecoPermitido = (p, vendedores, agora = new Date()) =>
+  p.preco === null || precoPermitido(p, vendedores, agora) ? p : { ...p, preco: null, moeda: null };
 
 // Procura moradas escondidas dentro do link (ex.: ...?destino=https://outro-site).
 function dominiosEscondidos(link) {

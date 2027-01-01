@@ -11,6 +11,8 @@ Relatório de 1 de janeiro de 2027. Nenhum site é 100% seguro. Estas proteçõe
 | Média | Nada travava a publicação de segredos ou código perigoso | O inspetor corre no Netlify antes de publicar e cancela se encontrar problemas |
 | Média | Não havia cópia fora do GitHub nem forma simples de ver alterações suspeitas | `copia.mjs` e `alteracoes.mjs` |
 | Média | A página de gestão de produtos estava no site, à vista de quem soubesse o endereço | Saiu do site. É um ficheiro privado, e o inspetor cancela a publicação se voltar a entrar |
+| Média | O código da gestão estava no repositório público | Passou a privado. O inspetor cancela a publicação se voltar |
+| Média | A loja mostrava preços sem saber se o programa de afiliados o permite | Sem um "sim" na ficha do vendedor, a loja escreve "Preço no vendedor" |
 | Baixa | Faltavam cabeçalhos de segurança | HSTS, X-Frame-Options, COOP, CORP e Trusted Types |
 | Baixa | SVG aceite como fotografia de produto (pode conter código) | Só JPG, PNG, WEBP e AVIF |
 | Baixa | Fotografias podiam revelar a localização GPS | O inspetor recusa fotos com dados escondidos |
@@ -24,7 +26,7 @@ Não foram encontrados segredos no ramo atual do repositório. A VIRALORA não t
 - **CSP.** É uma lista que o navegador obedece: só correm os nossos ficheiros. Scripts, imagens, janelas e envios para outros sites são bloqueados.
 - **HTTPS.** O Netlify fornece o certificado. O cabeçalho HSTS diz ao navegador para voltar sempre por ligação segura.
 - **Links de vendedores.** Abrem noutra janela, sem poder controlar a nossa. O vendedor vê que a visita veio do site, mas não a página exata nem a pesquisa. Os programas de afiliados podem precisar dessa origem.
-- **Entradas.** O site não recebe dados de visitantes: não há contas, comentários nem base de dados. A gestão de produtos não está na internet: é um ficheiro que abres no telemóvel, sem ligação a nada. Esconder uma página com JavaScript não é segurança, por isso não o fizemos. Um painel com palavra-passe precisaria de um servidor. Quem decide o que entra é quem controla o teu GitHub.
+- **Entradas.** O site não recebe dados de visitantes: não há contas, comentários nem base de dados. A gestão de produtos é um painel privado, fora do site e do GitHub: um ficheiro que abres no telemóvel e que está proibido de comunicar com a internet. Esconder uma página com JavaScript não é segurança, por isso não o fizemos. Um painel com palavra-passe precisaria de um servidor. Quem decide o que entra é quem controla o teu GitHub.
 
 ## Ferramentas
 
@@ -61,7 +63,7 @@ Não precisas de os escrever: pede ao Claude "faz a inspeção de segurança da 
 - O inspetor procura padrões conhecidos. Código malicioso bem disfarçado pode escapar.
 - A lista de domínios confirma para onde o link aponta, não se o vendedor é honesto. Um domínio de confiança também pode redirecionar o visitante depois.
 - Os cabeçalhos foram testados num servidor local que lê o `netlify.toml`. Falta confirmá-los, e ao HTTPS, no Netlify depois de publicar.
-- A lista de produtos, incluindo os escondidos, pode ser vista por qualquer pessoa. O código da gestão também é público no GitHub, mas não dá acesso a nada.
+- A lista de produtos enviada para a loja pode ser vista por qualquer pessoa. Por isso o painel só exporta os aprovados. O painel atual não está no GitHub; versões antigas do código, sem dados nem segredos, continuam no histórico público.
 - Os produtos guardados ficam no navegador do visitante. Quem usar o mesmo telemóvel pode vê-los.
 - Só foi analisado o ramo atual do repositório. Os outros projetos e o histórico antigo não foram auditados.
 - Estes testes foram feitos pelo próprio Claude, que também escreveu o código. Não substituem uma auditoria independente.

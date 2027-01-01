@@ -4,7 +4,6 @@ import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { empacotar } from "../gestao/empacotar.mjs";
 import { iniciar } from "./servidor.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const capturas = process.argv[2];
@@ -32,17 +31,12 @@ async function correr(nome, f, errosEsperados = /^$/, podeTentarSair = false) {
   await ctx.close();
 }
 const abrir = (p, c) => p.goto(url + c, { waitUntil: "networkidle" });
-const pasta = mkdtempSync(join(tmpdir(), "viralora-")); let nFicheiro = 0;
-// A gestão é um ficheiro que o dono abre no telemóvel, fora do site.
-const abrirGestao = async (p, lista = [], dominios = ["loja.example"]) => {
-  const f = join(pasta, `gestao-${nFicheiro++}.html`); writeFileSync(f, empacotar(lista, dominios.map((dominio) => ({ dominio })))); await p.goto("file://" + f);
-};
 const fecharFiltros = (p) => p.locator("#ver-resultados").click();
 const filtros = (p) => p.locator("#mais-filtros summary").click();
 const hoje = new Date().toISOString().slice(0, 10);
 const bom = { id: "produto-teste", nome: { pt: "Produto <b>teste</b>" }, descricao: { pt: "Só existe nos testes." }, categoria: "casa", imagem: "/imagens/produtos/teste.png", imagemAutorizada: true, imagemOrigem: "Teste", preco: 19.9, moeda: "EUR", mercados: ["PT", "ES"], vendedor: "Loja Teste", linkAfiliado: "https://loja.example/p?ref=1", estadoLink: "aprovado", ultimaVerificacao: hoje, destaque: true };
-const comProdutos = async (p, lista, dominios = ["loja.example"]) => {
-  await p.route("**/dados/vendedores.json", (r) => r.fulfill({ json: dominios.map((dominio) => ({ dominio })) }));
+const comProdutos = async (p, lista, dominios = ["loja.example"], regra = { precos: "sim" }) => {
+  await p.route("**/dados/vendedores.json", (r) => r.fulfill({ json: dominios.map((dominio) => ({ dominio, ...regra })) }));
   await p.route("**/dados/produtos.json", (r) => r.fulfill({ json: lista }));
 };
 const paginas = ["/", "/catalogo.html", "/produto.html?p=exemplo-garrafa", "/sobre.html", "/contacto.html", "/privacidade.html", "/transparencia.html", "/perfil.html", "/nao-existe"];
@@ -97,21 +91,6 @@ teste("aviso de preço antigo e produto sem preço", async (p) => {
   await comProdutos(p, [{ ...bom, preco: null, moeda: null, ultimaVerificacao: "2026-01-01" }]); await abrir(p, "/produto.html?p=produto-teste");
   await p.getByText("Preço no vendedor", { exact: true }).waitFor(); await p.getByText("há mais de 30 dias").waitFor();
 });
-teste("gestão: recusa incompleto, cria, descarrega e edita", async (p) => {
-  await abrirGestao(p, [bom]); await p.getByRole("button", { name: "Criar ficha" }).click();
-  await p.getByText("Falta o nome.", { exact: true }).waitFor(); assert.ok(!await p.locator("#saida").isVisible());
-  const v = { nome: "Lâmpada Nova", descricao: "Texto meu", imagem: "lampada.webp", origem: "Marca", preco: "29,90", mercados: "pt, es", vendedor: "Loja", link: "https://loja.example/x", data: hoje };
-  for (const [k, x] of Object.entries(v)) await p.locator("#" + k).fill(x);
-  await p.locator("#categoria").selectOption("casa"); await p.locator("#autorizada").check(); await p.locator("#estado").selectOption("aprovado");
-  await p.getByRole("button", { name: "Criar ficha" }).click(); await p.getByText("vai aparecer no site").waitFor();
-  const [d] = await Promise.all([p.waitForEvent("download"), p.getByRole("button", { name: "Descarregar" }).click()]);
-  assert.equal(d.suggestedFilename(), "produtos.json");
-  const { readFile } = await import("node:fs/promises"); const l = JSON.parse(await readFile(await d.path(), "utf8"));
-  assert.equal(l.length, 2); assert.equal(l[1].id, "lampada-nova"); assert.equal(l[1].preco, 29.9); assert.deepEqual(l[1].mercados, ["PT", "ES"]);
-  await p.locator("#preco").fill("1.299,00"); await p.getByRole("button", { name: "Criar ficha" }).click(); await p.getByText("O preço tem de ser maior").waitFor();
-  await p.locator("#existente").selectOption("produto-teste"); assert.equal(await p.locator("#preco").inputValue(), "19,9");
-  await p.locator("#estado").selectOption("expirado"); await p.getByRole("button", { name: "Criar ficha" }).click(); await p.getByText("guardado mas escondido").waitFor();
-});
 teste("lista avariada mostra uma mensagem", async (p) => {
   await p.route("**/dados/produtos.json", (r) => r.fulfill({ body: "[{," })); await abrir(p, "/catalogo.html").catch(() => {});
   await p.getByText("Não foi possível carregar os produtos").waitFor();
@@ -155,30 +134,6 @@ teste("fotografias: galeria com o dedo e fotografia em falta", async (p) => {
 teste("preço noutra moeda e vários países", async (p) => {
   await comProdutos(p, [{ ...bom, moeda: "GBP", mercados: ["GB", "IE", "PT", "ES", "FR"] }]); await abrir(p, "/catalogo.html");
   assert.match(await p.locator(".preco").innerText(), /libras/); await p.getByText("e mais 2").waitFor(); assert.match(await p.locator(".paises .so-leitor").innerText(), /Reino Unido, Irlanda, Portugal, Espanha, França/);
-});
-teste("gestão: esconder, confirmar, retirar e enviar tudo junto", async (p) => {
-  await abrirGestao(p, [bom, { ...bom, id: "segundo", nome: { pt: "Segundo" }, ultimaVerificacao: "2026-01-01" }]);
-  await p.getByText("Visíveis: 2. Escondidos: 0.").waitFor(); await p.locator("#rever").getByText("há mais de 30 dias").waitFor(); assert.ok(!await p.locator("#saida").isVisible());
-  await p.getByRole("button", { name: "Confirmei hoje: Segundo" }).click(); await p.getByText("Tens 1 alteração").waitFor();
-  await p.getByRole("button", { name: "Retirar: Produto" }).click(); await p.getByText("Tens 2 alterações").waitFor();
-  await p.getByRole("button", { name: "Esconder: Segundo" }).click(); await p.getByText("Visíveis: 0. Escondidos: 1.").waitFor();
-  const t = await p.locator("#texto").inputValue(); assert.match(t, /Substitui[\s\S]*"segundo"[\s\S]*"expirado"[\s\S]*Retira: produto-teste/); assert.ok(t.includes(hoje)); assert.ok(!t.includes("Adiciona:"));
-  await p.getByRole("button", { name: "Editar: Segundo" }).click(); assert.equal(await p.locator("#nome").inputValue(), "Segundo");
-});
-teste("gestão: etiqueta Popular sem prova é recusada", async (p) => {
-  await abrirGestao(p, [bom]); await p.getByRole("button", { name: "Editar: Produto" }).click(); await p.locator("#popular").check(); await p.getByRole("button", { name: "Criar ficha" }).click();
-  await p.getByText("Indica a fonte que prova a etiqueta Popular").waitFor(); await p.locator("#popular-motivo").fill(selosReais.popular.motivo.pt); await p.locator("#popular-fonte").fill("Loja Teste"); await p.locator("#popular-data").fill(hoje);
-  await p.getByRole("button", { name: "Criar ficha" }).click(); await p.getByText("Tens 1 alteração").waitFor(); assert.match(await p.locator("#texto").inputValue(), /"fonte": "Loja Teste"/);
-});
-teste("fotografia: fica quadrada, leve e sem localização", async (p) => {
-  const { readFile } = await import("node:fs/promises"); await abrirGestao(p);
-  const jpg = await p.screenshot({ type: "jpeg" }), exif = Buffer.from("Exif\0\0GPS 38.7223 -9.1393"), cab = Buffer.from([0xff, 0xe1, 0, exif.length + 2]);
-  const comGps = Buffer.concat([jpg.subarray(0, 2), cab, exif, jpg.subarray(2)]); assert.ok(comGps.includes("38.7223"));
-  await p.locator("#ficheiro").setInputFiles({ name: "Foto de Casa.jpg", mimeType: "image/jpeg", buffer: comGps }); await p.locator("#amostra").waitFor();
-  const [d] = await Promise.all([p.waitForEvent("download"), p.getByRole("button", { name: "Guardar fotografia" }).click()]); const b = await readFile(await d.path());
-  assert.equal(d.suggestedFilename(), "foto-de-casa.webp"); assert.equal(b.toString("latin1", 8, 12), "WEBP"); assert.ok(!b.includes("38.7223") && !b.includes("Exif") && !b.includes("EXIF")); assert.ok(b.length < 600e3);
-  assert.equal(await p.locator("#amostra").evaluate((c) => c.width / c.height), 1); assert.equal(await p.locator("#imagem").inputValue(), "foto-de-casa.webp");
-  await p.locator("#ficheiro").setInputFiles({ name: "x.svg", mimeType: "image/svg+xml", buffer: Buffer.from("<svg/>") }); await p.getByText("Escolhe uma fotografia").waitFor(); assert.ok(await p.locator("#guardar-foto").isDisabled());
 });
 
 /* ---------- 3D ---------- */
@@ -225,6 +180,10 @@ teste("administração: não existe no site público", async (p) => {
   for (const c of ["/adicionar.html", "/adicionar", "/gestao.html", "/gestao/gestao.html", "/js/adicionar.js", "/js/gestao.js", "/js/fotografia.js", "/../gestao/gestao.html", "/%2e%2e/gestao/gestao.html"]) assert.equal((await p.request.get(url + c)).status(), 404, c);
 });
 
+teste("preços: sem autorização do programa, a loja escreve “Preço no vendedor”", async (p) => {
+  for (const regra of [{}, { precos: "nao" }]) { await p.unrouteAll(); await comProdutos(p, [bom], ["loja.example"], regra); await abrir(p, "/catalogo.html"); await p.locator(".cartao").waitFor(); assert.doesNotMatch(await p.locator("main").innerText(), /19,90/); assert.match(await p.locator(".cartao").innerText(), /vendedor/i); }
+});
+
 /* ---------- Ataques ---------- */
 teste("ataque: código escrito nos campos do produto não corre", async (p) => {
   const mau = '<img src=x onerror="window.atacado=1"><script>window.atacado=1</script>';
@@ -234,7 +193,6 @@ teste("ataque: código escrito nos campos do produto não corre", async (p) => {
   }
   assert.match(await p.locator("#produto").innerText(), /onerror/);
   await p.goto(url + "/"); await p.locator("#q").fill("img"); await p.locator("#sugestoes a").first().waitFor(); assert.equal(await p.evaluate(() => window.atacado), undefined);
-  const pior = { ...bom, nome: { pt: "</script><script>window.atacado=1</script>" } }; await abrirGestao(p, [pior]); await p.getByText("Visíveis: 1").waitFor(); assert.equal(await p.evaluate(() => window.atacado), undefined);
 });
 teste("ataque: código no endereço da página não corre", async (p) => {
   const mau = encodeURIComponent('"><img src=x onerror=window.atacado=1>');
@@ -273,10 +231,6 @@ teste("ataque: domínio não autorizado, encurtador e destino escondido ficam fo
   await comProdutos(p, [...l, bom], ["loja.example", "bit.ly"]); await abrir(p, "/catalogo.html"); assert.equal(await p.locator(".cartao").count(), 1);
   assert.deepEqual(await p.locator('a[target="_blank"]').evaluateAll((a) => a.map((x) => x.hostname)), ["loja.example"]);
   await comProdutos(p, [bom], []); await abrir(p, "/catalogo.html"); assert.equal(await p.locator(".cartao").count(), 0);
-});
-teste("ataque: o formulário recusa um vendedor fora da lista", async (p) => {
-  await abrirGestao(p, [bom]); await p.locator("#existente").selectOption("produto-teste"); await p.locator("#link").fill("https://burla.example/");
-  await p.getByRole("button", { name: "Criar ficha" }).click(); await p.getByText("burla.example não está na lista").waitFor(); assert.ok(!await p.locator("#saida").isVisible());
 });
 teste("ao abrir o vendedor, ele não controla a nossa página nem vê o endereço completo", async (p, ctx) => {
   let origem; await ctx.route("https://loja.example/**", (r) => { origem = r.request().headers().referer; return r.fulfill({ contentType: "text/html", body: "loja" }); });

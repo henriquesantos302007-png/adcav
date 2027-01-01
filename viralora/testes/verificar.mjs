@@ -1,6 +1,6 @@
 // Inspeção antes de publicar. Correr: node testes/verificar.mjs
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { dominioValido, dominiosAutorizados, emailValido, podeAparecer, problemas } from "../site/js/nucleo.js";
+import { comPrecoPermitido, dominioValido, dominiosAutorizados, emailValido, podeAparecer, problemas } from "../site/js/nucleo.js";
 const site = new URL("../site", import.meta.url).pathname;
 const ler = (c) => JSON.parse(readFileSync(site + c, "utf8"));
 const erros = [], avisos = [];
@@ -10,12 +10,16 @@ const vendedores = ler("/dados/vendedores.json"), dominios = dominiosAutorizados
 for (const v of vendedores) {
   if (!dominioValido(v.dominio)) erros.push(`vendedores.json: domínio inválido "${v.dominio}"`);
   if (!v.nome || !v.autorizadoEm) erros.push(`vendedores.json: ${v.dominio} precisa de "nome" e "autorizadoEm"`);
+  if (!["sim", "nao"].includes(v.precos)) erros.push(`vendedores.json: ${v.dominio} tem de dizer se o programa permite mostrar preços ("precos": "sim" ou "nao")`);
+  if (v.diasPreco !== undefined && !(Number.isInteger(v.diasPreco) && v.diasPreco >= 1 && v.diasPreco <= 30)) erros.push(`vendedores.json: ${v.dominio} tem um prazo de preço inválido`);
 }
 if (new Set(dominios).size !== dominios.length) erros.push("vendedores.json: domínio repetido");
 const ids = new Set();
 for (const p of produtos) {
   if (ids.has(p.id)) erros.push(`${p.id}: identificador repetido`);
   ids.add(p.id);
+  if (p.estadoLink !== "aprovado") avisos.push(`${p.id}: não está aprovado, mas está num ficheiro público`);
+  if (comPrecoPermitido(p, vendedores, agora) !== p) avisos.push(`${p.id}: o preço não vai aparecer, por causa das regras do programa`);
   if (p.exemplo) erros.push(`${p.id}: exemplo dentro da lista real`);
   for (const e of problemas(p, agora, dominios)) erros.push(`${p.id}: ${e}`);
   for (const f of [p.imagem, ...(Array.isArray(p.galeria) ? p.galeria : [])]) if (f && !existsSync(site + f)) erros.push(`${p.id}: o ficheiro ${f} não existe`);
