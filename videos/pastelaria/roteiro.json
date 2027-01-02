@@ -1,0 +1,14 @@
+{
+  "visual": "2d",
+  "voz": "pt-br-storyteller-2",
+  "estilo": "playful, mischievous storyteller",
+  "cenas": [
+    {"id": "panfleto", "manchete": ["MIL", "PANFLETOS"], "fala": "Seu Nilton imprimiu mil panfletos da pastelaria.", "sons": [["pop", "mil"], ["pop", "pastelaria"]]},
+    {"id": "vento", "manchete": ["FOI TUDO PRA", "RUA DE TRÁS"], "fala": "Bateu um vento e levou novecentos.", "sons": [["whoosh", "vento"], ["boing", "novecentos"]]},
+    {"id": "gaiola", "manchete": ["LEITOR", "FIEL"], "fala": "O resto forrou a gaiola do papagaio.", "sons": [["pancada", "forrou"], ["pop", "papagaio"]]},
+    {"id": "celular", "manchete": ["ESTE DESENHO", "É FEITO COM IA"], "fala": "Esse desenho aqui eu fiz com IA. E faço um pro seu negócio.", "sons": [["pop", "desenho"], ["plim", "negócio"]]},
+    {"id": "preco", "manchete": ["PREÇO DE", "TRÊS PASTÉIS"], "fala": "É vídeo em 2D, a partir de trinta reais.", "sons": [["pancada", "trinta"]]},
+    {"id": "tempo", "manchete": ["CURTO OU", "COMPRIDO"], "fala": "Pode ser curtinho, ou ter até vinte minutos.", "sons": [["pop", "curtinho"], ["plim", "vinte"]]},
+    {"id": "quero", "manchete": ["ESCREVE", "AÍ EMBAIXO"], "fala": "Comenta QUERO. Até o papagaio já aprendeu.", "sons": [["pop", "quero"], ["boing", "papagaio"]]}
+  ]
+}
