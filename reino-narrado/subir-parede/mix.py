@@ -45,12 +45,11 @@ while t<D-.5:
         u=tt(.12);put(M,t,bp(r.normal(size=len(u)),5000,12000)*np.exp(-u*50),.35)
         if j%4==2:u=tt(.25);put(M,t,bp(r.normal(size=len(u)),800,5000)*np.exp(-u*22),.8)
     t+=.25;j+=1
-for i,l in enumerate(L):
-    if i:put(S,l['s']-.3,whoosh(.35),.7)
-    for w in l['words']:put(S,w['s'],toc(),.28)
-def sobe(s):t=tt(s);f=300+700*t/s;return np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*t/s)*.5
-put(S,s0(0)+2.2,sobe(1)[::-1],.5);put(S,s0(2)+.4,sobe(1.8),.35);put(S,s0(2)+2.2,sino(988,2),.4)
-for i in range(3):put(S,s0(3)+.2+i*.55,sino(520+i*160,.8),.35)
-put(S,s0(4)+.9,boom(),1);put(S,s0(5)+1.2,boom(1.2),.9);put(S,s0(6)+.6,boom(),1.1);put(S,s0(7),boom(),.9);put(S,s0(8)+.8,sino(784,3),.6)
-put(S,s0(9)+1.2,boom(1.2),.7);put(S,s0(10)+.8,toc(),2);put(S,s0(10)+.8,boom(1),.7);put(S,s0(11),sobe(2.6),.5);put(S,s0(11)+2.6,sino(1046,3),.6);put(S,s0(12)+1.3,sino(988,2),.5);put(S,s0(13)+.9,toc(),2);put(S,s0(13)+1.15,toc(),2)
-M=M[:N]/np.abs(M).max();S=np.tanh(S[:N]*.8);x=M*.5+S*.5;f=int(.4*SR);x[-f:]*=np.linspace(1,0,f);sf.write('par/mix.wav',x/np.abs(x).max()*.9,SR);print('ok',len(x)/SR)
+for l in L[1:]:put(S,l['s']-.3,whoosh(.35),.5)
+p=lambda l,w,f,g,dt=-.1:put(S,at(l,w)+dt,f,g)
+p(0,'grude',sino(784,2),.4);p(0,'mas',boom(1.2),.8);p(0,'nunca',boom(),.9);p(2,'225',sino(988,2),.4)
+for i in range(3):put(S,s0(3)+.2+i*.55,sino(520+i*160,.8),.3)
+p(4,'limite',boom(),1);p(5,'40',boom(1.2),.9);p(6,'tamanho',boom(),.9);p(6,'145',boom(),1);put(S,s0(7),boom(),.7);p(8,'antes',sino(784,3),.5)
+p(9,'70',boom(1.2),.7);p(10,'placas',toc(),2);p(11,'60',sino(1046,3),.5);p(12,'pata',sino(988,2),.4);p(13,'sim',toc(),2);p(13,'nao',toc(),2)
+v,_=sf.read('par/v.wav');v=np.pad(v,(0,max(0,N-len(v))))[:N];e=sosfilt(butter(1,2.5,fs=SR,output='sos'),np.abs(v));duck=1/(1+np.clip(e,0,None)*16)
+M=M[:N]/np.abs(M).max();S=np.tanh(S[:N]*.8);x=v+M*.22*duck+S*.22*(.55+.45*duck);f=int(.4*SR);x[-f:]*=np.linspace(1,0,f);sf.write('par/mix.wav',x/np.abs(x).max()*.9,SR);print('ok',len(x)/SR)

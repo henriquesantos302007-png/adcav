@@ -51,4 +51,4 @@ Short de **"O Oitavo Pedestal"** (1:00, 9:16), feito em 01/01/2027, ainda não p
 
 **Lúcifer: o nome que era de uma estrela** (vídeo longo, 16:9, em produção desde 01/01/2027): lúcifer era Vênus, Isaías 14 fala do rei da Babilônia, a tradução de Jerônimo, Orígenes, Dante, Milton e Calvino. Falta a voz da segunda metade.
 
-**Subir parede como o Homem-Aranha: a conta da ciência** (Short, 54 s, só texto e música, 02/01/2027, ainda não postado): estudo de Cambridge de 2016 (225 espécies, 40% do corpo, pé 145) e a subida de 3,6 m em vidro em Stanford, 2014. Sem desenhar a personagem.
+**Subir parede: a conta da ciência** (Short, 54 s, voz Will, com o herói original Grude, 02/01/2027, ainda não postado): estudo de Cambridge de 2016 (225 espécies, 40% do corpo, pé 145) e a subida de 3,6 m em vidro em Stanford, 2014. Sem desenhar a personagem.
