@@ -24,5 +24,6 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Atualizado em 29/12/2026
 | 18 | Totonho ataca às 3 da manhã: aspirador na costura do Tonho, e a dentadura da vó volta junto | O que o Totonho fez às 3 da manhã 🌙 | Postado em 30/12 |
 | 19 | LONGO, 9min20s, horizontal: Tonho foge no saco de lixo achando que a vó ia jogar ele fora; era o chinelo velho. Personagens novos: Bia e o ursinho | O Tonho se escondeu no saco de lixo. O caminhão passou às 5 | Entregue com narração em 30/12, falta postar |
 | 20 | Chapeuzinho Vermelho: Tonho de capuz, e o lobo na cama da Vó Zefa está se escondendo da faxina | Tinha um lobo de touca na cama da Vó Zefa | Pronto em 01/01/2027, com vozes do Google, falta postar |
+| 21 | Paródia de herói com relógio: Tonho vira Ventilador e Geladeira contra o Barão Boleto; o relógio é o timer do feijão da vó. Faltam 8 heróis, o público escolhe o próximo | O relógio dava 10 heróis. O Tonho virou uma geladeira | Pronto em 02/01/2027, falta postar |
 
 **Série "O boneco que não reseta"** (proposta, ainda não aprovada): cada desastre deixa uma marca que fica no Tonho nos vídeos seguintes. O comentário mais curtido pode escolher a próxima ideia ruim. Testar 3 vídeos antes de mudar o canal.
