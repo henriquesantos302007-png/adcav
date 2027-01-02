@@ -28,6 +28,8 @@ Ler antes de sugerir um tema e atualizar a cada vídeo. Os títulos são os suge
 | Primeira Guerra Mundial, vídeo longo narrado pela Lumi (Sarajevo, trégua de Natal, Cher Ami, Henry Gunther) | Faltava 1 minuto para a guerra acabar, e ele correu para as metralhadoras | pronto (30/12/2026) |
 | Mike, o galo sem cabeça (Fruita, EUA, 1945) | O jantar saiu andando e viveu mais 18 meses 🐓 | pronto (01/01/2027) |
 | Larry Walters e a cadeira com 42 balões (1982) | Ele amarrou 42 balões na cadeira do quintal 🎈 | pronto 01/01/2027 |
+| Notícia: quem os EUA mandam à posse de Lula (5/1/2027) | O Trump não vem na posse do Lula. Quem é Juan Pablo Segura? 🇧🇷🇺🇸 | pronto (02/01/2027); publicar até 04/01 |
+| Notícia: Frankenstein (1931) em domínio público nos EUA desde 1/1/2027 | por definir | vozes e falas prontas em `frank/`; falta a animação |
 
 ## Ideias novas, à espera do dono
 Série "Uma de nós está mentindo": caso real, uma delas põe um detalhe falso e o público comenta quem mentiu. A mentira é desmentida nos últimos segundos do próprio vídeo, com aviso na tela. Não usar em tragédias. Testar 3 vídeos antes de mudar o canal. Factos por confirmar antes do guião.

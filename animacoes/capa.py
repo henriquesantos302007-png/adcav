@@ -18,6 +18,7 @@ CAPAS=dict(varginha=(3,2.2,330,1.25,0,'ELAS VIRAM','UM ET?!',A,C),bermudas=(2,2.
  rauls=(11,0,640,1.0,0,'','',((492,735),(960,60)),((330,352),(572,352))),
  mike=(16,0,640,1.0,0,'','',((548,350),(770,350)),((330,352),(572,352))),
  larry=(18,0,640,1.0,0,'','',((492,735),(880,70)),((265,70),(688,815))),
+ posse=(16,0,640,1.0,0,'','',((548,350),(770,350)),((330,352),(572,352))),
  **{'elisa-short':('fundo.jpg',0,0,0,0,'A PORTA','NÃO FECHAVA',A,C)})     # quadro real do elevador, vazio
 # cada capa de um tipo diferente (regra do dono). Tipos: 'susto' (as duas em baixo, apavoradas: freddy, roanoke) e os de MONTA: escala, x e y da cara, inclinacao, olhar; frente = cena recortada a frente delas
 MONTA=dict(detetive=dict(kenia=(1.22,262,985,4,1),lumi=(1.22,815,985,-4,-1),frente=(12,1010,1.75)),
@@ -25,7 +26,8 @@ MONTA=dict(detetive=dict(kenia=(1.22,262,985,4,1),lumi=(1.22,815,985,-4,-1),fren
  emus=dict(kenia=(.98,185,1330,-6,3),lumi=(.98,890,1330,6,-3),boca=.85),
  rauls=dict(kenia=(1.0,310,1090,-5,3),lumi=(1.0,765,1230,6,-3),frente=(12,640,2.62),boca=.95,luz=0),
  mike=dict(kenia=(1.15,262,470,-7,2),lumi=(1.15,822,470,7,-2),frente=(17,890,1.7),boca=1,luz=.5,olhos='novos'),
- larry=dict(kenia=(.88,232,1040,5,2),lumi=(.88,830,1060,-5,-2),agarra=dict(kenia=(410,905,-3.5),lumi=(678,885,3.5)),frente=(19,133,1.66),boca=1,luz=.3,olhos='novos'))     # a acusarem-se, com o emu gigante atras
+ larry=dict(kenia=(.88,232,1040,5,2),lumi=(.88,830,1060,-5,-2),agarra=dict(kenia=(410,905,-3.5),lumi=(678,885,3.5)),frente=(19,133,1.66),boca=1,luz=.3,olhos='novos'),
+ posse=dict(kenia=(1.2,215,470,16,3),lumi=(1.2,260,1170,12,3),frente=(17,930,1.42),boca=1,luz=.5,olhos='novos'))     # a acusarem-se, com o emu gigante atras
 def olhos_novos(p):
     """olhos bem abertos desenhados na propria arte (iguais dos dois lados), em vez de esticar os originais, que deforma as pupilas"""
     K=8;ken=p.n=='kenia';E=((614,252,26,0),(701,252,22,0)) if ken else ((391,254,28,-6),(491,243,26,-6));C=((0,18,110),(20,90,235),(90,180,255)) if ken else ((40,8,90),(125,35,215),(205,130,255))

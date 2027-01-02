@@ -4,7 +4,7 @@ import cv2,numpy as np,json,subprocess,sys,os,wave
 from PIL import Image,ImageDraw,ImageFont
 sys.path.append(os.getcwd())
 from ep import LN,TXT,PO,CLOSE,som,cenas
-import ep;SENTA=getattr(ep,'SENTA',None);CEL=getattr(ep,'CEL',None);MOV=getattr(ep,'MOV',None);BALAO=getattr(ep,'BALAO',None);CALMO=getattr(ep,'CALMO',())     # falas em que ninguem pula
+import ep;SENTA=getattr(ep,'SENTA',None);CEL=getattr(ep,'CEL',None);MOV=getattr(ep,'MOV',None);BALAO=getattr(ep,'BALAO',None);MIC=getattr(ep,'MIC',None);CALMO=getattr(ep,'CALMO',())     # falas em que ninguem pula
 from puppet import Puppet,REST,SENTA as ANCA
 FPS,SR=30,44100;GAP=.14
 T0=[];t=.05
@@ -117,7 +117,11 @@ class Act:
         ba=None
         if BALAO:     # BALAO(nome,T0,t) -> (mao no balao 0-1, altura 0-1, segundos desde o estouro)
             k,v,ex=BALAO(s.n,T0,t);al=(905,255) if s.n=='kenia' else (700,245);h[1]=h[1]*(1-k)+np.float32(al)*k;hop=hop*(1-v)+v*(105+14*np.sin(t*3.1+w));rot=rot*(1-v)+v*6*np.sin(t*2.3+w);px+=v*8*np.sin(t*1.7+w);ba=(k,ex,h[1])
-        return dict(balao=ba,asa=am,cel=ce,sit=si,px=px,hop=hop,sq=sq,rot=rot,handL=h[0],handR=h[1],mouth=E,mw=float(s.C[f]),blink=bl,wide=.9*max(0,E-.75)*3+(.5 if abs(a)>=4 else 0),look=side*(1.5+3.5*np.sin(t*.9)*.4) if me else side*5,
+        mi=None
+        if MIC:     # MIC(nome,T0,t) -> 1 quando fala (microfone ao queixo), 0 quando ouve (estende-o a outra)
+            v=MIC(s.n,T0,t);ken=s.n=='kenia';A,B=(((1000,470),(40,),),((790,500),(-38,))) if ken else (((90,470),(-40,)),((325,500),(38,)));j=1 if ken else 0
+            h[j]=np.float32(A[0])*(1-v)+np.float32(B[0])*v+np.float32([5*np.sin(t*2.3+w),6*np.sin(t*3.1)+8*tk*np.sin(t*7)]);mi=(h[j].copy(),A[1][0]*(1-v)+B[1][0]*v)
+        return dict(mic=mi,balao=ba,asa=am,cel=ce,sit=si,px=px,hop=hop,sq=sq,rot=rot,handL=h[0],handR=h[1],mouth=E,mw=float(s.C[f]),blink=bl,wide=.9*max(0,E-.75)*3+(.5 if abs(a)>=4 else 0),look=side*(1.5+3.5*np.sin(t*.9)*.4) if me else side*5,
           tilt=a+1.8*np.sin(t*1.1+w)+tk*2*np.sin(t*4.1*w),lean=b+5*np.sin(t*.8+w)+tk*6*np.sin(t*2.6*w),hip=8*np.sin(t*1.25*w)+tk*8*np.sin(t*2.6*w+1),
           bounce=tk*7*abs(np.sin(t*3.6*w)),nod=asa*13*max(0,np.sin(t*8.5))+E*7+(0 if me else 4*np.sin(t*2.2)**8*2),hair=1+.5*tk+.5*hr,drag=hr*6*np.sin(t*2.7),glow=.3+E if me else .15,me=me)
 CX={'kenia':655,'lumi':452};PX={'kenia':268,'lumi':800};SZ=.80
@@ -143,6 +147,15 @@ def balao(im,x,y,k,ex,cor,t,z):
         for i in range(12):
             a=i*np.pi/6;q=30+ex*420;X,Y=cx+np.cos(a)*q,cy+np.sin(a)*q+ex*ex*300;w=15*(1-ex/.35);d.line([2*(X-np.cos(a)*w),2*(Y-np.sin(a)*w),2*(X+np.cos(a)*w),2*(Y+np.sin(a)*w)],fill=(255,255,255,255) if i%2 else (*cor,255),width=18)
     x0,y0,x1,y1=(max(0,int(cx-240)),max(0,int(cy-240)),min(1080,int(cx+240)),min(1920,int(y+60)));p=np.asarray(L.crop((2*x0,2*y0,2*x1,2*y1)).resize((x1-x0,y1-y0),1)).astype(np.float32);a=p[...,3:]/255;im[y0:y1,x0:x1]=im[y0:y1,x0:x1]*(1-a)+p[...,2::-1]*a;return im
+def microfone(im,x,y,an,s,cor):
+    """microfone de reporter com cubo da cor dela, seguro na mao (x,y), inclinado an graus"""
+    K=3;R=190;L=Image.new('RGBA',(2*R*K,2*R*K));d=ImageDraw.Draw(L);b=lambda x0,y0,x1,y1:[(R+x0)*K,(R+y0)*K,(R+x1)*K,(R+y1)*K];P=(12,8,20,255)
+    d.rounded_rectangle(b(-15,-78,15,62),12*K,fill=P);d.rounded_rectangle(b(-10,-74,10,57),9*K,fill=(58,56,74,255))
+    d.ellipse(b(-36,-150,36,-78),fill=P);d.ellipse(b(-31,-145,31,-83),fill=(150,152,170,255));d.ellipse(b(-20,-138,2,-116),fill=(215,218,232,255))
+    d.rounded_rectangle(b(-33,-84,33,-40),8*K,fill=P);d.rounded_rectangle(b(-28,-79,28,-45),5*K,fill=(*cor,255));S=[((R+14*np.cos(i*np.pi/5-np.pi/2)*(1 if i%2==0 else .45))*K,(R-62+14*np.sin(i*np.pi/5-np.pi/2)*(1 if i%2==0 else .45))*K) for i in range(10)];d.polygon(S,fill=(255,255,255,255))
+    d.rounded_rectangle(b(-27,-22,27,24),16*K,fill=P);d.rounded_rectangle(b(-22,-17,22,19),12*K,fill=(226,180,172,255) if cor[0]<100 else (196,140,148,255))
+    for i in(-6,7):d.line(b(-14,i,18,i),fill=(150,96,100,255),width=3*K)
+    e=s*1.5;W=int(2*R*e)|1;L=L.rotate(-an,Image.BICUBIC).resize((W,W),1);X,Y=int(x-W/2),int(y-W/2);x0,y0,x1,y1=max(0,X),max(0,Y),min(1080,X+W),min(1920,Y+W);p=np.asarray(L).astype(np.float32)[y0-Y:y1-Y,x0-X:x1-X];a=p[...,3:]/255;im[y0:y1,x0:x1]=im[y0:y1,x0:x1]*(1-a)+p[...,2::-1]*a;return im
 def frame(f,A,caps):
     t=f/FPS;bg,fl=scene(t);cx,cy,z=cam(t);bz=1+(z-1)*.25;im=np.asarray(bg)[...,::-1]
     im=cv2.resize(im,(1080,1920),interpolation=cv2.INTER_NEAREST)
@@ -164,6 +177,8 @@ def frame(f,A,caps):
             im=balao(im,X,Y,k,ex,(70,150,255) if n=='kenia' else (185,80,255),t,z)
             continue
         im=im*(1-a)+r[...,:3]*(1 if o['me'] else .80)
+        if o['mic']:
+            hd,an=o['mic'];vx,vy=(hd[0]-CX[n])*sx,(hd[1]-1225)*sy;im=microfone(im,fx+vx*c-vy*q_,gy+vx*q_+vy*c,an+o['rot'],s,(70,130,255) if n=='kenia' else (175,70,255))
     im=im*(1-fl*.7)+255*fl*.35
     pil=Image.fromarray(np.clip(im,0,255).astype(np.uint8)[...,::-1]);caption(pil,t,caps)
     return np.asarray(pil)[...,::-1]
